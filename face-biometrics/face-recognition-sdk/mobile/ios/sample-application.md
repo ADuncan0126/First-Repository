@@ -4,13 +4,13 @@ icon: play
 
 # Sample Application
 
-Run the iOS Face Recognition sample on a physical device. Validate authorization, preview orientation, detection, and known comparison before integration.
+Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open **Truverion Face** on a physical iPhone and check for **SDK ready**.
 
-See [Sample Application](../../desktop-and-server/linux/sample-application.md) for local demo guidance.
+## <i class="fa-camera">:camera:</i> Register and match a face
 
-## <i class="fa-list-check">:list-check:</i> Run a device check
+1. Tap **Open Camera** to take an enrollment photo or **Choose a photo** to select one from Photos. Use one clear face and save it under a name.
+2. Tap **Liveness + recognition**, grant camera access if prompted, and center one face in the preview.
+3. Watch the live **Liveness score**. The app compares the live face with enrolled profiles after the liveness score clears the configured threshold.
+4. On a successful match, review the registered face, live capture, similarity score, and liveness score. Use **Registered faces** to manage the local profiles.
 
-1. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md).
-2. Run the matching sample on a supported device. Grant camera permission if prompted.
-3. Use an approved fixture to compare two face images. Expect a similarity score and comparison outcome.
-4. Test a poor-quality capture and denied camera permission so the app gives users a clear next step.
+If there’s no match, confirm that the reference is enrolled and try a well-lit capture with the face centered. A passing liveness score and a passing similarity score are separate conditions.

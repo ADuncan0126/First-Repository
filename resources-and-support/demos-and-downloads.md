@@ -40,3 +40,12 @@ Request the project ZIP and matching license through your authorized package cha
 ## <i class="fa-users">:users:</i> Face Identification demo
 
 For gallery search, follow [Implement 1:N Face Identification](../build-a-workflow/implement-1-n-face-identification.md). It covers the separate Ubuntu demo and its Streamlit and FastAPI interfaces.
+
+## iOS demos
+
+| Project archive | Setup guide |
+| --- | --- |
+| `Truverion-Face-iOS.zip` | [Truverion Face](../face-biometrics/face-recognition-sdk/mobile/ios/installation.md) |
+| `Truverion-ID-Scan-iOS.zip` | [Truverion ID Scan](../id-documents/id-document-recognition-sdk/mobile/ios/installation.md) |
+
+Request the project archive, compatible iOS frameworks, and the matching license through [Contact & Support](contact-and-support.md).

@@ -4,10 +4,14 @@ icon: code
 
 # API Reference
 
-Use the iOS ID Document Recognition API reference included in release materials. It defines capture callbacks, classification, fields, results, and errors.
+## <i class="fa-code">:code:</i> Calls used by the Swift sample
 
-No public reference is published here. Use the release bundle for exact signatures.
+| Call | Purpose |
+| --- | --- |
+| `IDSDK.setActivation(license)` | Activates the engine with the app’s license. |
+| `IDSDK.initSDK()` | Initializes the engine after activation. |
+| `IDSDK.idcardRecognition(image)` | Processes a `UIImage` and returns a dictionary. The sample checks the document name and displays supported fields and optional images. |
 
-## <i class="fa-list-check">:list-check:</i> Map the release API to the workflow
+`ViewController.swift` handles activation and photo recognition. `CameraViewController.swift` calls the same recognition method for camera images. `ResultViewController.swift` renders the extracted fields and decodes optional image values. Field coverage depends on the SDK release.
 
-Check the supplied release reference for the exact calls and data types. Map its sequence to activation, initialization, image preparation, processing, and result handling. Run the [sample workflow](sample-application.md) first and verify the error paths before wiring the SDK into your app.
+Use the supplied framework headers and release documentation for the full API, supported inputs, and error codes. See [Sample Application](sample-application.md) to exercise the call sequence.

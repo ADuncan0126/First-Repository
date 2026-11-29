@@ -4,13 +4,17 @@ icon: play
 
 # Sample Application
 
-Run the iOS document-recognition sample on a physical device. Test focus, edges, orientation, capture completion, and recapture guidance.
+Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open **Truverion ID Scan** on a physical iPhone and check for **SDK ready**.
 
-See [Sample Application](../../desktop-and-server/linux/sample-application.md) for local demo guidance.
+## <i class="fa-camera">:camera:</i> Read a document
 
-## <i class="fa-list-check">:list-check:</i> Run a device check
+1. Tap **Open Camera** and grant camera access, or tap **Choose a photo** to select an image from Photos. If your image is only in iCloud Drive, open it in Files and save it into Photos before selecting it in the demo.
+2. Use a sharp, upright photo of the front with all edges visible and readable text. Avoid glare and heavy shadows. Confirm that the engine release covers the document type.
+3. Review the detected document type and extracted fields. The result screen shows a document portrait when the SDK returns one.
 
-1. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md).
-2. Run the matching sample on a supported device. Grant camera permission if prompted.
-3. Use an approved fixture to read supported fields from an identity document. Expect extracted fields supported by the engine release.
-4. Test a poor-quality capture and denied camera permission so the app gives users a clear next step.
+## <i class="fa-wrench">:wrench:</i> Diagnose photo selection
+
+| Message | What to try |
+| --- | --- |
+| Could not load the photo | Select the image again. If it is stored in iCloud Photos, open it in Photos first so it can download. |
+| ID type not recognized | Try a clearer front photo and confirm the engine supports that document. The app requires a nonempty recognized document name other than `Unknown`. |

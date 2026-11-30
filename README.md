@@ -8,7 +8,7 @@ layout:
 
 # About Truverion
 
-![Truverion logo and mark centered on a bright white and mint cover](.gitbook/assets/truverion-homepage-cover.webp)
+<figure><img src="./.gitbook/assets/truverion-centered-cover.png" alt="Truverion logo and mark centered on a bright white and mint cover"><figcaption></figcaption></figure>
 
 Build identity verification into your app with SDKs for face matching, liveness detection, and identity document recognition. Start with a runnable sample on **Linux, Android, or iOS**, then use the integration guides and API references for your platform.
 

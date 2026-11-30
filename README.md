@@ -1,17 +1,14 @@
 ---
 icon: house
 description: Truverion developer documentation for face and ID document SDKs on Linux, Android, and iOS.
-cover: .gitbook/assets/truverion-homepage-cover.webp
-coverY: 0
 layout:
   cover:
-    visible: true
-    size: full
+    visible: false
 ---
 
 # About Truverion
 
-<figure><img src=".gitbook/assets/truverion-docs-logo.svg" alt="Truverion" width="320"></figure>
+![Truverion logo and mark centered on a bright white and mint cover](.gitbook/assets/truverion-homepage-cover.webp)
 
 Build identity verification into your app with SDKs for face matching, liveness detection, and identity document recognition. Start with a runnable sample on **Linux, Android, or iOS**, then use the integration guides and API references for your platform.
 

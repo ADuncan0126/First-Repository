@@ -1,6 +1,12 @@
 ---
 icon: house
 description: Truverion developer documentation for face and ID document SDKs on Linux, Android, and iOS.
+cover: .gitbook/assets/truverion-homepage-cover.webp
+coverY: 0
+layout:
+  cover:
+    visible: true
+    size: full
 ---
 
 # About Truverion

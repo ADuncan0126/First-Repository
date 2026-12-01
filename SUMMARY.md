@@ -9,7 +9,6 @@
 ## Face Biometrics
 
 * [Face Recognition SDK](face-biometrics/face-recognition-sdk/README.md)
-  * [Quickstart](face-biometrics/face-recognition-sdk/quickstart.md)
   * [Performance Overview](face-biometrics/face-recognition-sdk/performance-overview.md)
   * [Desktop & Server](face-biometrics/face-recognition-sdk/desktop-and-server/README.md)
     * [Linux](face-biometrics/face-recognition-sdk/desktop-and-server/linux/README.md)

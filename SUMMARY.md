@@ -86,7 +86,6 @@
 
 ## Resources & Support
 
-* [Downloads & Licensing](resources-and-support/downloads-and-licensing.md)
 * [Demos & Downloads](resources-and-support/demos-and-downloads.md)
 * [License Options](resources-and-support/license-options.md)
 * [Release Notes](resources-and-support/release-notes.md)

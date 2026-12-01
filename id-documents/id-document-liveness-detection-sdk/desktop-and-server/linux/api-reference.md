@@ -29,7 +29,7 @@ Maximum 15 MB and 25 megapixels. Default threshold is 0.5.
 {% endtab %}
 
 {% tab title="Base64 JSON" %}
-<table><thead><tr><th width="86">Field</th><th width="97">Type</th><th width="102">Required</th><th>Description</th></tr></thead><tbody><tr><td><code>base64</code></td><td>File</td><td>Yes</td><td>Base64 image bytes or an image data URL.</td></tr></tbody></table>
+<table><thead><tr><th width="86">Field</th><th width="97">Type</th><th width="102">Required</th><th>Description</th></tr></thead><tbody><tr><td><code>base64</code></td><td>String</td><td>Yes</td><td>Base64 image bytes or an image data URL.</td></tr></tbody></table>
 
 {% hint style="info" %}
 Send application/json. Maximum decoded size is 15MB.
@@ -58,3 +58,20 @@ Any score below the threshold produces a spoof result.
 ## <i class="fa-play">:play:</i> Try the API
 
 Start FastAPI from the [sample guide](sample-application.md) and use the URL printed by the launcher. Check service readiness first, then submit an authorized sample. Use a sharp image with the entire document visible.
+
+## Copy-paste request
+
+Start the FastAPI demo, then replace the input filenames with approved local test images. Use the port reported by the launcher if it differs from the default shown here.
+
+```bash
+curl -sS http://127.0.0.1:9000/api/v1/check -F 'image=@document-front.jpg'
+```
+
+Read the document liveness assessment in `result`.
+
+To send JSON with the same image, encode the file without line breaks. This example uses GNU `base64` on Ubuntu.
+
+```bash
+IMAGE_B64=$(base64 -w 0 document-front.jpg)
+printf '{"base64":"%s"}' "$IMAGE_B64" | curl -sS http://127.0.0.1:9000/process_image_base64 -H 'Content-Type: application/json' --data-binary @-
+```

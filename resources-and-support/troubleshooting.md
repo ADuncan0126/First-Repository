@@ -10,7 +10,9 @@ icon: wrench
 | Loader failure          | Check matching architecture and vendor-compatible libraries. Do not symlink OpenSSL versions. |
 | License failure         | Check the required variable or root `license.txt`.                                            |
 | Port in use             | Stop the conflicting process or use a separate supported configuration.                       |
-| `413`, `422`, or `503`  | Reduce input below 15 MB, fix request validation, or check runtime readiness.                 |
+| HTTP `413` | Reduce the file or request size to the limits in the demo’s API reference. |
+| HTTP `422` | Check required field names, content type, and input format. Read the response detail to identify the invalid field. |
+| HTTP `503` | Check SDK initialization, native libraries, and license status. For Face Identification, also check whether the gallery database is reachable. |
 | Camera unavailable      | Grant browser or desktop camera permission, then retry.                                       |
 
 `/health` reports configuration, not successful inference. For ID Document Liveness, allow cold start and retry a failed worker once with an approved fixture.

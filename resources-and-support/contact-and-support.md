@@ -15,7 +15,7 @@ Contact Truverion for help choosing an SDK, obtaining a demo package or license,
 
 ## Request a package or license
 
-Include the SDK name and edition, target platform, and the package or workflow you need. For Android, include the exact application ID from `app/build.gradle`. For Linux, include the Ubuntu version and architecture. See [License Options](license-options.md) for activation guidance.
+Include the SDK name and edition, target platform, and the package or workflow you need. For Linux, include the Ubuntu version and architecture. For Android, include the app module’s exact `applicationId`. For iOS, include the app target’s bundle identifier from Xcode. See [License Options](license-options.md) for activation guidance.
 
 ## Report a technical issue
 

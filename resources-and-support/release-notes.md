@@ -4,10 +4,22 @@ icon: clipboard-list
 
 # Release Notes
 
-The shipped demo HTTP interface is version `1.0.0` for each FastAPI service. Face Recognition, Face Liveness, and ID Recognition use port `8000`; ID Document Liveness uses `9000`.
+## Linux demo API versions
 
-Each bundle ships a local Streamlit interface, a FastAPI service, and a Python adapter for its matching SDK. Engine versions are separate from the demo interface version. Use vendor release materials for dated changes and migrations.
+| Demo | FastAPI version | Default port |
+| --- | --- | --- |
+| Face Recognition | `1.0.0` | `8000` |
+| Face Liveness Detection | `1.0.0` | `8000` |
+| ID Document Recognition | `1.0.0` | `8000` |
+| ID Document Liveness Detection | `1.0.0` | `9000` |
+| Face Identification (1:N) | `3.0.0` | `8000` |
 
-## <i class="fa-box">:box:</i> Check the version you installed
+## Face Identification 3.0.0
 
-Check the version supplied with your package before comparing behavior across releases. Use [Demos & Downloads](demos-and-downloads.md) to find the matching setup guide.
+- Adds persistent enrollment and saved-gallery search using PostgreSQL and pgvector.
+- Adds API operations to enroll, list, and delete gallery entries.
+- Supports a one-off search with photos uploaded alongside the probe.
+
+To populate the new gallery from an earlier SQLite or Qdrant demo, re-enroll the original reference photos. See [Implement 1:N Face Identification](../build-a-workflow/implement-1-n-face-identification.md) for setup and request examples.
+
+The versions above identify the demo API. Check the SDK package for the native engine version and the app project for mobile build versions.

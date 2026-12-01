@@ -4,10 +4,7 @@ icon: play
 
 # Sample Application
 
-| Edition | Launcher name | Application ID | Workflows |
-| --- | --- | --- | --- |
-| Core | Face Verify | `tech.truverion.face.core` | Face recognition and liveness-gated recognition |
-| Pro | Face Verify & Analyze | `tech.truverion.face.pro` | Core workflows plus face analysis |
+<table><thead><tr><th width="76">Edition</th><th width="196">Launcher name</th><th>Application ID</th><th>Workflows</th></tr></thead><tbody><tr><td>Core</td><td>Face Verify</td><td><code>tech.truverion.face.core</code></td><td>Face recognition and liveness-gated recognition</td></tr><tr><td>Pro</td><td>Face Verify &#x26; Analyze</td><td><code>tech.truverion.face.pro</code></td><td>Core workflows plus face analysis</td></tr></tbody></table>
 
 Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then launch the app and check the SDK status.
 

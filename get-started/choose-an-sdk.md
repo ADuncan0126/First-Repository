@@ -21,12 +21,12 @@ A dash means a demo guide is currently unavailable for that platform.
 
 | Platform | Project                                                                                     | Choose it for                                                                                 |
 | -------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| iOS      | [Truverion Face](../face-biometrics/face-recognition-sdk/mobile/ios/installation.md)        | Face enrollment, recognition, and live liveness scoring in one iPhone sample.                 |
-| iOS      | [Truverion ID Scan](../id-documents/id-document-recognition-sdk/mobile/ios/installation.md) | Document recognition from the iPhone camera or Photos.                                        |
 | Android  | [Face Core and Pro](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) | Both editions support enrollment, recognition, and liveness. Pro also includes face analysis. |
 | Android  | [ID Scan](../id-documents/id-document-recognition-sdk/mobile/android/installation.md)       | Document recognition from the camera or a selected photo.                                     |
+| iOS      | [Truverion Face](../face-biometrics/face-recognition-sdk/mobile/ios/installation.md)        | Face enrollment, recognition, and live liveness scoring in one iPhone sample.                 |
+| iOS      | [Truverion ID Scan](../id-documents/id-document-recognition-sdk/mobile/ios/installation.md) | Document recognition from the iPhone camera or Photos.                                        |
 
-Use Xcode and a physical iPhone for the iOS samples. Each iOS project requires compatible frameworks and a license for its bundle ID. Android Core and Pro each require a license for their own application ID.
+Android Core and Pro each require a license for their own application ID. Use Xcode and a physical iPhone for the iOS samples. Each iOS project requires compatible frameworks and a license for its bundle ID. 
 
 ## Combine checks in a workflow
 

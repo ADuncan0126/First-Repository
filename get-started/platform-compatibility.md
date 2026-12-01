@@ -20,11 +20,11 @@ Use this page to check what you need to build and run a Truverion sample. Minimu
 
 | Sample                                                                                                                              | Setup documented in the project                                                       |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| [Face Recognition](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application.md)                          | Ubuntu 22.04 setup. Use the native dependencies documented for your package.          |
+| [Truverion Face Recognition](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application.md)                          | Ubuntu 22.04 setup. Use the native dependencies documented for your package.          |
 | [Face Identification](../build-a-workflow/implement-1-n-face-identification.md)                                                     | Ubuntu 22.04 on x86-64. Follow the sample's setup for the PostgreSQL-backed workflow. |
-| [Face Liveness Detection](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application.md)            | Ubuntu 22.04 setup with the sample's matching native helper and Python environment.   |
-| [ID Document Recognition](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application.md)               | Ubuntu 22.04 setup with the native OCR dependencies specified in the project.         |
-| [ID Document Liveness Detection](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) | Ubuntu 22.04 setup. Confirm native binaries for your exact release.                   |
+| [Truverion Face Liveness Detection](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application.md)            | Ubuntu 22.04 setup with the sample's matching native helper and Python environment.   |
+| [Truverion ID Document Recognition](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application.md)               | Ubuntu 22.04 setup with the native OCR dependencies specified in the project.         |
+| [Truverion ID Document Liveness Detection](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) | Ubuntu 22.04 setup. Confirm native binaries for your exact release.                   |
 
 Use the sample's installer and README for dependency installation and license placement. The Linux archives require the corresponding native engine and any accompanying models or dependency files.
 

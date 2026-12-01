@@ -9,6 +9,8 @@ Choose the check your application needs, then open the sample for your platform.
 
 ## Compare SDKs by platform
 
+<figure><img src="../.gitbook/assets/truverion-sdk-capabilities-map.svg" alt="Face captures and ID document images each have separate recognition and liveness checks."><figcaption></figcaption></figure>
+
 | SDK | What it does | Linux | Android | iOS |
 | --- | --- | --- | --- | --- |
 | [Face Recognition](../face-biometrics/face-recognition-sdk/README.md) | Compare two faces | [Linux sample](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application.md) | [Core and Pro](../face-biometrics/face-recognition-sdk/mobile/android/sample-application.md) | [Truverion Face](../face-biometrics/face-recognition-sdk/mobile/ios/sample-application.md) |

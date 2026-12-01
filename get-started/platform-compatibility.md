@@ -1,12 +1,23 @@
 ---
 icon: layer-group
+description: Compare Linux, Android, and iOS sample requirements, native dependencies, and licensing identifiers.
 ---
 
 # Platform Compatibility
 
-The requirements below are for the current Truverion sample projects. Check the native SDK package for its supported architectures, runtime dependencies, and device or OS limits. An app's deployment target is the build configuration's lower bound.
+Use this page to check what you need to build and run a Truverion sample. Minimum OS values for mobile are the projects’ deployment settings. Confirm support for your device or host against the native SDK release you received.
 
-## Desktop and server · Linux
+<figure><img src="../.gitbook/assets/truverion-platform-setup-map.svg" alt="Linux samples run on an Ubuntu desktop or server, Android uses Android Studio, and iOS uses Xcode and an iPhone."><figcaption></figcaption></figure>
+
+## Compare setup requirements
+
+| Platform | Build or runtime environment | What to prepare |
+| --- | --- | --- |
+| [Linux](#linux) | Ubuntu 22.04 for the documented demos | Matching native engine, dependencies, and license |
+| [Android](#android) | Android Studio, JDK 17, physical ARM phone | Project ZIP, required AARs, and a license for the application ID |
+| [iOS](#ios) | Xcode on a Mac and a physical iPhone | Matching frameworks, Apple signing team, and a license for the bundle ID |
+
+## Linux
 
 | Sample | Setup documented in the project |
 | --- | --- |
@@ -18,7 +29,7 @@ The requirements below are for the current Truverion sample projects. Check the 
 
 Use the sample's installer and README for dependency installation and license placement. The Linux archives require the corresponding native engine and any accompanying models or dependency files.
 
-## Mobile · Android
+## Android
 
 | Sample | Minimum OS in project | Build setup | Application ID |
 | --- | --- | --- | --- |
@@ -28,7 +39,7 @@ Use the sample's installer and README for dependency installation and license pl
 
 Use a physical ARM Android phone for camera tests. The Face projects include ARM64 and ARMv7 native libraries. The ID Recognition project targets those ABIs and requires the licensed `idsdk.aar`. Use the Gradle wrapper included with each project.
 
-## Mobile · iOS
+## iOS
 
 | Sample | App deployment target | Required frameworks | Bundle ID |
 | --- | --- | --- | --- |
@@ -39,8 +50,8 @@ Build with Xcode on a Mac. Place the SDK frameworks beside the Xcode project, ad
 
 ## Verify your integration
 
-1. Confirm the sample builds and installs on your target device or host.
-2. Verify SDK activation with the correct license.
-3. Run the feature with representative inputs. Record the device or host, OS, and SDK build used for the test.
+1. **Build on the target platform.** Follow the linked sample guide and record the SDK build, OS, and device or host architecture.
+2. **Verify activation.** Check the demo’s SDK status. Compare the license with the engine build and, on mobile, the exact application or bundle ID.
+3. **Check the expected output.** Run a known-good input and confirm the result described in the sample guide. Keep the build and SDK versions with your test notes.
 
 For the complete project list and package access, see [Demos & Downloads](../resources-and-support/demos-and-downloads.md).

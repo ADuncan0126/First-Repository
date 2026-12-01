@@ -23,6 +23,8 @@ Truverion provides SDKs and sample applications for face recognition, liveness d
 
 ## Start here
 
+<figure><img src="./.gitbook/assets/truverion-getting-started-flow.svg" alt="Choose a capability, set up its sample, and verify a first run."><figcaption></figcaption></figure>
+
 1. **Select the capability and platform.** Use [Choose an SDK](get-started/choose-an-sdk.md) to identify the checks you need, then review [Platform Compatibility](get-started/platform-compatibility.md) for the sample’s build tools, device requirements, and dependencies.
 2. **Set up the sample.** Open [Demos & Downloads](resources-and-support/demos-and-downloads.md), then follow the sample’s installation and activation instructions with the matching SDK package and license.
 3. **Verify a first run.** Confirm that the SDK initializes, run the workflow with approved test inputs, and check that the output matches the sample guide. Then use the platform’s API reference to integrate the calls into your application.

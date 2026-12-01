@@ -1,19 +1,21 @@
 ---
+description: >-
+  Build a 1:1 selfie-to-ID comparison workflow with separate capture, liveness,
+  and match decisions.
 icon: user-check
-description: Build a 1:1 selfie-to-ID comparison workflow with separate capture, liveness, and match decisions.
 ---
 
 # Match a Selfie to an ID Portrait
 
 Compare a captured selfie with the portrait on the same person’s identity document. This is **1:1 face verification**. The face comparison provides a similarity score. Your application combines it with document validation, any required liveness checks, and your review policy.
 
-<figure><img src="../.gitbook/assets/selfie-id-comparison.svg" alt="A live selfie and a portrait from a fictional ID document feed one face comparison."><figcaption>Compare the selfie with the portrait from the same verification session. The illustration uses a fictional card.</figcaption></figure>
+<figure><img src="../.gitbook/assets/selfie-id-comparison.svg" alt="A live selfie and a portrait from a fictional ID document feed one face comparison."><figcaption><p>Compare the selfie with the portrait from the same verification session. The illustration uses a fictional card.</p></figcaption></figure>
 
 ## <i class="fa-list-check">:list-check:</i> Before you begin
 
-- Use a licensed Face Recognition package and an approved way to obtain the document portrait. Check [Supported Documents](../id-documents/id-document-recognition-sdk/supported-documents.md) for coverage by engine release.
-- Decide which face liveness, document liveness, and document validation checks your workflow requires. Set rules for alternative verification and review before handling real submissions.
-- Explain why the images are collected, obtain any required consent, and define who can access the images, how long they are retained, and how they are deleted. Build and test with synthetic or authorized fixtures.
+* Use a licensed Face Recognition package and an approved way to obtain the document portrait. Check [Supported Documents](/broken/pages/h6RomteMrNBl64g1wl06) for coverage by engine release.
+* Decide which face liveness, document liveness, and document validation checks your workflow requires. Set rules for alternative verification and review before handling real submissions.
+* Explain why the images are collected, obtain any required consent, and define who can access the images, how long they are retained, and how they are deleted. Build and test with synthetic or authorized fixtures.
 
 ## <i class="fa-camera">:camera:</i> Capture and compare
 
@@ -29,20 +31,20 @@ Truverion’s Linux demo services expose individual checks. Your application coo
 
 ## <i class="fa-code-branch">:code-branch:</i> Handle the outcome
 
-<figure><img src="../.gitbook/assets/selfie-id-decision-routing.svg" alt="Poor captures prompt recapture, transient errors prompt a bounded retry, failed or inconclusive checks route to review or an alternative, and passing checks continue."><figcaption>Choose the next action based on the type of result.</figcaption></figure>
+<figure><img src="../.gitbook/assets/selfie-id-decision-routing.svg" alt="Poor captures prompt recapture, transient errors prompt a bounded retry, failed or inconclusive checks route to review or an alternative, and passing checks continue."><figcaption><p>Choose the next action based on the type of result.</p></figcaption></figure>
 
-| Result | Application action |
-| --- | --- |
-| Image quality is insufficient | Give specific capture guidance and allow a limited number of recaptures. |
-| Required liveness or document validation fails | Stop automatic progression. Apply your review or alternative verification policy. |
-| Face similarity falls below the configured threshold | Record a non-match. Use your review or alternative verification policy for unresolved cases. |
-| SDK unavailable or request times out | Record a technical error. Use a bounded retry for transient failures and offer an alternative if the service stays unavailable. |
-| Face comparison and all other required checks pass | Continue to the next step in your proofing workflow. |
+| Result                                               | Application action                                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Image quality is insufficient                        | Give specific capture guidance and allow a limited number of recaptures.                                                        |
+| Required liveness or document validation fails       | Stop automatic progression. Apply your review or alternative verification policy.                                               |
+| Face similarity falls below the configured threshold | Record a non-match. Use your review or alternative verification policy for unresolved cases.                                    |
+| SDK unavailable or request times out                 | Record a technical error. Use a bounded retry for transient failures and offer an alternative if the service stays unavailable. |
+| Face comparison and all other required checks pass   | Continue to the next step in your proofing workflow.                                                                            |
 
 ## <i class="fa-sliders">:sliders:</i> Calibrate and test
 
-- Treat the similarity score as a model output. Select a decision threshold using representative selfie and ID portrait pairs, then evaluate on a separate set with different identities. Record the false match rate for different-person pairs and the false non-match rate for same-person pairs.
-- Test supported document types, capture devices, lighting, portrait age, and image quality. Track capture failures and technical errors separately from comparison errors. Revalidate the operating threshold when the SDK or capture pipeline changes.
-- Keep raw images, face templates, and ID fields out of routine logs. Use redacted diagnostic details when requesting support.
+* Treat the similarity score as a model output. Select a decision threshold using representative selfie and ID portrait pairs, then evaluate on a separate set with different identities. Record the false match rate for different-person pairs and the false non-match rate for same-person pairs.
+* Test supported document types, capture devices, lighting, portrait age, and image quality. Track capture failures and technical errors separately from comparison errors. Revalidate the operating threshold when the SDK or capture pipeline changes.
+* Keep raw images, face templates, and ID fields out of routine logs. Use redacted diagnostic details when requesting support.
 
 See the [Face Recognition performance guide](../face-biometrics/face-recognition-sdk/performance-overview.md) and [NIST Digital Identity Guidelines for Identity Proofing and Enrollment](https://pages.nist.gov/800-63-4/sp800-63a.html) for evaluation and proofing guidance. For package access or integration questions, see [Contact & Support](../resources-and-support/contact-and-support.md).

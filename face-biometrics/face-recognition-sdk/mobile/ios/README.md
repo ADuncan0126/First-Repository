@@ -1,6 +1,6 @@
 ---
-icon: mobile-screen
 description: Set up and verify the Truverion Face Recognition sample on iOS.
+icon: mobile-screen
 ---
 
 # iOS
@@ -11,14 +11,7 @@ Register a face from the camera or a photo, then compare a live capture with pro
 
 ## Project configuration
 
-| Project setting | Value |
-| --- | --- |
-| Archive | `Truverion-Face-iOS.zip` |
-| Xcode project | `TruverionFace.xcodeproj` |
-| App target | `FaceDemo` |
-| Bundle identifier | `tech.truverion.face.ios` |
-| Required frameworks | `facesdk.framework` |
-| App target deployment setting | iOS 13.0. Confirm device support with the supplied SDK frameworks. |
+<table><thead><tr><th width="322">Project setting</th><th>Value</th></tr></thead><tbody><tr><td>Archive</td><td><code>Truverion-Face-iOS.zip</code></td></tr><tr><td>Xcode project</td><td><code>TruverionFace.xcodeproj</code></td></tr><tr><td>App target</td><td><code>FaceDemo</code></td></tr><tr><td>Bundle identifier</td><td><code>tech.truverion.face.ios</code></td></tr><tr><td>Required frameworks</td><td><code>facesdk.framework</code></td></tr><tr><td>App target deployment setting</td><td>iOS 13.0. Confirm device support with the supplied SDK frameworks.</td></tr></tbody></table>
 
 Build with Xcode on a Mac, select your signing team, and run on a physical iPhone.
 

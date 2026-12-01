@@ -1,6 +1,6 @@
 ---
-icon: mobile-screen
 description: Set up and verify the Truverion Face Recognition sample on Android.
+icon: mobile-screen
 ---
 
 # Android
@@ -11,10 +11,7 @@ Register a face from the camera or a photo, then compare a live capture with pro
 
 ## Project configuration
 
-| Edition | Launcher name | Application ID | Workflows |
-| --- | --- | --- | --- |
-| Core | Face Verify | `tech.truverion.face.core` | Face recognition and liveness-gated recognition |
-| Pro | Face Verify & Analyze | `tech.truverion.face.pro` | Core workflows plus face analysis |
+<table><thead><tr><th width="81">Edition</th><th width="193">Launcher name</th><th>Application ID</th><th>Workflows</th></tr></thead><tbody><tr><td>Core</td><td>Face Verify</td><td><code>tech.truverion.face.core</code></td><td>Face recognition and liveness-gated recognition</td></tr><tr><td>Pro</td><td>Face Verify &#x26; Analyze</td><td><code>tech.truverion.face.pro</code></td><td>Core workflows plus face analysis</td></tr></tbody></table>
 
 Build with Android Studio, JDK 17, and SDK Platform 33. Use a physical ARM phone running Android 7.0 or newer.
 

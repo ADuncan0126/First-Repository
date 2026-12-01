@@ -1,6 +1,6 @@
 ---
-icon: server
 description: Set up and run Face Recognition on Linux desktops and servers.
+icon: server
 ---
 
 # Desktop & Server
@@ -9,12 +9,7 @@ Run the **Face Recognition** sample on Ubuntu 22.04. Compare two face images and
 
 ## Start with Linux
 
-| Step | Guide | What to do |
-| --- | --- | --- |
-| 1. Prepare the host | [Linux installation](linux/installation.md) | Install the dependencies and place the matching native SDK files in the sample directory. |
-| 2. Activate the SDK | [Licensing & Activation](linux/licensing-and-activation.md) | Configure the license for the supplied engine build. |
-| 3. Run a first test | [Sample Application](linux/sample-application.md) | Start Streamlit or FastAPI and verify that the SDK can process a known-good input. |
-| 4. Integrate from a client | [API Reference](linux/api-reference.md) | Check the request format, response fields, and error codes. |
+<table><thead><tr><th width="218">Step</th><th width="194">Guide</th><th>What to do</th></tr></thead><tbody><tr><td>1. Prepare the host</td><td><a href="linux/installation.md">Linux installation</a></td><td>Install the dependencies and place the matching native SDK files in the sample directory.</td></tr><tr><td>2. Activate the SDK</td><td><a href="linux/licensing-and-activation.md">Licensing &#x26; Activation</a></td><td>Configure the license for the supplied engine build.</td></tr><tr><td>3. Run a first test</td><td><a href="linux/sample-application.md">Sample Application</a></td><td>Start Streamlit or FastAPI and verify that the SDK can process a known-good input.</td></tr><tr><td>4. Integrate from a client</td><td><a href="linux/api-reference.md">API Reference</a></td><td>Check the request format, response fields, and error codes.</td></tr></tbody></table>
 
 ## Verify the workflow
 

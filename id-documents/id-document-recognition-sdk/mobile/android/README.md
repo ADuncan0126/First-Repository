@@ -1,20 +1,35 @@
 ---
 icon: mobile-screen
+description: Set up and verify the Truverion ID Document Recognition sample on Android.
 ---
 
 # Android
 
-## ID document recognition on Android
+## ID Document Recognition on Android
 
-**ID Scan** captures an ID document with the camera or opens a document photo for recognition. The sample displays extracted results and the portrait when available. Its application ID is `tech.truverion.id.rec`.
+Use **ID Scan** to recognize an identity document from the camera or a selected photo. The result shows the document type and supported fields, including a portrait when available.
 
-The demo source requires a separately supplied document recognition engine and a matching license.
+## Project configuration
 
-- [Installation](installation.md) for project setup and build requirements.
-- [Licensing & Activation](licensing-and-activation.md) for the application ID and license asset.
-- [Sample Application](sample-application.md) for the camera and photo workflows.
-- [API Reference](api-reference.md) for the calls used by the demo.
+| Project setting | Value |
+| --- | --- |
+| Sample | ID Scan |
+| Application ID | `tech.truverion.id.rec` |
+| Build tools | Android Studio, JDK 17, SDK Platform 34 |
+| Native library | Licensed `libidsdk/idsdk.aar` supplied separately |
 
-## <i class="fa-arrow-right">:arrow-right:</i> Run the Android sample
+Use a physical ARM phone running Android 7.0 or newer.
 
-Use the sample to read supported fields from an identity document. [Sample Application](sample-application.md).
+## Set up the sample
+
+1. [Install the project and its dependencies](installation.md).
+2. [Add the license and verify activation](licensing-and-activation.md). Use a license issued for the project’s exact application ID.
+3. [Run the sample on a physical device](sample-application.md).
+
+## Verify your first run
+
+1. Confirm the home screen reports **SDK ready**.
+2. Use a sharp front image of a supported test document. Try both the camera and the photo picker.
+3. Check the detected document type and a few known fields. If the type is unknown, use a clearer capture and confirm the SDK release supports the document.
+
+Use the [API Reference](api-reference.md) to trace the sample’s SDK calls. See [Platform Compatibility](../../../../get-started/platform-compatibility.md) for deployment requirements.

@@ -1,23 +1,33 @@
 ---
 icon: mobile-screen
+description: Set up and verify the Truverion Face Recognition sample on Android.
 ---
 
 # Android
 
-## Face recognition on Android
+## Face Recognition on Android
 
-Both Truverion Face editions let you register a face from the camera or a photo and identify it against profiles stored locally on the device.
+Register a face from the camera or a photo, then compare a live capture with profiles stored on the device. Android supports face recognition and liveness-gated recognition in both editions.
+
+## Project configuration
 
 | Edition | Launcher name | Application ID | Workflows |
 | --- | --- | --- | --- |
 | Core | Face Verify | `tech.truverion.face.core` | Face recognition and liveness-gated recognition |
 | Pro | Face Verify & Analyze | `tech.truverion.face.pro` | Core workflows plus face analysis |
 
-- [Installation](installation.md) for project setup and build requirements.
-- [Licensing & Activation](licensing-and-activation.md) for the application ID and license asset.
-- [Sample Application](sample-application.md) for the camera and photo workflows.
-- [API Reference](api-reference.md) for the calls used by the demo.
+Build with Android Studio, JDK 17, and SDK Platform 33. Use a physical ARM phone running Android 7.0 or newer.
 
-## <i class="fa-arrow-right">:arrow-right:</i> Run the Android sample
+## Set up the sample
 
-Use the sample to compare two face images. [Sample Application](sample-application.md).
+1. [Install the project and its dependencies](installation.md).
+2. [Add the license and verify activation](licensing-and-activation.md). Use a license issued for the project’s exact application ID.
+3. [Run the sample on a physical device](sample-application.md).
+
+## Verify your first run
+
+1. Confirm the SDK is ready, then register one clear face from the camera or photo picker.
+2. Run the recognition flow with the enrolled person. Review the returned profile and similarity score.
+3. Repeat with an unenrolled test subject and verify that no registered profile is returned.
+
+Use the [API Reference](api-reference.md) to trace the sample’s SDK calls. See [Platform Compatibility](../../../../get-started/platform-compatibility.md) for deployment requirements.

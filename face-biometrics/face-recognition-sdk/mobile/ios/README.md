@@ -1,10 +1,15 @@
 ---
 icon: mobile-screen
+description: Set up and verify the Truverion Face Recognition sample on iOS.
 ---
 
 # iOS
 
-**Truverion Face** enrolls a face from the camera or photo library and compares a live capture with profiles stored on the device.
+## Face Recognition on iOS
+
+Register a face from the camera or a photo, then compare a live capture with profiles stored on the device. The iOS sample uses the Liveness + recognition flow.
+
+## Project configuration
 
 | Project setting | Value |
 | --- | --- |
@@ -12,11 +17,21 @@ icon: mobile-screen
 | Xcode project | `TruverionFace.xcodeproj` |
 | App target | `FaceDemo` |
 | Bundle identifier | `tech.truverion.face.ios` |
+| Required frameworks | `facesdk.framework` |
 | App target deployment setting | iOS 13.0. Confirm device support with the supplied SDK frameworks. |
 
-## <i class="fa-compass">:compass:</i> Start here
+Build with Xcode on a Mac, select your signing team, and run on a physical iPhone.
 
-1. [Install and build the sample](installation.md).
-2. [Add your SDK license](licensing-and-activation.md).
-3. [Run the sample on an iPhone](sample-application.md).
-4. [Review the SDK calls used by the app](api-reference.md).
+## Set up the sample
+
+1. [Install the project and its dependencies](installation.md).
+2. [Add the license and verify activation](licensing-and-activation.md). Use a license issued for the project’s exact bundle identifier.
+3. [Run the sample on a physical device](sample-application.md).
+
+## Verify your first run
+
+1. Confirm the SDK is ready, then register one clear face from the camera or photo picker.
+2. Run **Liveness + recognition** with the enrolled person. Review the returned profile and similarity score.
+3. Repeat with an unenrolled test subject and verify that no registered profile is returned.
+
+Use the [API Reference](api-reference.md) to trace the sample’s SDK calls. See [Platform Compatibility](../../../../get-started/platform-compatibility.md) for deployment requirements.

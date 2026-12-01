@@ -1,23 +1,33 @@
 ---
 icon: mobile-screen
+description: Set up and verify the Truverion Face Liveness Detection sample on Android.
 ---
 
 # Android
 
-## Face liveness detection on Android
+## Face Liveness Detection on Android
 
-Both Truverion Face editions offer **Liveness + recognition**. The camera displays a live score when available, and the app requires liveness to pass before it identifies a registered face.
+Use **Liveness + recognition** to test a live capture before comparing it with enrolled profiles. The camera shows the liveness score when available, and matching proceeds after the liveness check passes.
+
+## Project configuration
 
 | Edition | Launcher name | Application ID | Workflows |
 | --- | --- | --- | --- |
 | Core | Face Verify | `tech.truverion.face.core` | Face recognition and liveness-gated recognition |
 | Pro | Face Verify & Analyze | `tech.truverion.face.pro` | Core workflows plus face analysis |
 
-- [Installation](installation.md) for project setup and build requirements.
-- [Licensing & Activation](licensing-and-activation.md) for the application ID and license asset.
-- [Sample Application](sample-application.md) for the camera and photo workflows.
-- [API Reference](api-reference.md) for the calls used by the demo.
+Build with Android Studio, JDK 17, and SDK Platform 33. Use a physical ARM phone running Android 7.0 or newer.
 
-## <i class="fa-arrow-right">:arrow-right:</i> Run the Android sample
+## Set up the sample
 
-Use the sample to assess liveness from one face image. [Sample Application](sample-application.md).
+1. [Install the project and its dependencies](installation.md).
+2. [Add the license and verify activation](licensing-and-activation.md). Use a license issued for the project’s exact application ID.
+3. [Run the sample on a physical device](sample-application.md).
+
+## Verify your first run
+
+1. Confirm the SDK is ready and register one face.
+2. Open **Liveness + recognition**. Center one face and watch for a liveness score in the preview.
+3. Confirm that a clear live capture can proceed to matching. Check that the app prompts for another capture when it cannot get a usable result.
+
+Use the [API Reference](api-reference.md) to trace the sample’s SDK calls. See [Platform Compatibility](../../../../get-started/platform-compatibility.md) for deployment requirements.

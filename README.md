@@ -14,20 +14,18 @@ Truverion provides SDKs and sample applications for face recognition, liveness d
 
 ## What you can build
 
-| Workflow | What the SDK provides |
+| SDK capability | What it enables |
 | --- | --- |
-| [Compare a selfie to an ID portrait](build-a-workflow/match-a-selfie-to-an-id-portrait.md) | A similarity score for one face compared with another. Use your matching threshold to decide whether to accept the comparison or send it for review. |
-| [Identify a face from enrolled profiles](build-a-workflow/implement-1-n-face-identification.md) | A comparison against multiple enrolled face templates. Use the face identification sample to evaluate 1:N search. |
-| Check face liveness | A liveness score from a face capture. Use it alongside face matching when the workflow needs both checks. |
-| Read an identity document | A detected document type and extracted fields, depending on the document and capture. |
-| Check document liveness | A document liveness result. Use this capability when the workflow requires a separate document liveness check. |
+| [Face Recognition](face-biometrics/face-recognition-sdk/README.md) | Compare two faces in a 1:1 check, such as [matching a selfie to an ID portrait](build-a-workflow/match-a-selfie-to-an-id-portrait.md), or [search an enrolled gallery](build-a-workflow/implement-1-n-face-identification.md) in a 1:N workflow. |
+| [Face Liveness Detection](face-biometrics/face-liveness-detection-sdk/README.md) | Assess liveness from a face capture. Use the result alongside face matching when your workflow requires both checks. |
+| [ID Recognition](id-documents/id-document-recognition-sdk/README.md) | Detect the document type and extract supported fields, including the portrait when available. |
+| [ID Liveness Detection](id-documents/id-document-liveness-detection-sdk/README.md) | Assess a document image for signs of a presentation attack. |
 
 ## Start here
 
-1. Open [Choose an SDK](get-started/choose-an-sdk.md) to select the capability and sample for your workflow.
-2. Check [Platform Compatibility](get-started/platform-compatibility.md) for the sample's build tools, device requirements, and native SDK dependencies.
-3. Find your project under [Demos & Downloads](resources-and-support/demos-and-downloads.md) and run it with your licensed SDK build. Verify activation and test with representative captures before integrating it into your application.
-
+1. **Select the capability and platform.** Use [Choose an SDK](get-started/choose-an-sdk.md) to identify the checks you need, then review [Platform Compatibility](get-started/platform-compatibility.md) for the sample’s build tools, device requirements, and dependencies.
+2. **Set up the sample.** Open [Demos & Downloads](resources-and-support/demos-and-downloads.md), then follow the sample’s installation and activation instructions with the matching SDK package and license.
+3. **Verify a first run.** Confirm that the SDK initializes, run the workflow with approved test inputs, and check that the output matches the sample guide. Then use the platform’s API reference to integrate the calls into your application.
 
 ## Explore by platform
 

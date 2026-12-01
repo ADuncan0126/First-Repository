@@ -56,3 +56,13 @@ Send application/json with Base64-encoded `image` (required) and `image2` (optio
 ## <i class="fa-play">:play:</i> Try the API
 
 Start FastAPI from the [sample guide](sample-application.md) and use the URL printed by the launcher. Check service readiness first, then submit an authorized sample. Use a sample document with clear edges and readable text.
+
+## Copy-paste request
+
+Start the FastAPI demo, then replace the input filenames with approved local test images. Use the port reported by the launcher if it differs from the default shown here.
+
+```bash
+curl -sS http://127.0.0.1:8000/api/read_idcard -F 'image=@document-front.jpg'
+```
+
+Read the SDK result in `data`. Returned fields depend on the document and engine.

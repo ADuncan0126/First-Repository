@@ -57,3 +57,13 @@ The API may return the following error responses.
 ## <i class="fa-play">:play:</i> Try the API
 
 Start FastAPI from the [sample guide](sample-application.md) and use the URL printed by the launcher. Check service readiness first, then submit an authorized sample. Check each input for one usable face.
+
+## Copy-paste request
+
+Start the FastAPI demo, then replace the input filenames with approved local test images. Use the port reported by the launcher if it differs from the default shown here.
+
+```bash
+curl -sS http://127.0.0.1:8000/api/compare_face -F 'image1=@reference.jpg' -F 'image2=@comparison.jpg'
+```
+
+Read `data.result` and `data.similarity` when a score is available.

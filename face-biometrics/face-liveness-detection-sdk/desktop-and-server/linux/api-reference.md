@@ -29,7 +29,7 @@ Maximum 15MB and 25 megapixels.
 {% code overflow="wrap" %}
 ```
 {
-    "image1":"<base64-encoded image>",
+    "image":"<base64-encoded image>",
     "threshold": 0.5
 }   
 ```
@@ -56,3 +56,20 @@ The API may return the following error responses.
 ## <i class="fa-play">:play:</i> Try the API
 
 Start FastAPI from the [sample guide](sample-application.md) and use the URL printed by the launcher. Check service readiness first, then submit an authorized sample. Ask for a new capture if the face is obscured or missing.
+
+## Copy-paste request
+
+Start the FastAPI demo, then replace the input filenames with approved local test images. Use the port reported by the launcher if it differs from the default shown here.
+
+```bash
+curl -sS http://127.0.0.1:8000/api/check_liveness -F 'image=@selfie.jpg'
+```
+
+Read the liveness outcome in `data.result`.
+
+To send JSON with the same image, encode the file without line breaks. This example uses GNU `base64` on Ubuntu.
+
+```bash
+IMAGE_B64=$(base64 -w 0 selfie.jpg)
+printf '{"image":"%s"}' "$IMAGE_B64" | curl -sS http://127.0.0.1:8000/api/check_liveness_base64 -H 'Content-Type: application/json' --data-binary @-
+```

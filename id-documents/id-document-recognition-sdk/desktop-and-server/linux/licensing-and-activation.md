@@ -22,7 +22,7 @@ Set the key in the terminal used to run the SDK
 
 {% code overflow="wrap" %}
 ```
-export FR_LICENSE-KEY="<license-key>"
+export LICENSE_KEY="<license-key>"
 ```
 {% endcode %}
 {% endcolumn %}

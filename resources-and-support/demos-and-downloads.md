@@ -1,40 +1,35 @@
 ---
 icon: download
-description: Run local Truverion samples for each SDK workflow.
+description: Find and set up Truverion demos for Linux, Android, and iOS.
 ---
 
 # Demos & Downloads
 
+Choose a project, then follow its setup guide to install the matching SDK assets and activate your license. Check [Platform Compatibility](../get-started/platform-compatibility.md) for toolchain and device requirements.
+
 ## Linux demos
 
-Choose one of the four Ubuntu 22.04 sample guides below. Each guide explains what the demo does and how to run its Streamlit or FastAPI interface. If you need a package, an engine, or a license, [contact Truverion](contact-and-support.md).
+| Project | Package access | Setup and activation |
+| --- | --- | --- |
+| Truverion Face Recognition | [Download ZIP](https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing) | [Installation](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/installation.md) · [Activation](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/licensing-and-activation.md) · [Run demo](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application.md) |
+| Truverion Face Liveness Detection | [Download ZIP](https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing) | [Installation](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/installation.md) · [Activation](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) · [Run demo](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) |
+| Truverion ID Document Recognition | [Download ZIP](https://drive.google.com/file/d/1a649A0x754oN7SQ3qESYLJCkRbT4EmlA/view?usp=sharing) | [Installation](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/installation.md) · [Activation](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/licensing-and-activation.md) · [Run demo](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application.md) |
+| Truverion ID Document Liveness Detection | [Download ZIP](https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing) | [Installation](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/installation.md) · [Activation](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) · [Run demo](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) |
+| Truverion Face Identification (1:N) | [Contact & Support](contact-and-support.md) | [PostgreSQL and pgvector setup, activation, and first search](../build-a-workflow/implement-1-n-face-identification.md) |
 
-- [Truverion Face Recognition](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application.md)
-- [Truverion Face Liveness Detection](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application.md)
-- [Truverion ID Document Recognition](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application.md)
-- [Truverion ID Document Liveness Detection](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/sample-application.md)
-
-Each demo needs matching native assets and a valid license. Run `./install.sh` once, then start Streamlit with `./run_all.sh -s` and FastAPI separately with `./run_all.sh -f`.
+Use the native engine and dependencies specified by the project. Request the corresponding license before running the sample. If a download link requires access, contact Truverion with the project name.
 
 ## Android demos
 
-| Project archive | Setup guide |
-| --- | --- |
-| `Truverion-Face-Android-SDK(Core).zip` | [Face Verify](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) |
-| `Truverion-Face-Android-SDK(Pro).zip` | [Face Verify & Analyze](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) |
-| `Truverion-ID-Recognition-Android.zip` | [ID Scan](../id-documents/id-document-recognition-sdk/mobile/android/installation.md) |
-
-Request the project ZIP and matching license through your authorized package channel. The face ZIPs include their edition’s engine. Obtain the ID Scan engine separately and place it at `libidsdk/idsdk.aar`.
-
-## <i class="fa-users">:users:</i> Face Identification demo
-
-For gallery search, follow [Implement 1:N Face Identification](../build-a-workflow/implement-1-n-face-identification.md). It covers the separate Ubuntu demo and its Streamlit and FastAPI interfaces.
+| Project | Package access | Setup and activation |
+| --- | --- | --- |
+| Face Core | [Contact & Support](contact-and-support.md) for the Core ZIP and license | [Installation and included engine](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) · [Activation](../face-biometrics/face-recognition-sdk/mobile/android/licensing-and-activation.md) |
+| Face Pro | [Contact & Support](contact-and-support.md) for the Pro ZIP and license | [Installation and included engine](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) · [Activation](../face-biometrics/face-recognition-sdk/mobile/android/licensing-and-activation.md) |
+| ID Scan | [Contact & Support](contact-and-support.md) for the project ZIP, licensed `idsdk.aar`, and license | [Installation](../id-documents/id-document-recognition-sdk/mobile/android/installation.md) · [Activation](../id-documents/id-document-recognition-sdk/mobile/android/licensing-and-activation.md) |
 
 ## iOS demos
 
-| Project archive | Setup guide |
-| --- | --- |
-| `Truverion-Face-iOS.zip` | [Truverion Face](../face-biometrics/face-recognition-sdk/mobile/ios/installation.md) |
-| `Truverion-ID-Scan-iOS.zip` | [Truverion ID Scan](../id-documents/id-document-recognition-sdk/mobile/ios/installation.md) |
-
-Request the project archive, compatible iOS frameworks, and the matching license through [Contact & Support](contact-and-support.md).
+| Project | Package access | Setup and activation |
+| --- | --- | --- |
+| Truverion Face | [Contact & Support](contact-and-support.md) for the project ZIP, `facesdk.framework`, and license | [Installation](../face-biometrics/face-recognition-sdk/mobile/ios/installation.md) · [Activation](../face-biometrics/face-recognition-sdk/mobile/ios/licensing-and-activation.md) |
+| Truverion ID Scan | [Contact & Support](contact-and-support.md) for the project ZIP, `idsdk.framework`, `TTVOCRCore.framework`, and license | [Installation](../id-documents/id-document-recognition-sdk/mobile/ios/installation.md) · [Activation](../id-documents/id-document-recognition-sdk/mobile/ios/licensing-and-activation.md) |

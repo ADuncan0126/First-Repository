@@ -4,17 +4,21 @@ icon: id-card
 
 # ID Document Recognition SDK
 
-Use this SDK to read supported fields from an identity document. Extracted fields supported by the engine release is the expected output when the input can be processed.
+Read an identity document image to identify its type and extract supported fields. Some SDK builds also return the document portrait.
 
 ![Capture the document, then read the image, then review extracted fields.](../../.gitbook/assets/id-document-recognition-sdk-workflow.svg)
 
-## <i class="fa-compass">:compass:</i> Choose a starting point
+## Choose a platform
 
-| Goal                   | Start here                                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Run the Linux demo     | [Install the demo](desktop-and-server/linux/installation.md) and [run a sample](desktop-and-server/linux/sample-application.md) |
-| Integrate with FastAPI | [Read the API reference](desktop-and-server/linux/api-reference.md)                                                             |
-| Build a mobile sample  | [Android](mobile/android/) · [iOS package guidance](mobile/ios/)                                                                |
-| Evaluate the output    | [See the evaluation guide](performance-overview.md)                                                                             |
+| Platform | Setup guide | Run the demo |
+| --- | --- | --- |
+| Linux | [Installation](desktop-and-server/linux/installation.md) · [Activation](desktop-and-server/linux/licensing-and-activation.md) | [Streamlit and FastAPI](desktop-and-server/linux/sample-application.md) |
+| Android | [ID Scan setup](mobile/android/README.md) | [Android walkthrough](mobile/android/sample-application.md) |
+| iOS | [Truverion ID Scan setup](mobile/ios/README.md) | [iPhone walkthrough](mobile/ios/sample-application.md) |
 
-See [Supported Documents](/broken/pages/h6RomteMrNBl64g1wl06) before selecting test fixtures.
+## Integrate and evaluate
+
+Confirm document type, side, and field coverage with your SDK release before choosing test images. If your workflow compares the portrait with a selfie, follow [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md).
+
+- [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
+- [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.

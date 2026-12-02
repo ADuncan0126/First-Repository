@@ -4,16 +4,19 @@ icon: file-shield
 
 # ID Document Liveness Detection SDK
 
-Use this SDK to evaluate the liveness of a document image. Expect a document liveness assessment when the image can be processed when the input can be processed.
+Assess an identity document image for signs of a presentation attack. The Linux demo reports a liveness decision and integrity scores.
 
 ![Capture a document, then assess the image, then review the result.](../../.gitbook/assets/id-document-liveness-detection-sdk-workflow.svg)
 
-## <i class="fa-compass">:compass:</i> Choose a starting point
+## Choose a platform
 
-| Goal | Start here |
-| --- | --- |
-| Run the Linux demo | [Install the demo](desktop-and-server/linux/installation.md) and [run a sample](desktop-and-server/linux/sample-application.md) |
-| Integrate with FastAPI | [Read the API reference](desktop-and-server/linux/api-reference.md) |
-| Evaluate the output | [See the evaluation guide](performance-overview.md) |
+| Platform | Setup guide | Run the demo |
+| --- | --- | --- |
+| Linux | [Installation](desktop-and-server/linux/installation.md) · [Activation](desktop-and-server/linux/licensing-and-activation.md) | [Streamlit and FastAPI](desktop-and-server/linux/sample-application.md) |
 
-For a combined verification flow, see [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md).
+## Integrate and evaluate
+
+Use the liveness result alongside any document validation your workflow requires. See [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md) for the combined workflow.
+
+- [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
+- [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.

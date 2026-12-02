@@ -13,7 +13,7 @@ icon: box
 
 ## Get the project
 
-**[Download demo ZIP](https://drive.google.com/file/d/1ON4EqWE67rXu7JF83vcFnDSn9FqYPL8A/view?usp=sharing)**
+<a href="https://drive.google.com/file/d/1ON4EqWE67rXu7JF83vcFnDSn9FqYPL8A/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Recognition-Android.zip</a>
 
 ## Build and run
 

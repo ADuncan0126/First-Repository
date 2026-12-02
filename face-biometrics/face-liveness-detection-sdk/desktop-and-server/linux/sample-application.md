@@ -6,7 +6,7 @@ icon: play
 
 Run **Truverion Face Liveness Detection** on Linux with Streamlit or FastAPI.
 
-**[Download demo ZIP](https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing)**
+<a href="https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Liveness-Detection-Demo.zip</a>
 
 ## Before you begin
 

@@ -18,7 +18,7 @@ Read an identity document image to identify its type and extract supported field
 
 ## Integrate and evaluate
 
-Confirm document type, side, and field coverage with your SDK release before choosing test images. If your workflow compares the portrait with a selfie, follow [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md).
+See [Supported Documents](supported-documents.md) to confirm document types, required sides, and field coverage for your SDK release. If your workflow compares the portrait with a selfie, follow [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md).
 
 - [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
 - [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.

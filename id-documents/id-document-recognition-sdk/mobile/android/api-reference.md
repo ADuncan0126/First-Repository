@@ -4,6 +4,13 @@ icon: code
 
 # API Reference
 
+## Integration sequence
+
+1. Call `IDSDK.setActivation(license)`, then `IDSDK.init(context)` after activation succeeds. Stop and report the error if either step fails.
+2. Prepare a bitmap. For a supported camera frame, use the sample’s `yuv2Bitmap` call.
+3. Call `IDSDK.idcardRecognition` with the prepared image.
+4. Check the returned document type and display only fields and images the engine provides.
+
 ## Calls used by the Android sample
 
 | Call | Role in ID Scan |
@@ -15,6 +22,12 @@ icon: code
 
 The Kotlin sample imports `com.bio.idsdk.IDSDK`. Handle unknown documents and recognition errors before displaying extracted results. Use the licensed engine’s release reference for the full response schema and supported document types.
 
-## <i class="fa-arrow-right">:arrow-right:</i> Test the call sequence
+## Check the result
 
-Run the sample with one usable input and one unusable input. Confirm the app handles processing errors separately from recognition results. [Sample Application](sample-application.md).
+| Outcome | Application behavior |
+| --- | --- |
+| Document type and fields returned | Compare them with a supported test document. Optional fields and portraits may be absent. |
+| Unknown document or unreadable input | Offer a new capture and confirm that the SDK release supports the document type. |
+| Activation or processing error | Show the error separately from a recognition outcome. |
+
+Use [Sample Application](sample-application.md) to test the sequence on a physical device.

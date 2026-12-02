@@ -4,6 +4,13 @@ icon: code
 
 # API Reference
 
+## Integration sequence
+
+1. Call `FaceSDK.setActivation(license)`, then `FaceSDK.init(context.assets)` after activation succeeds. Stop and report the error if either step fails.
+2. Prepare a bitmap. For a supported camera frame, use the sample’s `yuv2Bitmap` call.
+3. Detect one usable face in the enrollment image and extract its template. Repeat for the live capture.
+4. Compare the live and enrolled templates with `FaceSDK.similarityCalculation` and apply the matching threshold. In the combined mode, apply the liveness check before comparing.
+
 ## Calls used by the Android sample
 
 | Call | Role in the face demo |
@@ -19,6 +26,13 @@ The Kotlin samples import `com.bio.facesdk.FaceSDK` and `com.bio.facesdk.FaceDet
 
 Use the selected engine’s release reference for additional parameters and return codes.
 
-## <i class="fa-arrow-right">:arrow-right:</i> Test the call sequence
+## Check the result
 
-Run the sample with one usable input and one unusable input. Confirm the app handles processing errors separately from recognition results. [Sample Application](sample-application.md).
+| Outcome | Application behavior |
+| --- | --- |
+| Matching profile | Check that it is the profile enrolled for the test. |
+| No usable face | Ask for a clearer image with one face in frame. |
+| Usable comparison below threshold | Report no match. |
+| SDK error | Report the error separately from a match outcome. |
+
+Use [Sample Application](sample-application.md) to test the sequence on a physical device.

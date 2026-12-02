@@ -8,8 +8,6 @@ Run the Linux demo to check an ID document image and review the liveness result.
 
 <a href="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" class="button primary">Download the Linux Demo →</a>
 
-<figure><img src="../../../../.gitbook/assets/id-liveness-linux-walkthrough.jpg" alt="Illustrative document upload and liveness result panels"><figcaption>Illustrative mockup with a fictional document. The Streamlit and FastAPI tabs below show the demo workflow.</figcaption></figure>
-
 ## Before you begin
 
 Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Open a terminal in the demo directory and prepare one approved test image with the whole document visible.

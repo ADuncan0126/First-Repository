@@ -9,7 +9,7 @@ icon: user-check
 
 Compare a captured selfie with the portrait on the same person’s identity document. This is **1:1 face verification**. The face comparison provides a similarity score. Your application combines it with document validation, any required liveness checks, and your review policy.
 
-<figure><img src="../.gitbook/assets/selfie-id-comparison.svg" alt="A live selfie and a portrait from a fictional ID document feed one face comparison."><figcaption><p>Compare the selfie with the portrait from the same verification session. The illustration uses a fictional card.</p></figcaption></figure>
+![A phone selfie beside a matching portrait on a fictional identity card.](../.gitbook/assets/truverion-selfie-id-comparison-banner.jpg)
 
 ## <i class="fa-list-check">:list-check:</i> Before you begin
 

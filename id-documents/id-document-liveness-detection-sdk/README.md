@@ -6,7 +6,7 @@ icon: file-shield
 
 Assess an identity document image for signs of a presentation attack. The Linux demo reports a liveness decision and integrity scores.
 
-![Capture a document, then assess the image, then review the result.](../../.gitbook/assets/id-document-liveness-detection-sdk-workflow.svg)
+![A light sweep across the security foil on a fictional identity card.](../../.gitbook/assets/truverion-id-document-liveness-detection-banner.jpg)
 
 ## Choose a platform
 

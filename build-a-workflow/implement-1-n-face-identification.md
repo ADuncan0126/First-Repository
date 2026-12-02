@@ -13,7 +13,7 @@ Enroll reference photos once, then search the saved gallery with a **probe photo
 
 ## <i class="fa-box">:box:</i> Set up the Linux demo
 
-Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip` .
+Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip`, then open a terminal in the extracted directory.
 
 {% embed url="https://drive.google.com/file/d/1h9zORROOPeoqNprWhikAUZFg0qQaTbYP/view?usp=sharing" %}
 
@@ -55,7 +55,7 @@ Both services default to the local `truverion` database as the current Linux use
 3. Upload a probe photo and run the search. Review the enrolled filename, similarity score, and threshold decision in the ranked results. Try a photo of someone whose reference is enrolled, then try a photo of someone absent from the gallery.
 4. If you used an earlier SQLite or Qdrant gallery, re-enroll the original photos to populate PostgreSQL.
 
-Enroll up to **50 photos or 49 MiB per batch**. Each photo can be up to **15 MiB and 20 megapixels**. These upload limits apply to a batch, while the saved gallery can contain photos from multiple batches.
+Enroll up to **50 photos per batch**, with a combined limit of **49 MiB**. Each photo can be up to **15 MiB and 20 megapixels**. These upload limits apply to a batch, while the saved gallery can contain photos from multiple batches.
 
 ## <i class="fa-code">:code:</i> Use the FastAPI endpoints
 
@@ -75,6 +75,37 @@ curl http://127.0.0.1:8000/api/search \
   -F 'probe=@probe.jpg' \
   -F 'threshold=0.67' \
   -F 'top_k=5'
+```
+
+### Verify the gallery and search
+
+1. Check that enrollment returns an `ids` list. Call `GET /api/gallery` and confirm that the returned photos include the enrolled filename.
+2. Search with a different approved photo of the same enrolled person. Confirm that the expected candidate appears and check `meets_threshold`.
+3. Search with a photo of someone absent from the gallery. Check the outcome even if the response includes ranked candidates.
+
+```bash
+curl -sS http://127.0.0.1:8000/health
+curl -sS http://127.0.0.1:8000/api/gallery
+```
+
+For example, a saved-gallery search can return the following shape. The score and timing are illustrative.
+
+```json
+{
+  "status": "match",
+  "threshold": 0.67,
+  "gallery_size": 2,
+  "match_count": 1,
+  "candidates": [
+    {
+      "gallery_id": "11111111-1111-4111-8111-111111111111",
+      "label": "portrait-a.jpg",
+      "similarity": 0.81,
+      "meets_threshold": true
+    }
+  ],
+  "processing_time_ms": 42.8
+}
 ```
 
 The saved search defaults to a threshold of `0.67` and returns up to five candidates. Set `top_k` from 1 to 50. Each candidate includes `gallery_id`, `label`, `similarity`, and `meets_threshold`. `gallery_size` counts all enrolled photos, and `match_count` counts qualifying candidates in the returned list.

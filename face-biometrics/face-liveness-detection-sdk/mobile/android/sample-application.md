@@ -13,7 +13,7 @@ Use the Android sample to see how the app checks liveness before comparing a liv
 
 Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Launch the app on a physical Android phone and confirm the SDK is ready.
 
-<figure><img src="../../../../.gitbook/assets/face-liveness-android-walkthrough.jpg" alt="Android liveness mockup showing a camera score indicator, a retry state, and a completed match."><figcaption>Illustrative mockup with synthetic faces. Screen layouts and controls may differ from the app.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-face-liveness-android-sample-walkthrough.jpg" alt="Four Android screens showing the home screen, the live recognition and liveness score, registered faces, and threshold settings."><figcaption><p>Truverion Face Liveness Detection for Android. Read left to right across the top row, then the bottom row.</p></figcaption></figure>
 
 ## Run liveness and recognition
 

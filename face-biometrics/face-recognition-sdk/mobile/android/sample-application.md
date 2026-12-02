@@ -4,17 +4,30 @@ icon: play
 
 # Sample Application
 
+Run **Face Core** or **Face Pro** on a physical Android phone. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then confirm the app reports that the SDK is ready.
+
 <table><thead><tr><th width="76">Edition</th><th width="196">Launcher name</th><th>Application ID</th><th>Workflows</th></tr></thead><tbody><tr><td>Core</td><td>Face Verify</td><td><code>tech.truverion.face.core</code></td><td>Face recognition and liveness-gated recognition</td></tr><tr><td>Pro</td><td>Face Verify &#x26; Analyze</td><td><code>tech.truverion.face.pro</code></td><td>Core workflows plus face analysis</td></tr></tbody></table>
 
-Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then launch the app and check the SDK status.
+<figure><img src="../../../../.gitbook/assets/face-recognition-android-walkthrough.jpg" alt="Android face recognition concept showing camera capture, photo review, and a match result."><figcaption>Illustrative mockup with a synthetic face. Screen layouts and controls may differ from the app.</figcaption></figure>
 
-1. Register one face with the registration camera or a selected photo, then save the profile under a name.
-2. Choose **Face recognition** to compare the camera input with saved profiles. Choose **Liveness + recognition** to require a passing liveness check before matching.
-3. Review the matched profile and similarity score. In the liveness-enabled flow, the preview also shows the liveness score when available.
-4. On **Pro**, open **Face analysis** to inspect the additional attributes available from a camera capture or photo.
+## Register a face
 
-Obtain the Core or Pro project ZIP through your authorized package channel. Each archive includes its edition’s face engine and requires its own license.
+1. Open the registration camera or select an enrollment photo.
+2. Use one clear, well-lit face. Review the image and retake it if the face is unclear or partly out of frame.
+3. Save the profile under a name you can recognize during testing.
 
-## <i class="fa-arrow-right">:arrow-right:</i> Connect the demo to your integration
+## Run recognition
 
-Use the API reference to trace which calls produce the result on the demo screen. [API Reference](api-reference.md).
+1. Choose **Face recognition** to test matching or **Liveness + recognition** to also check the live capture. Allow camera access if prompted.
+2. Center one face in the preview. In the combined mode, look for the live liveness score when the SDK can assess the face.
+3. Complete the capture and review the match result. A successful match identifies the enrolled profile and shows its similarity score. In the combined mode, the liveness check also has to pass.
+
+## Check the result
+
+| What you see | What to check |
+| --- | --- |
+| A matching profile | Confirm it is the profile you enrolled and review the similarity score. |
+| No matching profile | Check that the reference is enrolled, then try a clearer capture. Use an unenrolled test subject to verify the no-match case. |
+| Capture needs to be retried | Return to the camera, improve lighting, and keep one unobstructed face in view. |
+
+On Pro, use **Face analysis** to inspect the additional face attributes from a camera capture or photo. See the [API Reference](api-reference.md) for the calls that produce the result.

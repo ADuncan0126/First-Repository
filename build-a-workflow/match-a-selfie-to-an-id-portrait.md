@@ -13,7 +13,7 @@ Compare a captured selfie with the portrait on the same person’s identity docu
 
 ## <i class="fa-list-check">:list-check:</i> Before you begin
 
-* Use a licensed Face Recognition package and an approved way to obtain the document portrait. Check [Supported Documents](/broken/pages/h6RomteMrNBl64g1wl06) for coverage by engine release.
+* Use a licensed Face Recognition package and an approved way to obtain the document portrait. Check [Supported Documents](../id-documents/id-document-recognition-sdk/supported-documents.md) for coverage by engine release.
 * Decide which face liveness, document liveness, and document validation checks your workflow requires. Set rules for alternative verification and review before handling real submissions.
 * Explain why the images are collected, obtain any required consent, and define who can access the images, how long they are retained, and how they are deleted. Build and test with synthetic or authorized fixtures.
 
@@ -29,6 +29,18 @@ Compare a captured selfie with the portrait on the same person’s identity docu
 Truverion’s Linux demo services expose individual checks. Your application coordinates the session, passes results between steps, and applies the final verification policy.
 {% endhint %}
 
+## Try the comparison on Linux
+
+After obtaining a usable portrait and running the checks your workflow requires, start the Face Recognition FastAPI sample. Submit the selfie and the extracted portrait as two separate image files.
+
+```bash
+curl -sS http://127.0.0.1:8000/api/compare_face \
+  -F 'image1=@selfie.jpg' \
+  -F 'image2=@id-portrait.jpg'
+```
+
+Use the port printed by the demo launcher if it differs from `8000`. Inspect `data.result` and `data.similarity` when available. Keep these values separate from face liveness, document liveness, and document validation in your application. See the [Face Recognition API reference](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/api-reference.md) for example responses and request options.
+
 ## <i class="fa-code-branch">:code-branch:</i> Handle the outcome
 
 <figure><img src="../.gitbook/assets/selfie-id-decision-routing.svg" alt="Poor captures prompt recapture, transient errors prompt a bounded retry, failed or inconclusive checks route to review or an alternative, and passing checks continue."><figcaption><p>Choose the next action based on the type of result.</p></figcaption></figure>
@@ -38,6 +50,7 @@ Truverion’s Linux demo services expose individual checks. Your application coo
 | Image quality is insufficient                        | Give specific capture guidance and allow a limited number of recaptures.                                                        |
 | Required liveness or document validation fails       | Stop automatic progression. Apply your review or alternative verification policy.                                               |
 | Face similarity falls below the configured threshold | Record a non-match. Use your review or alternative verification policy for unresolved cases.                                    |
+| Portrait or comparison score unavailable | Check the input or request a new capture. If a usable portrait or score remains unavailable, follow your alternative verification path. |
 | SDK unavailable or request times out                 | Record a technical error. Use a bounded retry for transient failures and offer an alternative if the service stays unavailable. |
 | Face comparison and all other required checks pass   | Continue to the next step in your proofing workflow.                                                                            |
 

@@ -4,20 +4,32 @@ icon: key
 
 # Licensing & Activation
 
-Request a license for the exact `applicationId` in `app/build.gradle`.
+Use the license issued for your **Android app identifier and SDK build**. Complete [Installation](installation.md) so the project has the matching native SDK files.
 
-The sample uses `tech.truverion.id.rec`. Its namespace is also `tech.truverion.id.rec`.
+## Check the app identifier
 
-Save the license as `app/src/main/assets/license` with no extension, then rebuild the app. The sample reads that asset at startup, calls `IDSDK.setActivation(license)`, then initializes the SDK after activation succeeds. Check the home screen for SDK status before testing.
+`tech.truverion.id.rec`
 
-| Symptom | Check |
+Open the app module’s Gradle file and check `applicationId`. If you build under a different identifier, request a license for that identifier.
+
+## Add the license
+
+1. Save the issued value as `app/src/main/assets/license`. Use the filename `license` with no extension.
+2. Confirm the file is in the app module’s `src/main/assets` directory.
+3. Rebuild and run on a physical Android phone.
+
+## Verify activation
+
+Check the home screen for **SDK ready**. Run a known-good input using the [Sample Application](sample-application.md) to confirm that the engine can process it.
+
+At startup, the app reads the license from its bundled assets, calls `IDSDK.setActivation(license)`, and initializes the engine after activation succeeds. See the [API Reference](api-reference.md) for the call sequence.
+
+## If activation fails
+
+| What you see | What to check |
 | --- | --- |
-| License asset missing | Check the asset path and confirm the file is named `license`. |
-| Activation fails | Confirm that the license matches both the exact application ID and the engine release. Check whether the license has expired. |
-| Activation succeeds but initialization fails | Check the engine file, its assets, and device ABI. Use the initialization code shown by the app when requesting support. |
+| License missing | Check `app/src/main/assets/license`, confirm the file has a value, and rebuild to include it in the app. |
+| License rejected | Compare the application ID with the one on the issued license. Check the SDK release and license validity. |
+| Activation succeeds but initialization fails | Check the matching AAR, its bundled assets, and the device ABI. |
 
-Keep license files and activation values out of public repositories and logs.
-
-## <i class="fa-arrow-right">:arrow-right:</i> Verify your license
-
-Check that the home screen reports the SDK ready after rebuilding. Run one authorized sample before integrating. [Sample Application](sample-application.md).
+If the issue persists, send the exact status or error code, app identifier, and SDK version to [Contact & Support](../../../../resources-and-support/contact-and-support.md). Keep the license value and file private.

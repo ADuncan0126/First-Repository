@@ -4,25 +4,35 @@ icon: key
 
 # Licensing & Activation
 
-Request a license for the exact `applicationId` in `app/build.gradle`.
+Use the license issued for your **Android app identifier and SDK build**. Complete [Installation](installation.md) so the project has the matching native SDK files.
 
-| Edition | Launcher name | Application ID | Workflows |
-| --- | --- | --- | --- |
-| Core | Face Verify | `tech.truverion.face.core` | Face recognition and liveness-gated recognition |
-| Pro | Face Verify & Analyze | `tech.truverion.face.pro` | Core workflows plus face analysis |
+## Check the app identifier
 
-Both face projects use the source namespace `tech.truverion.face`. Use the edition’s application ID when requesting the license.
-
-Save the license as `app/src/main/assets/license` with no extension, then rebuild the app. The sample reads that asset at startup, calls `FaceSDK.setActivation(license)`, then initializes the SDK after activation succeeds. Check the home screen for SDK status before testing.
-
-| Symptom | Check |
+| Edition | Application ID |
 | --- | --- |
-| License asset missing | Check the asset path and confirm the file is named `license`. |
-| Activation fails | Confirm that the license matches both the exact application ID and the engine release. Check whether the license has expired. |
-| Activation succeeds but initialization fails | Check the engine file, its assets, and device ABI. Use the initialization code shown by the app when requesting support. |
+| Face Core | `tech.truverion.face.core` |
+| Face Pro | `tech.truverion.face.pro` |
 
-Keep license files and activation values out of public repositories and logs.
+Open the app module’s Gradle file and check `applicationId`. Both editions use the source namespace `tech.truverion.face`. Request the license using the edition’s application ID. If you build under a different identifier, request a license for that identifier.
 
-## <i class="fa-arrow-right">:arrow-right:</i> Verify your license
+## Add the license
 
-Check that the home screen reports the SDK ready after rebuilding. Run one authorized sample before integrating. [Sample Application](sample-application.md).
+1. Save the issued value as `app/src/main/assets/license`. Use the filename `license` with no extension.
+2. Confirm the file is in the app module’s `src/main/assets` directory.
+3. Rebuild and run on a physical Android phone.
+
+## Verify activation
+
+Check the home screen for **SDK ready**. Run a known-good input using the [Sample Application](sample-application.md) to confirm that the engine can process it.
+
+At startup, the app reads the license from its bundled assets, calls `FaceSDK.setActivation(license)`, and initializes the engine after activation succeeds. See the [API Reference](api-reference.md) for the call sequence.
+
+## If activation fails
+
+| What you see | What to check |
+| --- | --- |
+| License missing | Check `app/src/main/assets/license`, confirm the file has a value, and rebuild to include it in the app. |
+| License rejected | Compare the application ID with the one on the issued license. Check the SDK release and license validity. |
+| Activation succeeds but initialization fails | Check the matching AAR, its bundled assets, and the device ABI. |
+
+If the issue persists, send the exact status or error code, app identifier, and SDK version to [Contact & Support](../../../../resources-and-support/contact-and-support.md). Keep the license value and file private.

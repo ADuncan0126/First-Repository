@@ -4,18 +4,32 @@ icon: key
 
 # Licensing & Activation
 
-The sample uses the bundle identifier **`tech.truverion.face.ios`**. Request an iOS SDK license for that exact identifier and engine release.
+Use the license issued for your **iOS app identifier and SDK build**. Complete [Installation](installation.md) so the project has the matching native SDK files.
 
-1. Open the included `license.txt` beside `TruverionFace.xcodeproj` and add the issued license.
-2. Confirm that `license.txt` is copied into the app target’s bundle resources.
-3. Rebuild and launch on the iPhone. The home screen should show **SDK ready**.
+## Check the app identifier
 
-The app reads `license.txt` from `Bundle.main`, trims surrounding whitespace, and calls `FaceSDK.setActivation(license)`. It calls `FaceSDK.initSDK()` after successful activation.
+`tech.truverion.face.ios`
 
-## <i class="fa-key">:key:</i> Diagnose activation
+In Xcode, select the app target and check its bundle identifier under **Signing & Capabilities**. If you build under a different identifier, request a license for that identifier.
 
-- **License missing.** Check that the file has a value and is included in the app target’s resources.
-- **Bundle ID mismatch.** Compare the license’s registered identifier with the app target in Xcode. If you build under a different identifier, obtain a license for it.
-- **Activation or initialization error.** Confirm the license validity and framework release. Send the exact status or error code to [Contact & Support](../../../../resources-and-support/contact-and-support.md).
+## Add the license
 
-Keep license values out of public repositories, screenshots, and logs.
+1. Put the issued value in `license.txt` beside `TruverionFace.xcodeproj`.
+2. In Xcode, check that `license.txt` is included in the app target’s **Copy Bundle Resources** build phase.
+3. Rebuild and run on a physical iPhone.
+
+## Verify activation
+
+Check the home screen for **SDK ready**. Run a known-good input using the [Sample Application](sample-application.md) to confirm that the engine can process it.
+
+At startup, the app reads `license.txt` from `Bundle.main`, calls `FaceSDK.setActivation(license)`, and initializes the engine after activation succeeds. See the [API Reference](api-reference.md) for the call sequence.
+
+## If activation fails
+
+| What you see | What to check |
+| --- | --- |
+| License missing | Check `license.txt`, confirm the file has a value, and rebuild to include it in the app. |
+| License rejected | Compare the bundle identifier with the one on the issued license. Check the SDK release and license validity. |
+| Activation succeeds but initialization fails | Check that the matching frameworks are linked and embedded in the app target. |
+
+If the issue persists, send the exact status or error code, app identifier, and SDK version to [Contact & Support](../../../../resources-and-support/contact-and-support.md). Keep the license value and file private.

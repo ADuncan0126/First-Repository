@@ -10,15 +10,15 @@ Read an identity document image to identify its type and extract supported field
 
 ## Choose a platform
 
-| Platform | Setup guide | Run the demo |
-| --- | --- | --- |
-| Linux | [Installation](desktop-and-server/linux/installation.md) · [Activation](desktop-and-server/linux/licensing-and-activation.md) | [Streamlit and FastAPI](desktop-and-server/linux/sample-application.md) |
-| Android | [ID Scan setup](mobile/android/README.md) | [Android walkthrough](mobile/android/sample-application.md) |
-| iOS | [Truverion ID Scan setup](mobile/ios/README.md) | [iPhone walkthrough](mobile/ios/sample-application.md) |
+| Platform | Setup guide                                                                                                                   | Run the demo                                                            |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Linux    | [Installation](desktop-and-server/linux/installation.md) · [Activation](desktop-and-server/linux/licensing-and-activation.md) | [Streamlit and FastAPI](desktop-and-server/linux/sample-application.md) |
+| Android  | [ID Scan setup](mobile/android/)                                                                                              | [Android walkthrough](mobile/android/sample-application.md)             |
+| iOS      | [Truverion ID Scan setup](mobile/ios/)                                                                                        | [iPhone walkthrough](mobile/ios/sample-application.md)                  |
 
 ## Integrate and evaluate
 
-See [Supported Documents](supported-documents.md) to confirm document types, required sides, and field coverage for your SDK release. If your workflow compares the portrait with a selfie, follow [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md).
+See [Supported Documents](/broken/pages/hR0IfwBakqQYsAntApuD) to confirm document types, required sides, and field coverage for your SDK release. If your workflow compares the portrait with a selfie, follow [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md).
 
-- [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
-- [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.
+* [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
+* [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.

@@ -50,7 +50,6 @@
 ## ID Documents
 
 * [ID Document Recognition SDK](id-documents/id-document-recognition-sdk/README.md)
-  * [Supported Documents](id-documents/id-document-recognition-sdk/supported-documents.md)
   * [Performance Overview](id-documents/id-document-recognition-sdk/performance-overview.md)
   * [Desktop & Server](id-documents/id-document-recognition-sdk/desktop-and-server/README.md)
     * [Linux](id-documents/id-document-recognition-sdk/desktop-and-server/linux/README.md)

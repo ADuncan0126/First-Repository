@@ -1,6 +1,8 @@
 ---
+description: >-
+  Enroll photos in a PostgreSQL gallery and run 1:N face searches with the
+  Truverion Linux demo.
 icon: users
-description: Enroll photos in a PostgreSQL gallery and run 1:N face searches with the Truverion Linux demo.
 ---
 
 # Implement 1:N Face Identification
@@ -11,7 +13,9 @@ Enroll reference photos once, then search the saved gallery with a **probe photo
 
 ## <i class="fa-box">:box:</i> Set up the Linux demo
 
-Use **Ubuntu 22.04 x86-64**. Obtain `Truverion-Face-Identification-Demo.zip` through [Contact & Support](../resources-and-support/contact-and-support.md) and extract it.
+Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip` .
+
+{% embed url="https://drive.google.com/file/d/1h9zORROOPeoqNprWhikAUZFg0qQaTbYP/view?usp=sharing" %}
 
 1. Copy the compatible Face Identification SDK's complete `engine/` and `dependency/` directories into the project root. The adapter uses Recognito's `engine.header.detect_face_api(image)` and reads its 2048-byte template as 512 little-endian float32 values.
 2. From the extracted project directory, run `./install.sh`.
@@ -40,9 +44,9 @@ Both services default to the local `truverion` database as the current Linux use
 
 ### Launch and verify
 
-- Run `./run_all.sh` for both services, `./run_all.sh -s` for Streamlit only, or `./run_all.sh -f` for FastAPI only.
-- Open Streamlit at `http://127.0.0.1:8501` or the API docs at `http://127.0.0.1:8000/docs`.
-- Check SDK activation at `http://127.0.0.1:8000/health`. Check database connectivity separately with `GET /api/gallery`. An empty gallery on a fresh install is expected.
+* Run `./run_all.sh` for both services, `./run_all.sh -s` for Streamlit only, or `./run_all.sh -f` for FastAPI only.
+* Open Streamlit at `http://127.0.0.1:8501` or the API docs at `http://127.0.0.1:8000/docs`.
+* Check SDK activation at `http://127.0.0.1:8000/health`. Check database connectivity separately with `GET /api/gallery`. An empty gallery on a fresh install is expected.
 
 ## <i class="fa-images">:images:</i> Enroll and search
 
@@ -55,12 +59,12 @@ Enroll up to **50 photos or 49 MiB per batch**. Each photo can be up to **15 MiB
 
 ## <i class="fa-code">:code:</i> Use the FastAPI endpoints
 
-| Endpoint | Purpose |
-| --- | --- |
-| `POST /api/gallery` | Enroll photos using repeated multipart `gallery` fields. Returns the new photo UUIDs. |
-| `GET /api/gallery` | List enrolled photos. Pass the returned `next_cursor` as `cursor` for the next page. |
-| `DELETE /api/gallery/{photo_id}` | Remove an enrolled photo by UUID. |
-| `POST /api/search` | Search the saved gallery with one multipart `probe` file. |
+| Endpoint                         | Purpose                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------- |
+| `POST /api/gallery`              | Enroll photos using repeated multipart `gallery` fields. Returns the new photo UUIDs. |
+| `GET /api/gallery`               | List enrolled photos. Pass the returned `next_cursor` as `cursor` for the next page.  |
+| `DELETE /api/gallery/{photo_id}` | Remove an enrolled photo by UUID.                                                     |
+| `POST /api/search`               | Search the saved gallery with one multipart `probe` file.                             |
 
 ```bash
 curl http://127.0.0.1:8000/api/gallery \
@@ -81,13 +85,13 @@ For a one-off search, send repeated `gallery` fields with the probe to `POST /ap
 
 Saved-gallery search ranks embeddings by exact cosine similarity and normalizes the score with `(cosine + 1) / 2`. A candidate passes when its score is **strictly greater than** the threshold.
 
-| Outcome | What to check |
-| --- | --- |
-| `match` | At least one returned candidate exceeds the threshold. Review the ranked candidates before making an identity decision. |
-| `no_match` | No returned candidate exceeds the threshold. Below-threshold candidates can still appear. |
-| HTTP `409` | The saved gallery is empty. Enroll reference photos first. |
-| HTTP `413` or `422` | Check upload limits, image quality, and request fields. |
-| HTTP `503` | Check SDK status and database connectivity separately. Verify the license, database role, pgvector extension, and schema. |
+| Outcome             | What to check                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `match`             | At least one returned candidate exceeds the threshold. Review the ranked candidates before making an identity decision.   |
+| `no_match`          | No returned candidate exceeds the threshold. Below-threshold candidates can still appear.                                 |
+| HTTP `409`          | The saved gallery is empty. Enroll reference photos first.                                                                |
+| HTTP `413` or `422` | Check upload limits, image quality, and request fields.                                                                   |
+| HTTP `503`          | Check SDK status and database connectivity separately. Verify the license, database role, pgvector extension, and schema. |
 
 Calibrate with enrolled and unenrolled probes under representative capture conditions and gallery sizes. Measure false positive and false negative identification rates at the selected threshold and rank. See [NIST FRTE 1:N Identification](https://pages.nist.gov/frvt/html/frvt1N.html).
 

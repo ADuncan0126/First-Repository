@@ -4,26 +4,25 @@ icon: box
 
 # Installation
 
-## Requirements
+## Before you begin
 
-- Android Studio with JDK 17 selected as the Gradle JVM.
-- Android SDK Platform 34. The sample compiles and targets API 34, with minimum API 24 (Android 7.0).
-- A physical ARM Android phone (`arm64-v8a` or `armeabi-v7a`) for camera testing. Enable USB debugging for deployment from Android Studio.
-- Network access on first sync for Gradle and dependencies. The project pins Gradle 7.5, Android Gradle Plugin 7.4.1, and Kotlin 1.8.0.
+- Android Studio with JDK 17 selected for Gradle and Android SDK Platform 34.
+- A physical ARM phone running Android 7.0 or newer. Enable USB debugging to run the sample from Android Studio.
+- The project ZIP and a matching license. Obtain the licensed `idsdk.aar` separately.
 
-## Build the sample
+Find the project under [Demos & Downloads](../../../../resources-and-support/demos-and-downloads.md).
 
-1. Extract the project ZIP and open the directory containing `settings.gradle` in Android Studio.
-2. Place your licensed document recognition AAR at `libidsdk/idsdk.aar`. The source ZIP requires this file before it can compile. The camera module uses the bundled `libfotoapparat/fotoapparat-2.7.0.aar`.
-3. Add your [license asset](licensing-and-activation.md) and sync Gradle.
-4. Select the `app` run configuration and deploy to the connected phone. For a command-line debug build from the project root, run `./gradlew :app:assembleDebug` on macOS or Linux, or `gradlew.bat :app:assembleDebug` on Windows. The APK is under `app/build/outputs/apk/debug/`.
+## Build and run
 
-If Gradle 7.5 times out on first sync, check access to the Gradle distribution URL and its redirects, Google Maven, and Maven Central, then retry. Keep the HTTPS wrapper URL so the project works on other machines.
+1. Extract the ZIP and open the folder containing `settings.gradle` in Android Studio.
+2. Place the licensed AAR at `libidsdk/idsdk.aar`.
+3. [Add your license](licensing-and-activation.md), then sync Gradle using the included wrapper.
+4. Connect your phone, select the `app` configuration, and click **Run**.
 
-## Integrate the SDK into another project
+If Gradle times out during the first sync, check access to the Gradle distribution and Maven repositories, then retry. When the home screen shows **SDK ready**, open the [sample walkthrough](sample-application.md).
 
-Add the matching local `libidsdk` module and declare it in your app dependencies as `implementation project(':libidsdk')`. Mirror the demo’s camera permission and runtime permission handling if you use live capture, and [activate the SDK](licensing-and-activation.md) before processing inputs.
+## Build from the terminal
 
-## <i class="fa-arrow-right">:arrow-right:</i> Verify your build
+From the project root, run `./gradlew :app:assembleDebug` on macOS or Linux, or `gradlew.bat :app:assembleDebug` on Windows. Find the APK in `app/build/outputs/apk/debug/`.
 
-Launch the app on the phone and check SDK status. Once it is ready, run the sample workflow. [Sample Application](sample-application.md).
+To use the SDK in another project, add the matching local module and declare `implementation project(':libidsdk')` in your app dependencies. Follow the [API reference](api-reference.md) for activation and initialization.

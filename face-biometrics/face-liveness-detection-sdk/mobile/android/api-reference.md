@@ -4,7 +4,11 @@ icon: code
 
 # API Reference
 
-## Calls used by the Android sample
+Use these calls in the same order as the Android sample. Activate the SDK, initialize it, then process the input only if both steps succeed.
+
+Read the liveness result before comparing the live face with an enrolled template. Handle an unusable capture separately.
+
+## Calls used by the sample
 
 | Call | Role in the face demo |
 | --- | --- |
@@ -15,10 +19,4 @@ icon: code
 | `FaceSDK.templateExtraction(bitmap, face)` | Creates a template for a detected face. |
 | `FaceSDK.similarityCalculation(template, enrolledTemplate)` | Compares two templates and returns a similarity score. |
 
-The Kotlin samples import `com.bio.facesdk.FaceSDK` and `com.bio.facesdk.FaceDetectionParam`. Require one usable face for enrollment. The demo checks the liveness score against its configured threshold before template comparison. Treat recapture, failure to match, and SDK errors as separate outcomes.
-
-Use the selected engine’s release reference for additional parameters and return codes.
-
-## <i class="fa-arrow-right">:arrow-right:</i> Test the call sequence
-
-Run the sample with one usable input and one unusable input. Confirm the app handles processing errors separately from recognition results. [Sample Application](sample-application.md).
+Run the [sample walkthrough](sample-application.md) to see the calls in context. Use the supplied SDK release reference for complete signatures and error codes.

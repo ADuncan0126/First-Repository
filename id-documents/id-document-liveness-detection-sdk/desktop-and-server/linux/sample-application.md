@@ -4,17 +4,15 @@ icon: play
 
 # Sample Application
 
-## ID Document Liveness sample application
-
 Run the Linux demo to check an ID document image and review the liveness result.
 
 <a href="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" class="button primary">Download the Linux Demo →</a>
 
-### Before you begin
+## Before you begin
 
-Complete <mark style="color:$primary;">installation</mark> and <mark style="color:$primary;">Licensing & Activation</mark>. Open a terminal in the demo direcotory.
+Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Open a terminal in the demo directory and prepare one approved test image with the whole document visible.
 
-### Run the demo
+## Run the demo
 
 {% tabs %}
 {% tab title="Streamlit" icon="browser" %}
@@ -41,7 +39,7 @@ Complete <mark style="color:$primary;">installation</mark> and <mark style="colo
 {% endcode %}
 
 1. Copy the Server URL shown in the terminal.
-2. In Postman, send `POST /process_image` with the image of ID in `image`.
+2. In Postman, send `POST /process_image` as multipart form data, using the `image` field for the document image.
 3. Review the result.
 
 <figure><img src="../../../../.gitbook/assets/4_3.jpg" alt="ID Document Liveness Detection demo walkthrough screenshot 3"><figcaption>ID Document Liveness Detection demo walkthrough screenshot 3.</figcaption></figure>
@@ -50,4 +48,10 @@ Complete <mark style="color:$primary;">installation</mark> and <mark style="colo
 
 ## <i class="fa-circle-check">:circle-check:</i> Check the result
 
-Expect a document liveness assessment when the image can be processed. Use a sharp image with the entire document visible. For the request fields and error responses, see the [API reference](api-reference.md).
+| What you see | What to check |
+| --- | --- |
+| A liveness result | Review the reported decision and individual integrity scores when available. |
+| A spoof result | Review the scores against the threshold and apply your workflow’s retry or review policy. |
+| A request or processing error | Check file size and format, then confirm that the service and SDK are ready. |
+
+See the [API reference](api-reference.md) for request fields, score definitions, and error responses.

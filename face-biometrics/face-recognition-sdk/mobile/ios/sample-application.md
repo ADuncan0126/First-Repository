@@ -6,7 +6,7 @@ icon: play
 
 Run **Truverion Face** on a physical iPhone. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then confirm the app reports that the SDK is ready.
 
-<figure><img src="../../../../.gitbook/assets/face-recognition-ios-walkthrough.jpg" alt="iOS face recognition concept showing camera capture, photo review, and a match result."><figcaption>Illustrative mockup with a synthetic face. Screen layouts and controls may differ from the app.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-face-ios-sample-walkthrough.jpg" alt="Six Truverion Face iOS screens in order: Home, Register a face, Liveness + recognition, Match result, Registered faces, and Settings."><figcaption><p>Truverion Face for iOS. Read left to right across the top row, then the bottom row.</p></figcaption></figure>
 
 ## Register a face
 

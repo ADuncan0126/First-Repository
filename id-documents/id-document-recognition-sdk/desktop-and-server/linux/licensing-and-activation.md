@@ -4,58 +4,47 @@ icon: key
 
 # Licensing & Activation
 
-Activate the ID Document Recognition SDK after completing Installation.
+Activate **Truverion ID Document Recognition** on the Linux host that will run the demo. Complete [Installation](installation.md) first.
 
-### **Request a license**
+## Request a license
 
-Include your SDK version and intended use in your request.
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use. If the license issuer asks for a hardware ID, obtain it on the target host using the instructions for your SDK release.
 
-<a href="../../../../resources-and-support/contact-and-support.md" class="button primary">Contact Truverion for licensing →</a>
+## Configure activation
 
-### **Configure activation**
+Use the activation method issued for your build. Run the demo from the folder containing `run_all.sh`.
 
-{% columns %}
-{% column %}
-**Online key**
+{% tabs %}
+{% tab title="Online key" %}
 
-Set the key in the terminal used to run the SDK
+Set `LICENSE_KEY` in the same terminal that will launch the demo. Replace the placeholder locally.
 
-{% code overflow="wrap" %}
+```bash
+export LICENSE_KEY="<issued-license-key>"
 ```
-export LICENSE_KEY="<license-key>"
-```
-{% endcode %}
-{% endcolumn %}
 
-{% column %}
-**Offline license file**
+{% endtab %}
+{% tab title="Offline file" %}
 
-Place the license file in the demo directory
+Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it.
 
-{% code overflow="wrap" %}
-```
-license.txt
-```
-{% endcode %}
-{% endcolumn %}
-{% endcolumns %}
+{% endtab %}
+{% endtabs %}
 
-{% hint style="info" %}
-The demo tries the online key first when both credential are configured.
-{% endhint %}
+Keep the key or license file private. Share a redacted error code or message if you need help.
 
-### Verify activation
+## Verify activation
 
-In Streamlit, look for `Recognition Engine Active`
+1. Start Streamlit with `./run_all.sh -s` or FastAPI with `./run_all.sh -f`.
+2. Check the status shown in Streamlit or request `GET /health` on the FastAPI service. Use the address and port shown by the launcher.
+3. Run an approved input from the [Sample Application](sample-application.md). Confirm the SDK returns the expected result for that input. The health response alone does not prove that inference succeeds.
 
-In FastAPI, send a sample recognition request, then check `GET /health` for `ready: true` and `state: "active".`
+## If activation fails
 
+| Symptom | What to check |
+| --- | --- |
+| Key or file is missing | Check the environment variable in the shell used to launch the demo, or confirm `license.txt` is in the demo root and readable. |
+| License is rejected | Check the license type, SDK build, and target host. Verify the hardware ID if the license is bound to one. |
+| Native engine fails to initialize | Check the files under `engine/bin/` and the matching native dependencies in the installation guide. |
 
-
-### **Troubleshooting**
-
-<table><thead><tr><th width="271">Symptom</th><th>What to check</th></tr></thead><tbody><tr><td><strong>No license configured</strong></td><td>Check <code>LICENSE_KEY</code> or <code>license.txt</code>.</td></tr><tr><td><strong>License activation failed</strong></td><td>Verify the license and record the SDK error code.</td></tr><tr><td><strong>SDK initialization failed</strong></td><td>Check <code>engine/bin/</code> and the native libraries.</td></tr></tbody></table>
-
-## <i class="fa-circle-check">:circle-check:</i> Verify activation
-
-Start the [sample](sample-application.md), then submit an authorized fixture. Confirm that the engine returns a usable result before integrating it. If initialization fails, check the package version and activation method and share the error code through [Contact & Support](../../../../resources-and-support/contact-and-support.md).
+See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for additional recovery steps.

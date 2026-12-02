@@ -6,7 +6,7 @@ icon: play
 
 Run **Truverion ID Document Liveness Detection** on Linux with Streamlit or FastAPI.
 
-<a href="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" class="button primary">Download Truverion ID Document Liveness Detection</a>
+**[Download demo ZIP](https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing)**
 
 ## Before you begin
 

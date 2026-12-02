@@ -13,9 +13,11 @@ icon: box
 
 ## Get the project
 
-{% embed url="https://drive.google.com/file/d/1vXouPgWwedArDO7hTnVCLX_1erumvQxt/view?usp=sharing" %}
+**[Download Face ZIP 1](https://drive.google.com/file/d/1vXouPgWwedArDO7hTnVCLX_1erumvQxt/view?usp=sharing)**
 
-{% embed url="https://drive.google.com/file/d/1EGduGYVr-1DIDr_4K-H_6KNs1iYKRwpw/view?usp=sharing" %}
+**[Download Face ZIP 2](https://drive.google.com/file/d/1EGduGYVr-1DIDr_4K-H_6KNs1iYKRwpw/view?usp=sharing)**
+
+Check the ZIP filename in Drive to choose Core or Pro.
 
 ## Build and run
 

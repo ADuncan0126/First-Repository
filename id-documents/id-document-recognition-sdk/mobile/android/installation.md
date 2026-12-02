@@ -13,7 +13,7 @@ icon: box
 
 ## Get the project
 
-{% embed url="https://drive.google.com/file/d/1ON4EqWE67rXu7JF83vcFnDSn9FqYPL8A/view?usp=sharing" %}
+**[Download demo ZIP](https://drive.google.com/file/d/1ON4EqWE67rXu7JF83vcFnDSn9FqYPL8A/view?usp=sharing)**
 
 ## Build and run
 

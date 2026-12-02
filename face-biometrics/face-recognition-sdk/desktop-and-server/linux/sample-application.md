@@ -6,7 +6,7 @@ icon: play
 
 Run **Truverion Face Recognition** on Linux with Streamlit or FastAPI.
 
-<a href="https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing" class="button primary">Download Truverion Face Recognition</a>
+**[Download demo ZIP](https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing)**
 
 ## Before you begin
 

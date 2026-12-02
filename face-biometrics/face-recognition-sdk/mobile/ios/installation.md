@@ -10,7 +10,7 @@ Use a Mac with Xcode, a connected physical iPhone, and an Apple development team
 
 ## <i class="fa-box">:box:</i> Prepare the project
 
-{% embed url="https://drive.google.com/file/d/1DfSScQ47C7gwsmp38ha-R4KLCD4Yaelo/view?usp=sharing" %}
+**[Download demo ZIP](https://drive.google.com/file/d/1DfSScQ47C7gwsmp38ha-R4KLCD4Yaelo/view?usp=sharing)**
 
 1. Extract `Truverion-Face-iOS.zip` on a Mac with Xcode.
 2. Place `facesdk.framework` beside `TruverionFace.xcodeproj` in the extracted project root. Obtain the licensed device frameworks separately. The project already references them for linking and embedding.

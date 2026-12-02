@@ -15,7 +15,7 @@ Enroll reference photos once, then search the saved gallery with a **probe photo
 
 Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip`, then open a terminal in the extracted directory.
 
-{% embed url="https://drive.google.com/file/d/1h9zORROOPeoqNprWhikAUZFg0qQaTbYP/view?usp=sharing" %}
+**[Download demo ZIP](https://drive.google.com/file/d/1h9zORROOPeoqNprWhikAUZFg0qQaTbYP/view?usp=sharing)**
 
 1. Copy the compatible Face Identification SDK's complete `engine/` and `dependency/` directories into the project root. The adapter calls `engine.header.detect_face_api(image)` and reads its 2048-byte template as 512 little-endian float32 values.
 2. From the extracted project directory, run `./install.sh`.

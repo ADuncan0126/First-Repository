@@ -14,7 +14,7 @@ Compare two face images for 1:1 verification. Run **Truverion Face Recognition**
 | Input | Two images with one clear face in each. |
 | Result | Comparison outcome, similarity score when available, and optional face detections or features. |
 
-Use the [1:N Face Identification guide](../../../build-a-workflow/implement-1-n-face-identification.md) if you need to search an enrolled gallery.
+Use the [1:N Face Identification guide](../../../../build-a-workflow/implement-1-n-face-identification.md) if you need to search an enrolled gallery.
 
 ## Host setup
 

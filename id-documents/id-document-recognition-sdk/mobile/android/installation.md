@@ -6,12 +6,14 @@ icon: box
 
 ## Requirements
 
-- Android Studio with JDK 17 selected as the Gradle JVM.
-- Android SDK Platform 34. The sample compiles and targets API 34, with minimum API 24 (Android 7.0).
-- A physical ARM Android phone (`arm64-v8a` or `armeabi-v7a`) for camera testing. Enable USB debugging for deployment from Android Studio.
-- Network access on first sync for Gradle and dependencies. The project pins Gradle 7.5, Android Gradle Plugin 7.4.1, and Kotlin 1.8.0.
+* Android Studio with JDK 17 selected as the Gradle JVM.
+* Android SDK Platform 34. The sample compiles and targets API 34, with minimum API 24 (Android 7.0).
+* A physical ARM Android phone (`arm64-v8a` or `armeabi-v7a`) for camera testing. Enable USB debugging for deployment from Android Studio.
+* Network access on first sync for Gradle and dependencies. The project pins Gradle 7.5, Android Gradle Plugin 7.4.1, and Kotlin 1.8.0.
 
 ## Build the sample
+
+{% embed url="https://drive.google.com/file/d/1ON4EqWE67rXu7JF83vcFnDSn9FqYPL8A/view?usp=sharing" %}
 
 1. Extract the project ZIP and open the directory containing `settings.gradle` in Android Studio.
 2. Place your licensed document recognition AAR at `libidsdk/idsdk.aar`. The source ZIP requires this file before it can compile. The camera module uses the bundled `libfotoapparat/fotoapparat-2.7.0.aar`.

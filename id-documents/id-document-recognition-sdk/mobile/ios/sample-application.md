@@ -6,7 +6,7 @@ icon: play
 
 Run **Truverion ID Scan** on a physical iPhone. Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then check that the home screen reports the SDK is ready.
 
-<figure><img src="../../../../.gitbook/assets/id-recognition-ios-walkthrough.jpg" alt="iOS mockup showing a fictional document in the camera preview and extracted fields on the result screen."><figcaption>Illustrative mockup using a fictional document. Screen layouts and controls may differ from the app.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-id-scan-ios-sample-walkthrough.jpg" alt="Four Truverion ID Scan iOS screens in order: Home, Camera scan, Scan result, and Extracted fields."><figcaption><p>Truverion ID Scan for iOS. Read left to right across the top row, then the bottom row. The scan uses a sample document.</p></figcaption></figure>
 
 ## Capture or select a document
 

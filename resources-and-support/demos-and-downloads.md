@@ -15,21 +15,24 @@ Choose a project, then follow its setup guide to install the matching SDK assets
 | Truverion Face Liveness Detection | [Download ZIP](https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing) | [Installation](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/installation.md) · [Activation](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) · [Run demo](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) |
 | Truverion ID Document Recognition | [Download ZIP](https://drive.google.com/file/d/1a649A0x754oN7SQ3qESYLJCkRbT4EmlA/view?usp=sharing) | [Installation](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/installation.md) · [Activation](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/licensing-and-activation.md) · [Run demo](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application.md) |
 | Truverion ID Document Liveness Detection | [Download ZIP](https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing) | [Installation](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/installation.md) · [Activation](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) · [Run demo](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) |
-| Truverion Face Identification (1:N) | [Contact & Support](contact-and-support.md) | [PostgreSQL and pgvector setup, activation, and first search](../build-a-workflow/implement-1-n-face-identification.md) |
+| Truverion Face Identification (1:N) | [Request project ZIP](contact-and-support.md) | [PostgreSQL and pgvector setup, activation, and first search](../build-a-workflow/implement-1-n-face-identification.md) |
 
 Use the native engine and dependencies specified by the project. Request the corresponding license before running the sample. If a download link requires access, contact Truverion with the project name.
 
 ## Android demos
 
-| Project | Package access | Setup and activation |
-| --- | --- | --- |
-| Face Core | [Contact & Support](contact-and-support.md) for the Core ZIP and license | [Installation and included engine](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) · [Activation](../face-biometrics/face-recognition-sdk/mobile/android/licensing-and-activation.md) |
-| Face Pro | [Contact & Support](contact-and-support.md) for the Pro ZIP and license | [Installation and included engine](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) · [Activation](../face-biometrics/face-recognition-sdk/mobile/android/licensing-and-activation.md) |
-| ID Scan | [Contact & Support](contact-and-support.md) for the project ZIP, licensed `idsdk.aar`, and license | [Installation](../id-documents/id-document-recognition-sdk/mobile/android/installation.md) · [Activation](../id-documents/id-document-recognition-sdk/mobile/android/licensing-and-activation.md) |
+| Project | Project ZIP | SDK files and license | Guides |
+| --- | --- | --- | --- |
+| Face Core and Face Pro | [Face archive 1](https://drive.google.com/file/d/1vXouPgWwedArDO7hTnVCLX_1erumvQxt/view?usp=sharing) · [Face archive 2](https://drive.google.com/file/d/1EGduGYVr-1DIDr_4K-H_6KNs1iYKRwpw/view?usp=sharing) | Each ZIP includes its edition’s `facesdk.aar`. Use the license for that edition’s application ID. | [Install](../face-biometrics/face-recognition-sdk/mobile/android/installation.md) · [Activate](../face-biometrics/face-recognition-sdk/mobile/android/licensing-and-activation.md) · [Run the demo](../face-biometrics/face-recognition-sdk/mobile/android/sample-application.md) |
+| ID Scan | [Download project ZIP](https://drive.google.com/file/d/1ON4EqWE67rXu7JF83vcFnDSn9FqYPL8A/view?usp=sharing) | Obtain the licensed `idsdk.aar` separately. Use a license for `tech.truverion.id.rec`. | [Install](../id-documents/id-document-recognition-sdk/mobile/android/installation.md) · [Activate](../id-documents/id-document-recognition-sdk/mobile/android/licensing-and-activation.md) · [Run the demo](../id-documents/id-document-recognition-sdk/mobile/android/sample-application.md) |
+
+For the Android face packages, check the ZIP filename in Drive before downloading. After extraction, confirm the application ID in the app module’s Gradle file. Core uses `tech.truverion.face.core` and Pro uses `tech.truverion.face.pro`.
 
 ## iOS demos
 
-| Project | Package access | Setup and activation |
-| --- | --- | --- |
-| Truverion Face | [Contact & Support](contact-and-support.md) for the project ZIP, `facesdk.framework`, and license | [Installation](../face-biometrics/face-recognition-sdk/mobile/ios/installation.md) · [Activation](../face-biometrics/face-recognition-sdk/mobile/ios/licensing-and-activation.md) |
-| Truverion ID Scan | [Contact & Support](contact-and-support.md) for the project ZIP, `idsdk.framework`, `TTVOCRCore.framework`, and license | [Installation](../id-documents/id-document-recognition-sdk/mobile/ios/installation.md) · [Activation](../id-documents/id-document-recognition-sdk/mobile/ios/licensing-and-activation.md) |
+| Project | Project ZIP | SDK files and license | Guides |
+| --- | --- | --- | --- |
+| Truverion Face | [Download project ZIP](https://drive.google.com/file/d/1DfSScQ47C7gwsmp38ha-R4KLCD4Yaelo/view?usp=sharing) | Obtain `facesdk.framework` separately. Use a license for `tech.truverion.face.ios`. | [Install](../face-biometrics/face-recognition-sdk/mobile/ios/installation.md) · [Activate](../face-biometrics/face-recognition-sdk/mobile/ios/licensing-and-activation.md) · [Run the demo](../face-biometrics/face-recognition-sdk/mobile/ios/sample-application.md) |
+| Truverion ID Scan | [Download project ZIP](https://drive.google.com/file/d/1_VCdMiw_Dq5LGIptGJpHA0XJkWOGZlhX/view?usp=sharing) | Obtain `idsdk.framework` and `TTVOCRCore.framework` separately. Use a license for `tech.truverion.id.rec.ios`. | [Install](../id-documents/id-document-recognition-sdk/mobile/ios/installation.md) · [Activate](../id-documents/id-document-recognition-sdk/mobile/ios/licensing-and-activation.md) · [Run the demo](../id-documents/id-document-recognition-sdk/mobile/ios/sample-application.md) |
+
+If Drive asks you to request access, or you need SDK files or a license, use [Contact & Support](contact-and-support.md) and include the project name and platform.

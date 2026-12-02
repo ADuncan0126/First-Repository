@@ -4,6 +4,10 @@ icon: box
 
 # Installation
 
+## Before you begin
+
+Use a Mac with Xcode, a connected physical iPhone, and an Apple development team for signing. Have `idsdk.framework` and `TTVOCRCore.framework` and the SDK license issued for this project’s bundle identifier ready.
+
 ## <i class="fa-box">:box:</i> Prepare the project
 
 {% embed url="https://drive.google.com/file/d/1_VCdMiw_Dq5LGIptGJpHA0XJkWOGZlhX/view?usp=sharing" %}
@@ -24,3 +28,9 @@ icon: box
 | Home screen shows an SDK error       | Follow [Licensing & Activation](licensing-and-activation.md).                                   |
 
 The bridging header imports `idsdk/idsdk.h`. Keep both frameworks from the same supplied release.
+
+## Verify the build
+
+1. Confirm the app installs and opens on the iPhone.
+2. Check the home screen for **SDK ready**. If activation fails, verify the app target’s bundle identifier and that `license.txt` is included in the app bundle.
+3. Run one approved input from the [Sample Application](sample-application.md). Allow camera access if prompted.

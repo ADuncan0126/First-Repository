@@ -1,31 +1,32 @@
 ---
 icon: terminal
+description: Run Truverion Face Recognition on Linux with Streamlit or FastAPI.
 ---
 
 # Linux
 
-## **Face Recognition SDK for Linux**
+Compare two face images for 1:1 verification. Run **Truverion Face Recognition** in Streamlit to inspect results, or use FastAPI to test the integration from a client.
 
-Detect faces and extract biometric templates in C++ and Python applications.
+## Inputs and results
 
-Install the SDK, run the Linux demo, and validate API calls before integration.
+| | What the demo uses |
+| --- | --- |
+| Input | Two images with one clear face in each. |
+| Result | Comparison outcome, similarity score when available, and optional face detections or features. |
 
-### **SDK capabilities**
+Use the [1:N Face Identification guide](../../../build-a-workflow/implement-1-n-face-identification.md) if you need to search an enrolled gallery.
 
-<table data-search="false"><thead><tr><th width="240">Capability</th><th>Specification</th></tr></thead><tbody><tr><td>Supported languages</td><td>C++ and Python</td></tr><tr><td>Face detection</td><td>Single face by default. Multi-face detection can be detected.</td></tr><tr><td>Face template extraction</td><td>512 float32 values, little-endian (2,048 bytes per template)</td></tr><tr><td>1:N face identification</td><td>Can be implemented as an extension to search enrolled templates.</td></tr><tr><td>Face liveness detections</td><td>Available through the separate Face Liveness Detection SDK</td></tr><tr><td>Facial attribute analysis</td><td>Unsupported</td></tr></tbody></table>
+## Host setup
 
-### **Reference performance**
+Use **Ubuntu 22.04 LTS** for the documented setup. The bundled installer also supports Ubuntu 20.04 with the matching native helper. The demo’s reference host recommendation is 8 CPU cores, 8 GB RAM, and 8 GB storage. Check the native SDK package for architecture and runtime requirements.
 
-{% hint style="info" %}
-<mark style="color:$primary;">**< 280 ms Single-face template extraction**</mark>
+## Run a first check
 
-Intel Xeon Gold 5315Y at 3.20 GHz • 8 CPUs • 40 GB RAM
-{% endhint %}
+1. [Install the demo](installation.md) and add the required native SDK files.
+2. [Activate the SDK](licensing-and-activation.md) with the license for that build.
+3. [Run the sample](sample-application.md) with an approved test image and confirm you get the expected result.
+4. Use the [API Reference](api-reference.md) to check request fields, example responses, and errors.
 
-### **Recommended system configuration**
+## Evaluate performance
 
-<table><thead><tr><th width="196">Component</th><th>Configuration</th></tr></thead><tbody><tr><td><strong>Operating system</strong></td><td>Ubuntu 22.04 LTS</td></tr><tr><td><strong>CPU</strong></td><td>8 cores</td></tr><tr><td><strong>Memory</strong></td><td>8 GB RAM</td></tr><tr><td><strong>Storage</strong></td><td>8 GB</td></tr></tbody></table>
-
-## <i class="fa-play">:play:</i> Run a first check
-
-Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open the [sample application](sample-application.md). Expect a similarity score and comparison outcome. Use the [API reference](api-reference.md) to repeat the same check from a client.
+The earlier reference listed under 280 ms for single-face template extraction on an Intel Xeon Gold 5315Y with 8 CPUs and 40 GB RAM. That timing covers template extraction. Record end-to-end comparison latency separately. See [Performance Overview](../../performance-overview.md) for a repeatable test protocol.

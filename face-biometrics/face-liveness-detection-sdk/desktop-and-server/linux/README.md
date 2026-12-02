@@ -1,33 +1,32 @@
 ---
 icon: terminal
+description: Run Truverion Face Liveness Detection on Linux with Streamlit or FastAPI.
 ---
 
 # Linux
 
-## **Face Liveness Detection SDK for Linux**
+Assess liveness from a single face image. Run **Truverion Face Liveness Detection** in Streamlit to inspect results, or use FastAPI to test the integration from a client.
 
-Evaluate face liveness from a single image.
+## Inputs and results
 
-Run the Streamlit demo or submit an Image through FastAPI.
+| | What the demo uses |
+| --- | --- |
+| Input | One face image submitted as an upload or Base64 JSON. |
+| Result | Liveness outcome and score. Face location and head pose may also be returned. |
 
+Face matching is a separate check. If the SDK cannot assess a face, follow your capture and retry policy.
 
+## Host setup
 
-### **SDK capabilities**
+Use **Ubuntu 22.04 LTS** for the documented setup. The demo’s reference host recommendation is 8 CPU cores, 8 GB RAM, and 8 GB storage. Check the native SDK package for architecture and runtime requirements.
 
-<table data-search="false"><thead><tr><th width="273">Feature</th><th>Specification</th></tr></thead><tbody><tr><td>Face detection</td><td>Face bounding box when available</td></tr><tr><td>Liveness result</td><td>Real, or SPOOF with a liveness score</td></tr><tr><td>Head pose</td><td>Pitch, yaw, and roll when available</td></tr><tr><td>Default threshold</td><td>0.5, configurable</td></tr><tr><td>Demo interfaces</td><td>Streamlit and FastAPI</td></tr><tr><td>API input</td><td>Image upload or Base64 JSON</td></tr></tbody></table>
+## Run a first check
 
-### **Reference performance**
+1. [Install the demo](installation.md) and add the required native SDK files.
+2. [Activate the SDK](licensing-and-activation.md) with the license for that build.
+3. [Run the sample](sample-application.md) with an approved test image and confirm you get the expected result.
+4. Use the [API Reference](api-reference.md) to check request fields, example responses, and errors.
 
-{% hint style="info" %}
-<mark style="color:$primary;">**< 170 ms  • Single-image inference.**</mark>
-{% endhint %}
+## Evaluate performance
 
-**Truverion** benchmark • Intel Xeon Gold 5315Y • 8 CPUs • 40 GB RAM.
-
-### **Recommended system configuration**
-
-<table><thead><tr><th width="196">Component</th><th>Configuration</th></tr></thead><tbody><tr><td><strong>Operating system</strong></td><td>Ubuntu 22.04 LTS</td></tr><tr><td><strong>CPU</strong></td><td>8 cores</td></tr><tr><td><strong>Memory</strong></td><td>8 GB RAM</td></tr><tr><td><strong>Storage</strong></td><td>8 GB</td></tr></tbody></table>
-
-## <i class="fa-play">:play:</i> Run a first check
-
-Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open the [sample application](sample-application.md). Expect a liveness result and score when available. Use the [API reference](api-reference.md) to repeat the same check from a client.
+The earlier reference listed under 170 ms for single-image inference on an Intel Xeon Gold 5315Y with 8 CPUs and 40 GB RAM. Measure capture, decoding, and upload separately when evaluating a full workflow. See [Performance Overview](../../performance-overview.md) for a repeatable test protocol.

@@ -1,29 +1,32 @@
 ---
 icon: terminal
+description: Run Truverion ID Document Recognition on Linux with Streamlit or FastAPI.
 ---
 
 # Linux
 
-## **ID Document Recognition on Linux**
+Read supported fields from an identity document image. Run **Truverion ID Document Recognition** in Streamlit to inspect results, or use FastAPI to test the integration from a client.
 
-Extract text from identity document images.
+## Inputs and results
 
-Review results in Streamlit or submit an image through FastAPI
+| | What the demo uses |
+| --- | --- |
+| Input | A front or back image, or both, using the multipart endpoint. The Base64 JSON endpoint requires the primary `image` field. |
+| Result | The engine’s recognition payload. Fields depend on the document type, capture quality, and SDK release. |
 
-### **SDK  capabilities**
+Compare the returned fields with known values from an approved test document. Check the SDK release for coverage before evaluating an unsupported document type.
 
-<table><thead><tr><th width="216">Feature</th><th>Specification</th></tr></thead><tbody><tr><td><strong>Document image input</strong></td><td>Submit an identity document image</td></tr><tr><td><strong>Text recognition (OCR)</strong></td><td>Extract readable text from the document</td></tr><tr><td><strong>Interactive demo</strong></td><td>Review recognition results in Streamlit</td></tr><tr><td><strong>HTTP API</strong></td><td>Send document images through FastAPI</td></tr><tr><td><strong>SDK activation</strong></td><td>Configure a license before running recognition</td></tr></tbody></table>
+## Host setup
 
-### **Reference performance**
+Use **Ubuntu 22.04 LTS** for the documented setup. The demo’s reference host recommendation is 8 CPU cores, 8 GB RAM, and 8 GB storage. Check the native SDK package for architecture and runtime requirements.
 
-{% hint style="info" %}
-Document processing time depends on image resolution, whether you process one or both sides of the document, and the hardware running the SDK.
-{% endhint %}
+## Run a first check
 
-### **Recommended system configuration**
+1. [Install the demo](installation.md) and add the required native SDK files.
+2. [Activate the SDK](licensing-and-activation.md) with the license for that build.
+3. [Run the sample](sample-application.md) with an approved test image and confirm you get the expected result.
+4. Use the [API Reference](api-reference.md) to check request fields, example responses, and errors.
 
-<table><thead><tr><th width="291">Component</th><th>Configuration</th></tr></thead><tbody><tr><td><strong>Operating System</strong></td><td>Ubuntu 22.04 LTS</td></tr><tr><td><strong>CPU</strong></td><td>8 cores</td></tr><tr><td><strong>Memory</strong></td><td>8 GM RAM</td></tr><tr><td><strong>Storage</strong></td><td>8 GB</td></tr></tbody></table>
+## Evaluate performance
 
-## <i class="fa-play">:play:</i> Run a first check
-
-Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open the [sample application](sample-application.md). Expect extracted fields supported by the engine release. Use the [API reference](api-reference.md) to repeat the same check from a client.
+Measure one-sided and two-sided requests separately. Record image resolution and the engine build with the timing. See [Performance Overview](../../performance-overview.md) for a repeatable test protocol.

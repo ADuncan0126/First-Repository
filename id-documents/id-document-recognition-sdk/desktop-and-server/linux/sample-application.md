@@ -4,36 +4,25 @@ icon: play
 
 # Sample Application
 
-## **ID Document Recognition sample application**
+Run **Truverion ID Document Recognition** on Linux with Streamlit or FastAPI.
 
-Run the ID Document Recognition demo on Ubuntu 22.04 LTS.
+[Download Truverion ID Document Recognition](../../../../resources-and-support/demos-and-downloads.md#linux-demos)
 
-To obtain the demo package, [contact Truverion](../../../../resources-and-support/contact-and-support.md).
+## Before you begin
 
-### Before you begin
+Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open a terminal in the demo directory. Prepare a sharp image of a supported test document. Keep its edges visible and the text readable.
 
-Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Open a terminal in the demo directory.
-
-{% code overflow="wrap" %}
-```
-chmod +x *.sh
-./install.sh
-```
-{% endcode %}
-
-### Run the demo
+## Run the demo
 
 {% tabs %}
 {% tab title="Streamlit" icon="browser" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -s
 ```
-{% endcode %}
 
-1. Open the Local URL shown in the terminal
-2. Upload or Capture the front image. Add the back image if needed
-3. Run recognition and review the extracted fields.
+1. Open the local URL printed in the terminal.
+2. Upload or capture the front. Add the back if needed, then run recognition and review the extracted fields.
 
 <figure><img src="../../../../.gitbook/assets/3_1.jpg" alt="ID Document Recognition Streamlit demo"><figcaption>ID Document Recognition Streamlit demo.</figcaption></figure>
 
@@ -41,20 +30,26 @@ chmod +x *.sh
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -f
 ```
-{% endcode %}
 
-1. Copy the Server URL shown in the terminal.
-2. In Postman, send `POST /api/read_idcard` with the front image in `image` and the optional back image in `image2`.
-3. Review the extracted document fields.
+Use the server URL printed in the terminal. If the port differs from the default shown below, substitute the port from the launcher. Check `/health`, then send the test request from another terminal.
+
+```bash
+curl -sS http://127.0.0.1:8000/health
+curl -sS http://127.0.0.1:8000/api/read_idcard -F 'image=@document-front.jpg'
+```
+
+Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
 
 <figure><img src="../../../../.gitbook/assets/3_3.jpg" alt="ID Document Recognition demo walkthrough screenshot 3"><figcaption>ID Document Recognition demo walkthrough screenshot 3.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
-## <i class="fa-circle-check">:circle-check:</i> Check the result
+## Check the result
 
-Expect extracted fields supported by the engine release. Use a sample document with clear edges and readable text. For the request fields and error responses, see the [API reference](api-reference.md).
+Read the engine response in `data`. Compare the extracted fields against your test document. If a field is missing, check image quality and whether that field is supported by your SDK release.
+
+A health response helps diagnose startup. The sample request confirms that the service can process an image. See the [API reference](api-reference.md) for response examples and error codes.

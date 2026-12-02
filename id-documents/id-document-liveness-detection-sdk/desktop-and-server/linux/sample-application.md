@@ -4,29 +4,25 @@ icon: play
 
 # Sample Application
 
-## ID Document Liveness sample application
+Run **Truverion ID Document Liveness Detection** on Linux with Streamlit or FastAPI.
 
-Run the Linux demo to check an ID document image and review the liveness result.
+<a href="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" class="button primary">Download Truverion ID Document Liveness Detection</a>
 
-<a href="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" class="button primary">Download the Linux Demo →</a>
+## Before you begin
 
-### Before you begin
+Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open a terminal in the demo directory. Prepare one approved test image with the entire document visible.
 
-Complete <mark style="color:$primary;">installation</mark> and <mark style="color:$primary;">Licensing & Activation</mark>. Open a terminal in the demo direcotory.
-
-### Run the demo
+## Run the demo
 
 {% tabs %}
 {% tab title="Streamlit" icon="browser" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -s
 ```
-{% endcode %}
 
-1. Open the Local URL shown in the terminal.
-2. Upload a sample ID document image.
-3. Run the check and review the liveness result.
+1. Open the local URL printed in the terminal.
+2. Upload the document image, run the check, and review the liveness result.
 
 <figure><img src="../../../../.gitbook/assets/4_1.jpg" alt="ID Document Liveness Detection Streamlit demo"><figcaption>ID Document Liveness Detection Streamlit demo.</figcaption></figure>
 
@@ -34,20 +30,26 @@ Complete <mark style="color:$primary;">installation</mark> and <mark style="colo
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -f
 ```
-{% endcode %}
 
-1. Copy the Server URL shown in the terminal.
-2. In Postman, send `POST /process_image` with the image of ID in `image`.
-3. Review the result.
+Use the server URL printed in the terminal. If the port differs from the default shown below, substitute the port from the launcher. Check `/health`, then send the test request from another terminal.
+
+```bash
+curl -sS http://127.0.0.1:9000/health
+curl -sS http://127.0.0.1:9000/api/v1/check -F 'image=@document-front.jpg'
+```
+
+Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
 
 <figure><img src="../../../../.gitbook/assets/4_3.jpg" alt="ID Document Liveness Detection demo walkthrough screenshot 3"><figcaption>ID Document Liveness Detection demo walkthrough screenshot 3.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
-## <i class="fa-circle-check">:circle-check:</i> Check the result
+## Check the result
 
-Expect a document liveness assessment when the image can be processed. Use a sharp image with the entire document visible. For the request fields and error responses, see the [API reference](api-reference.md).
+Read `result` and the individual `scores`. If the service returns a processing error, check the image format and size and confirm SDK readiness.
+
+A health response helps diagnose startup. The sample request confirms that the service can process an image. See the [API reference](api-reference.md) for response examples and error codes.

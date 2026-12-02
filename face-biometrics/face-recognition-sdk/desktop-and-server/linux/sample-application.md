@@ -4,34 +4,25 @@ icon: play
 
 # Sample Application
 
-Run the Linux demo to compare two face images and review the similarity score.
+Run **Truverion Face Recognition** on Linux with Streamlit or FastAPI.
 
-<a href="https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing" class="button primary">Download the Linux Demo →</a>
+<a href="https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing" class="button primary">Download Truverion Face Recognition</a>
 
-### Before you begin
+## Before you begin
 
-Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Open a terminal in the demo directory.
+Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open a terminal in the demo directory. Prepare two approved images with one clear face in each.
 
-{% code overflow="wrap" %}
-```
-chmod +x *.sh
-./install.sh
-```
-{% endcode %}
-
-### Run the Demo
+## Run the demo
 
 {% tabs %}
 {% tab title="Streamlit" icon="browser" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -s
 ```
-{% endcode %}
 
-1. Open the Local URL shown in the terminal.
-2. Select a reference image and a comparison image.
-3. Run the comparison and review the similarity score and math result.
+1. Open the local URL printed in the terminal.
+2. Select the reference and comparison images. Run the comparison and check the match result and similarity score.
 
 <figure><img src="../../../../.gitbook/assets/1_1.jpg" alt="Face Recognition Streamlit demo"><figcaption>Face Recognition Streamlit demo.</figcaption></figure>
 
@@ -39,20 +30,26 @@ chmod +x *.sh
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -f
 ```
-{% endcode %}
 
-1. Copy the server URL shown in the terminal.
-2. In Postman, open the face comparison and attach both image as from-data files.
-3. Send the request and review the math result and similarity score
+Use the server URL printed in the terminal. If the port differs from the default shown below, substitute the port from the launcher. Check `/health`, then send the test request from another terminal.
+
+```bash
+curl -sS http://127.0.0.1:8000/health
+curl -sS http://127.0.0.1:8000/api/compare_face -F 'image1=@reference.jpg' -F 'image2=@comparison.jpg'
+```
+
+Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
 
 <figure><img src="../../../../.gitbook/assets/1_3.jpg" alt="Face Recognition demo walkthrough screenshot 3"><figcaption>Face Recognition demo walkthrough screenshot 3.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
-## <i class="fa-circle-check">:circle-check:</i> Check the result
+## Check the result
 
-Expect a similarity score and comparison outcome. Check each input for one usable face. For the request fields and error responses, see the [API reference](api-reference.md).
+Read `data.result` and `data.similarity` when a score is available. If no score is returned, check that each image contains one usable face.
+
+A health response helps diagnose startup. The sample request confirms that the service can process an image. See the [API reference](api-reference.md) for response examples and error codes.

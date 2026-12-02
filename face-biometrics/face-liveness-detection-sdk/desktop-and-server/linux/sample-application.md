@@ -4,34 +4,25 @@ icon: play
 
 # Sample Application
 
-Run the Linux demo to check face liveness from a single image and review the liveness score.
+Run **Truverion Face Liveness Detection** on Linux with Streamlit or FastAPI.
 
-<a href="https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing" class="button primary">Download the Linux Demo →</a>
+<a href="https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing" class="button primary">Download Truverion Face Liveness Detection</a>
 
-### Before you begin
+## Before you begin
 
-Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Open a terminal in the demo directory.
+Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open a terminal in the demo directory. Prepare an approved image with one clear, unobstructed face.
 
-{% code overflow="wrap" %}
-```
-chmod +x *.sh
-./install.sh
-```
-{% endcode %}
-
-### Run the Demo
+## Run the demo
 
 {% tabs %}
 {% tab title="Streamlit" icon="browser" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -s
 ```
-{% endcode %}
 
-1. Open the Local URL shown in the terminal.
-2. Upload an image or capture a photo.
-3. Run the check and review the result and liveness score.
+1. Open the local URL printed in the terminal.
+2. Upload the face image or take a photo, then run the check and review its outcome and liveness score.
 
 <figure><img src="../../../../.gitbook/assets/2_1.jpg" alt="Face Liveness Detection Streamlit demo"><figcaption>Face Liveness Detection Streamlit demo.</figcaption></figure>
 
@@ -39,20 +30,26 @@ chmod +x *.sh
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -f
 ```
-{% endcode %}
 
-1. Copy the server URL shown in the terminal.
-2. In Postman, send `POST /api/check_liveness` with one file in the image field.&#x20;
-3. Review the result and liveness score.
+Use the server URL printed in the terminal. If the port differs from the default shown below, substitute the port from the launcher. Check `/health`, then send the test request from another terminal.
+
+```bash
+curl -sS http://127.0.0.1:8000/health
+curl -sS http://127.0.0.1:8000/api/check_liveness -F 'image=@selfie.jpg'
+```
+
+Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
 
 <figure><img src="../../../../.gitbook/assets/2_3.jpg" alt="Face Liveness Detection demo walkthrough screenshot 3"><figcaption>Face Liveness Detection demo walkthrough screenshot 3.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
-## <i class="fa-circle-check">:circle-check:</i> Check the result
+## Check the result
 
-Expect a liveness result and score when available. Ask for a new capture if the face is obscured or missing. For the request fields and error responses, see the [API reference](api-reference.md).
+Read `data.result` and `data.liveness_score`. If the score is unavailable, try a clearer capture with one face in frame.
+
+A health response helps diagnose startup. The sample request confirms that the service can process an image. See the [API reference](api-reference.md) for response examples and error codes.

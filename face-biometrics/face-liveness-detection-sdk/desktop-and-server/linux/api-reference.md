@@ -73,3 +73,28 @@ To send JSON with the same image, encode the file without line breaks. This exam
 IMAGE_B64=$(base64 -w 0 selfie.jpg)
 printf '{"image":"%s"}' "$IMAGE_B64" | curl -sS http://127.0.0.1:8000/api/check_liveness_base64 -H 'Content-Type: application/json' --data-binary @-
 ```
+
+## Example response
+
+This example illustrates the response shape. Any scores or timings shown are illustrative.
+
+```json
+{
+  "status": "ok",
+  "data": {
+    "result": "<SDK liveness outcome>",
+    "liveness_score": 0.81,
+    "threshold": 0.5,
+    "processing_time_ms": 34.6,
+    "face_rect": {
+      "x": 110,
+      "y": 72,
+      "w": 230,
+      "h": 240
+    },
+    "angles": null
+  }
+}
+```
+
+Read `data.result` as the SDK’s outcome. The score, face rectangle, and pose can be `null`, so check for missing values before displaying them.

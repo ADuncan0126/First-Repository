@@ -6,13 +6,13 @@ icon: code
 
 Check a single identity document image for signs of spoofing.
 
-### <i class="fa-link">:link:</i> E**ndpoints**
+### <i class="fa-link">:link:</i> Endpoints
 
 | Method | Endpoint                | Description       |
 | ------ | ----------------------- | ----------------- |
 | `GET`  | /health                 | SDK configuration |
 | `POST` | /api/v1/check           | File upload       |
-| `POST` | /process\_image         | File upload alia  |
+| `POST` | /process\_image         | File upload alias |
 | `POST` | /process\_image\_base64 | Base64 JSON       |
 
 ### <i class="fa-image">:image:</i> Check a document image
@@ -43,7 +43,7 @@ Send application/json. Maximum decoded size is 15MB.
 
 The API returns a JSON object for both genuine and spoof outcomes.
 
-<table><thead><tr><th width="260"></th><th width="114"></th><th></th></tr></thead><tbody><tr><td><code>status</code></td><td>String</td><td>Returns ok for a completed check</td></tr><tr><td><code>result</code></td><td>String</td><td>Genuine or Spoof</td></tr><tr><td><code>threshold</code></td><td>Number</td><td>Threshold applied to all three integrity scores.</td></tr><tr><td><code>scores.screen_replay</code></td><td>Number</td><td>Screen replay integrity score.</td></tr><tr><td><code>scores.portrait_replacement</code></td><td>Number</td><td>Portrait replacement integrity score.</td></tr><tr><td><code>scores.printed_copy</code></td><td>Number</td><td>Printed copy integrity score.</td></tr><tr><td><code>raw_sdk_result</code></td><td>Object</td><td>Original SDK response.</td></tr></tbody></table>
+<table><thead><tr><th width="260"></th><th width="114"></th><th></th></tr></thead><tbody><tr><td><code>status</code></td><td>String</td><td>Returns ok for a completed check</td></tr><tr><td><code>result</code></td><td>String</td><td>`genuine` or `spoof`</td></tr><tr><td><code>threshold</code></td><td>Number</td><td>Threshold applied to all three integrity scores.</td></tr><tr><td><code>scores.screen_replay</code></td><td>Number</td><td>Screen replay integrity score.</td></tr><tr><td><code>scores.portrait_replacement</code></td><td>Number</td><td>Portrait replacement integrity score.</td></tr><tr><td><code>scores.printed_copy</code></td><td>Number</td><td>Printed copy integrity score.</td></tr><tr><td><code>raw_sdk_result</code></td><td>Object</td><td>Original SDK response.</td></tr></tbody></table>
 
 Any score below the threshold produces a spoof result.
 
@@ -75,3 +75,27 @@ To send JSON with the same image, encode the file without line breaks. This exam
 IMAGE_B64=$(base64 -w 0 document-front.jpg)
 printf '{"base64":"%s"}' "$IMAGE_B64" | curl -sS http://127.0.0.1:9000/process_image_base64 -H 'Content-Type: application/json' --data-binary @-
 ```
+
+## Example response
+
+This example illustrates the response shape. Any scores or timings shown are illustrative.
+
+```json
+{
+  "status": "ok",
+  "result": "genuine",
+  "threshold": 0.5,
+  "scores": {
+    "screen_replay": 0.87,
+    "portrait_replacement": 0.81,
+    "printed_copy": 0.92
+  },
+  "raw_sdk_result": {
+    "screenReply": 0.87,
+    "portraitReplace": 0.81,
+    "printedCopy": 0.92
+  }
+}
+```
+
+The API returns lowercase `genuine` when all three scores meet or exceed the threshold and `spoof` when any score falls below it. Use `result` for the outcome and `scores` for the supporting values. The raw SDK object can include additional fields.

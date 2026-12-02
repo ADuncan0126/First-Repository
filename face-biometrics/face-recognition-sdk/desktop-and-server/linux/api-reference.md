@@ -67,3 +67,23 @@ curl -sS http://127.0.0.1:8000/api/compare_face -F 'image1=@reference.jpg' -F 'i
 ```
 
 Read `data.result` and `data.similarity` when a score is available.
+
+## Example response
+
+This example illustrates the response shape. Any scores or timings shown are illustrative.
+
+```json
+{
+  "status": "ok",
+  "data": {
+    "result": "<SDK comparison outcome>",
+    "similarity": 0.82,
+    "threshold": 0.67,
+    "processing_time_ms": 42.8,
+    "image1": {},
+    "image2": {}
+  }
+}
+```
+
+Read `data.result` before using the score. `data.similarity` may be absent when the SDK cannot compare the images. The image objects can contain detections and serialized face features. Treat returned face features as biometric data and omit them from routine logs.

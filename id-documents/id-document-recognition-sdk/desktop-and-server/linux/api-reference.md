@@ -8,7 +8,7 @@ Extract data from identity document images.
 
 ### <i class="fa-id-card">:id-card:</i> identity document recognition
 
-Submit fron and back images to read an identity document.
+Submit a front or back image, or both, to read an identity document.
 
 {% hint style="info" %}
 **Default limit:** 15MB per image.
@@ -22,7 +22,7 @@ POST   /api/read_idcard
 ```
 {% endcode %}
 
-Send multipart/form-data with `image` (front), `image2` (back), or both
+Send multipart form data with at least one file. Use `image` for the front and `image2` for the back.
 
 ### <i class="fa-code">:code:</i> **Base64 JSON**
 
@@ -46,7 +46,7 @@ Send application/json with Base64-encoded `image` (required) and `image2` (optio
 
 <table><thead><tr><th width="154">HTTP Status</th><th>Description</th></tr></thead><tbody><tr><td><code>400</code></td><td>Invalid input.</td></tr><tr><td><code>413</code></td><td>Image exceeds size limit.</td></tr><tr><td><code>422</code></td><td>Request validation failed.</td></tr><tr><td><code>500</code></td><td>Recognition error.</td></tr><tr><td><code>503</code></td><td>SDK or activation error.</td></tr></tbody></table>
 
-### <i class="fa-link">:link:</i> Additional e**ndpoints**
+### <i class="fa-link">:link:</i> Additional endpoints
 
 | Operation        | File upload (POST) | Base64 JSON (POST)         |
 | ---------------- | ------------------ | -------------------------- |
@@ -66,3 +66,16 @@ curl -sS http://127.0.0.1:8000/api/read_idcard -F 'image=@document-front.jpg'
 ```
 
 Read the SDK result in `data`. Returned fields depend on the document and engine.
+
+## Example response
+
+This example illustrates the response shape. Any scores or timings shown are illustrative.
+
+```json
+{
+  "status": "ok",
+  "data": {}
+}
+```
+
+This example shows the response envelope with engine-specific fields omitted. The keys inside `data` depend on the engine and document. A completed HTTP request does not establish that every expected field was extracted.

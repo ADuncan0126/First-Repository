@@ -4,31 +4,38 @@ icon: box
 
 # Installation
 
-Install the Face Recognition SDK demo on Ubuntu.
+Set up **Truverion Face Recognition** on Ubuntu 22.04 LTS. The bundled installer also supports Ubuntu 20.04 with its matching native helper.
 
-{% embed url="https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing" %}
+## Before you begin
 
-### Prepare the SDK files
+- [Download the project ZIP](https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing) and extract it.
+- Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.
+- Use a host with network access for the package downloads and an account with `sudo` access. The installer installs Ubuntu packages and copies native libraries into `/usr/lib`.
 
-Extract the demo archive and copy the authorized SDK files in the project.
+## Add the SDK files
 
-{% hint style="info" %}
-<mark style="color:$primary;">**engine/header.py                                        engine/bin/                                                dependency/openvino/**</mark>
-{% endhint %}
+Open the extracted demo folder containing `install.sh`. Copy the contents of the supplied SDK package so its `engine/` and `dependency/` directories sit beside that script. Preserve the original subfolders and any symbolic links.
 
-<table><thead><tr><th width="192">Ubuntu</th><th>Compatibility library</th></tr></thead><tbody><tr><td>Ubuntu 22.04 LTS</td><td>libimutils.so_for_ubuntu22</td></tr></tbody></table>
+| Path from the demo root | Purpose |
+| --- | --- |
+| `engine/header.py` and `engine/bin/` | Python SDK entry point and engine data |
+| `dependency/libimutils.so_for_ubuntu22` on 22.04, or `dependency/libimutils.so` on 20.04 | Native helper for the Ubuntu version |
+| `dependency/openvino/` | Required runtime libraries |
 
-### **Install dependencies**
+## Install and verify dependencies
+
+Run the installer from the demo root. It creates a local `.venv` and installs the Python requirements there.
 
 ```bash
-chmod +x *.sh
+chmod +x install.sh run_all.sh
 ./install.sh
+.venv/bin/python -m pip check
 ```
 
-### **Verify the SDK**
+The Python check should report `No broken requirements found.` It checks Python dependencies. The first sample run verifies native loading and initialization.
 
-<mark style="color:$primary;">Run a standalone SDK smoke test from the command line. Initialize the SDK, extract a template from an approved single-face image, and confirm the template contains 512 float32 values.</mark>
+If the installer reports a missing path, compare the extracted files with the table above. See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for library-loading errors.
 
-## <i class="fa-key">:key:</i> Continue to activation
+## Continue to activation
 
-After the dependencies install, complete [Licensing & Activation](licensing-and-activation.md), then start the [sample application](sample-application.md). If the engine fails to load, check [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for architecture and native-library checks.
+Complete [Licensing & Activation](licensing-and-activation.md), then run the [Sample Application](sample-application.md) with an approved test image.

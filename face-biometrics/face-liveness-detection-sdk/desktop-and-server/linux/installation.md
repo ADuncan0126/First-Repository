@@ -4,39 +4,38 @@ icon: box
 
 # Installation
 
-Install the Face Liveness Detection SDK demo on Ubuntu 22.04 LTS.
+Set up **Truverion Face Liveness Detection** on Ubuntu 22.04 LTS.
 
-{% embed url="https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing" %}
+## Before you begin
 
-### **Prepare the SDK files**
+- [Download the project ZIP](https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing) and extract it.
+- Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.
+- Use a host with network access for the package downloads and an account with `sudo` access. The installer installs Ubuntu packages and copies native libraries into `/usr/lib`.
 
-Extract the demo archive. Copy the SDK's engine/ and dependency/ folders into the demo directory.
+## Add the SDK files
 
-<table><thead><tr><th width="318">Path</th><th>Purpose</th></tr></thead><tbody><tr><td>engine/header.py</td><td>Python interface</td></tr><tr><td>engine/bin/</td><td>SDK engine files</td></tr><tr><td>dependency/libmutils.so_for_ubuntu22</td><td>Ubuntu 22.04 runtime library</td></tr><tr><td>dependency/openvino/</td><td>Runtime libraries, when included</td></tr></tbody></table>
+Open the extracted demo folder containing `install.sh`. Copy the contents of the supplied SDK package so its `engine/` and `dependency/` directories sit beside that script. Preserve the original subfolders and any symbolic links.
 
-### **Install dependencies**
+| Path from the demo root | Purpose |
+| --- | --- |
+| `engine/header.py` and `engine/bin/` | Python SDK entry point and engine data |
+| `dependency/libimutils.so_for_ubuntu22` | Native helper for the Ubuntu version |
+| `dependency/openvino/` | Runtime libraries, when supplied |
 
-{% code overflow="wrap" %}
-```
-chmod +x *.sh
+## Install and verify dependencies
+
+Run the installer from the demo root. It creates a local `.venv` and installs the Python requirements there.
+
+```bash
+chmod +x install.sh run_all.sh
 ./install.sh
-```
-{% endcode %}
-
-The installer creates .venv and installs the demo dependencies.<br>
-
-### **Verify Python dependencies**
-
-{% code overflow="wrap" %}
-```
 .venv/bin/python -m pip check
 ```
-{% endcode %}
 
-{% hint style="info" %}
-**Expected output:** No broken requirments found.
-{% endhint %}
+The Python check should report `No broken requirements found.` It checks Python dependencies. The first sample run verifies native loading and initialization.
 
-## <i class="fa-key">:key:</i> Continue to activation
+If the installer reports a missing path, compare the extracted files with the table above. See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for library-loading errors.
 
-After the dependencies install, complete [Licensing & Activation](licensing-and-activation.md), then start the [sample application](sample-application.md). If the engine fails to load, check [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for architecture and native-library checks.
+## Continue to activation
+
+Complete [Licensing & Activation](licensing-and-activation.md), then run the [Sample Application](sample-application.md) with an approved test image.

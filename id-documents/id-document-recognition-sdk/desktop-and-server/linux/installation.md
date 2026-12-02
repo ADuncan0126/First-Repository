@@ -4,42 +4,37 @@ icon: box
 
 # Installation
 
-Install the ID Document Recognition SDK demo on Ubuntu 22.04 LTS
+Set up **Truverion ID Document Recognition** on Ubuntu 22.04 LTS.
 
-{% embed url="https://drive.google.com/file/d/1a649A0x754oN7SQ3qESYLJCkRbT4EmlA/view?usp=sharing" %}
+## Before you begin
 
-### **Prepare the SDK files**
+- [Download the project ZIP](https://drive.google.com/file/d/1a649A0x754oN7SQ3qESYLJCkRbT4EmlA/view?usp=sharing) and extract it.
+- Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.
+- Use a host with network access for the package downloads and an account with `sudo` access. The installer installs Ubuntu packages and copies native libraries into `/usr/lib`.
 
-Extract the demo ZIP and copy the authorized engine/ and dependency/ folders into the demo directory.\
-Preserve subfolders and symbolic  links.
+## Add the SDK files
 
-<table><thead><tr><th width="341">Required path</th><th>Purpose</th></tr></thead><tbody><tr><td><strong><code>engine/header.py</code></strong></td><td>Python interface to the OCR engine</td></tr><tr><td><strong><code>engine/bin/</code></strong></td><td>SDK engine files</td></tr><tr><td><strong><code>dependency/libimutils.so_for_ubuntu22</code></strong></td><td>Ubuntu 22.04 runtime library</td></tr></tbody></table>
+Open the extracted demo folder containing `install.sh`. Copy the contents of the supplied SDK package so its `engine/` and `dependency/` directories sit beside that script. Preserve the original subfolders and any symbolic links.
 
-### **Install dependencies**
+| Path from the demo root | Purpose |
+| --- | --- |
+| `engine/header.py` and `engine/bin/` | Python SDK entry point and engine data |
+| `dependency/libimutils.so_for_ubuntu22` | Native helper for the Ubuntu version |
 
-{% code overflow="wrap" %}
-```
-chmod +x *.sh
+## Install and verify dependencies
+
+Run the installer from the demo root. It creates a local `.venv` and installs the Python requirements there.
+
+```bash
+chmod +x install.sh run_all.sh
 ./install.sh
-```
-{% endcode %}
-
-### **Check the Python environment**
-
-{% code overflow="wrap" %}
-```
 .venv/bin/python -m pip check
 ```
-{% endcode %}
 
-{% hint style="info" %}
-**Expected output:** No broken requirements found.
-{% endhint %}
+The Python check should report `No broken requirements found.` It checks Python dependencies. The first sample run verifies native loading and initialization.
 
-### **Troubleshooting**
+If the installer reports a missing path, compare the extracted files with the table above. If the engine reports a missing `libttvcore.so` or `libcrypto.so.1.1`, use the matching native SDK package and its documented dependencies. See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for library-loading errors.
 
-<table><thead><tr><th width="231">Symptom</th><th>What to check</th></tr></thead><tbody><tr><td><strong>Missing SDK path</strong></td><td>Check engine/ and dependency/ beside install.sh</td></tr><tr><td><strong>Missing libttvcore.so</strong></td><td>Keep the matching library under dependency/ or engine/</td></tr><tr><td><strong>Missing libcrypto.so.1.1</strong></td><td>Use the matching SDK runtime dependency/</td></tr></tbody></table>
+## Continue to activation
 
-## <i class="fa-key">:key:</i> Continue to activation
-
-After the dependencies install, complete [Licensing & Activation](licensing-and-activation.md), then start the [sample application](sample-application.md). If the engine fails to load, check [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for architecture and native-library checks.
+Complete [Licensing & Activation](licensing-and-activation.md), then run the [Sample Application](sample-application.md) with an approved test image.

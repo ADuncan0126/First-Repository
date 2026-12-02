@@ -6,7 +6,7 @@ icon: shield-halved
 
 Assess liveness from a face capture. The SDK returns the outcome and, when available, a liveness score.
 
-![A face framed by tracking corners and a mint scan line.](../../.gitbook/assets/truverion-face-liveness-detection-banner.jpg)
+![Capture one face, then assess liveness, then review the result.](../../.gitbook/assets/face-liveness-detection-sdk-workflow.svg)
 
 ## Choose a platform
 

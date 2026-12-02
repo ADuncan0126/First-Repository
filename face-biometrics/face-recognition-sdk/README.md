@@ -6,7 +6,7 @@ icon: user
 
 Compare two face images and get a similarity score when the SDK can process both.
 
-![Two matching portraits connected side by side.](../../.gitbook/assets/truverion-face-recognition-banner.jpg)
+![Capture two faces, then compare images, then review similarity.](../../.gitbook/assets/face-recognition-sdk-workflow.svg)
 
 ## Choose a platform
 

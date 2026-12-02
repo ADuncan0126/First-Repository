@@ -9,7 +9,7 @@ icon: users
 
 Enroll reference photos once, then search the saved gallery with a **probe photo**. The Linux demo extracts a face embedding for each enrolled photo and stores it in PostgreSQL with pgvector. Streamlit and FastAPI use the same gallery. For a claimed identity with one reference portrait, use [1:1 selfie-to-ID comparison](match-a-selfie-to-an-id-portrait.md).
 
-![One probe portrait compared with a gallery of faces, with the matching portrait highlighted.](../.gitbook/assets/truverion-face-identification-banner.jpg)
+![Enrollment stores reference embeddings in PostgreSQL. A probe embedding searches the saved gallery and returns ranked candidates.](../.gitbook/assets/face-identification-workflow.svg)
 
 ## <i class="fa-box">:box:</i> Set up the Linux demo
 

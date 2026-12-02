@@ -6,7 +6,7 @@ icon: id-card
 
 Read an identity document image to identify its type and extract supported fields. Some SDK builds also return the document portrait.
 
-![A fictional identity card framed by scanning corners.](../../.gitbook/assets/truverion-id-document-recognition-banner.jpg)
+![Capture the document, then read the image, then review extracted fields.](../../.gitbook/assets/id-document-recognition-sdk-workflow.svg)
 
 ## Choose a platform
 

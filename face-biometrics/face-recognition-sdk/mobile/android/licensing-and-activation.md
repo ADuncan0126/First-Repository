@@ -4,22 +4,19 @@ icon: key
 
 # Licensing & Activation
 
-Request a license for the exact `applicationId` in `app/build.gradle`.
+## Request the matching license
 
-<table><thead><tr><th width="85">Edition</th><th width="198">Launcher name</th><th>Application ID</th><th>Workflows</th></tr></thead><tbody><tr><td>Core</td><td>Face Verify</td><td><code>tech.truverion.face.core</code></td><td>Face recognition and liveness-gated recognition</td></tr><tr><td>Pro</td><td>Face Verify &#x26; Analyze</td><td><code>tech.truverion.face.pro</code></td><td>Core workflows plus face analysis</td></tr></tbody></table>
+| Project | Application ID |
+| --- | --- |
+| Face Core | `tech.truverion.face.core` |
+| Face Pro | `tech.truverion.face.pro` |
 
-Both face projects use the source namespace `tech.truverion.face`. Use the edition’s application ID when requesting the license.
+## Add the license
 
-Save the license as `app/src/main/assets/license` with no extension, then rebuild the app. The sample reads that asset at startup, calls `FaceSDK.setActivation(license)`, then initializes the SDK after activation succeeds. Check the home screen for SDK status before testing.
+1. Save the license as `app/src/main/assets/license` with no file extension.
+2. Rebuild and run the app on your phone.
+3. Look for **SDK ready** on the home screen.
 
-| Symptom                                      | Check                                                                                                                         |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| License asset missing                        | Check the asset path and confirm the file is named `license`.                                                                 |
-| Activation fails                             | Confirm that the license matches both the exact application ID and the engine release. Check whether the license has expired. |
-| Activation succeeds but initialization fails | Check the engine file, its assets, and device ABI. Use the initialization code shown by the app when requesting support.      |
+If activation fails, check the file location, the application ID, the engine release, and the license validity. Keep the license value private. Share only the error code or message when contacting [Contact & Support](../../../../resources-and-support/contact-and-support.md).
 
-Keep license files and activation values out of public repositories and logs.
-
-## <i class="fa-arrow-right">:arrow-right:</i> Verify your license
-
-Check that the home screen reports the SDK ready after rebuilding. Run one authorized sample before integrating. [Sample Application](sample-application.md).
+[Run the sample](sample-application.md) after activation succeeds.

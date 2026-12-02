@@ -4,18 +4,16 @@ icon: key
 
 # Licensing & Activation
 
-The sample uses the bundle identifier **`tech.truverion.id.rec.ios`**. Request an iOS SDK license for that exact identifier and engine release.
+## Request the matching license
 
-1. Open the included `license.txt` beside `TruverionIDScan.xcodeproj` and add the issued license.
-2. Confirm that `license.txt` is copied into the app target’s bundle resources.
-3. Rebuild and launch on the iPhone. The home screen should show **SDK ready**.
+Use a license for `tech.truverion.id.rec.ios`.
 
-The app reads `license.txt` from `Bundle.main`, trims surrounding whitespace, and calls `IDSDK.setActivation(license)`. It calls `IDSDK.initSDK()` after successful activation.
+## Add the license
 
-## <i class="fa-key">:key:</i> Diagnose activation
+1. Put the license in `license.txt` beside `TruverionIDScan.xcodeproj`. In Xcode, confirm the file is copied into the app bundle.
+2. Rebuild and run the app on your phone.
+3. Look for **SDK ready** on the home screen.
 
-- **License missing.** Check that the file has a value and is included in the app target’s resources.
-- **Bundle ID mismatch.** Compare the license’s registered identifier with the app target in Xcode. If you build under a different identifier, obtain a license for it.
-- **Activation or initialization error.** Confirm the license validity and framework release. Send the exact status or error code to [Contact & Support](../../../../resources-and-support/contact-and-support.md).
+If activation fails, check the file location, the bundle identifier, the engine release, and the license validity. Keep the license value private. Share only the error code or message when contacting [Contact & Support](../../../../resources-and-support/contact-and-support.md).
 
-Keep license values out of public repositories, screenshots, and logs.
+[Run the sample](sample-application.md) after activation succeeds.

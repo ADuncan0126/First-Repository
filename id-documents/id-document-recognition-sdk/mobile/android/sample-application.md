@@ -4,16 +4,15 @@ icon: play
 
 # Sample Application
 
-Run **ID Scan** on a physical Android phone.
+Open **ID Scan** on your device. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md) if the app isn’t ready.
 
-Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then launch the app and check the SDK status.
+## Run the demo
 
-1. Open the camera and grant camera permission, or choose a document photo from the gallery.
-2. For camera capture, keep the whole document in view and avoid glare or blur. For gallery input, use a complete, readable image.
-3. Review the recognized document information in the result screen. Check the portrait view when the engine returns a portrait. Try a clearer capture if recognition returns an unknown document or incomplete fields.
+1. Choose the camera or select a photo from the photo library. Use a sharp, upright image of a supported document with all edges visible.
+2. Run recognition and review the document type and extracted fields. Check the portrait if the result includes one.
 
-The project ZIP contains the demo source. Obtain the licensed `idsdk.aar` and the license for `tech.truverion.id.rec` through your authorized package channel.
+## Check the result
 
-## <i class="fa-arrow-right">:arrow-right:</i> Connect the demo to your integration
+If the app can’t load the photo, select it again. If the document type is unknown, try a clearer front image and check that your SDK release supports the document.
 
-Use the API reference to trace which calls produce the result on the demo screen. [API Reference](api-reference.md).
+See the [API reference](api-reference.md) for the calls used by this workflow.

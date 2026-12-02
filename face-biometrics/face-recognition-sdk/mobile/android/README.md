@@ -5,26 +5,14 @@ icon: mobile-screen
 
 # Android
 
-## Face Recognition on Android
+Run **Face Core or Face Pro** to try face recognition on a physical Android phone. Register a face and compare a live capture with the saved profile.
 
-Register a face from the camera or a photo, then compare a live capture with profiles stored on the device. Android supports face recognition and liveness-gated recognition in both editions.
+Both editions support face enrollment, recognition, and liveness. Pro also includes face analysis.
 
-## Project configuration
+## Start here
 
-<table><thead><tr><th width="81">Edition</th><th width="193">Launcher name</th><th>Application ID</th><th>Workflows</th></tr></thead><tbody><tr><td>Core</td><td>Face Verify</td><td><code>tech.truverion.face.core</code></td><td>Face recognition and liveness-gated recognition</td></tr><tr><td>Pro</td><td>Face Verify &#x26; Analyze</td><td><code>tech.truverion.face.pro</code></td><td>Core workflows plus face analysis</td></tr></tbody></table>
+1. [Install the sample](installation.md) and prepare the required SDK files.
+2. [Add your license](licensing-and-activation.md) and check activation.
+3. [Run the demo](sample-application.md) and verify the result.
 
-Build with Android Studio, JDK 17, and SDK Platform 33. Use a physical ARM phone running Android 7.0 or newer.
-
-## Set up the sample
-
-1. [Install the project and its dependencies](installation.md).
-2. [Add the license and verify activation](licensing-and-activation.md). Use a license issued for the project’s exact application ID.
-3. [Run the sample on a physical device](sample-application.md).
-
-## Verify your first run
-
-1. Confirm the SDK is ready, then register one clear face from the camera or photo picker.
-2. Run the recognition flow with the enrolled person. Review the returned profile and similarity score.
-3. Repeat with an unenrolled test subject and verify that no registered profile is returned.
-
-Use the [API Reference](api-reference.md) to trace the sample’s SDK calls. See [Platform Compatibility](../../../../get-started/platform-compatibility.md) for deployment requirements.
+Use the [API reference](api-reference.md) when you’re ready to integrate the SDK.

@@ -4,23 +4,18 @@ icon: box
 
 # Installation
 
-## <i class="fa-box">:box:</i> Prepare the project
+## Before you begin
+
+- A Mac with Xcode and a physical iPhone. The sample app target is set to iOS 13.0. Check the device and OS requirements of your SDK release.
+- The project ZIP, `idsdk.framework` and `TTVOCRCore.framework`, and a license for `tech.truverion.id.rec.ios`.
 
 {% embed url="https://drive.google.com/file/d/1_VCdMiw_Dq5LGIptGJpHA0XJkWOGZlhX/view?usp=sharing" %}
 
-1. Extract `Truverion-ID-Scan-iOS.zip` on a Mac with Xcode.
-2. Place `idsdk.framework` and `TTVOCRCore.framework` beside `TruverionIDScan.xcodeproj` in the extracted project root. Obtain the licensed device frameworks separately. The project already references them for linking and embedding.
-3. Add the [matching SDK license](licensing-and-activation.md) to the root `license.txt`.
-4. Open `TruverionIDScan.xcodeproj`, select the `IDCardRecognition` app target, then open **Signing & Capabilities**. Enable **Automatically manage signing** and select your Apple development team.
-5. Connect and unlock your iPhone. Enable Developer Mode when required, choose the iPhone in Xcode, and press **⌘R**. Allow camera access when prompted.
+## Build and run
 
-## <i class="fa-wrench">:wrench:</i> Check a build or launch failure
+1. Extract the ZIP and place `idsdk.framework` and `TTVOCRCore.framework` beside `TruverionIDScan.xcodeproj`.
+2. Open `TruverionIDScan.xcodeproj` and select the `IDCardRecognition` target. Under **Signing & Capabilities**, select your team and enable **Automatically manage signing**.
+3. [Add your license](licensing-and-activation.md).
+4. Connect and unlock your iPhone. Enable Developer Mode if prompted, select the phone in Xcode, and press **⌘R**.
 
-| Symptom                              | What to check                                                                                   |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| Framework or header missing          | Confirm the expected framework names and paths, and use the matching iOS SDK release.           |
-| Framework cannot be loaded           | Verify the iPhone device architecture and the target’s framework embed settings.                |
-| Xcode cannot sign or install the app | Check the development team, device registration as applicable, and the app’s bundle identifier. |
-| Home screen shows an SDK error       | Follow [Licensing & Activation](licensing-and-activation.md).                                   |
-
-The bridging header imports `idsdk/idsdk.h`. Keep both frameworks from the same supplied release.
+If Xcode reports a missing framework, check its filename and location next to the project. If signing fails, check the team and bundle identifier. When the home screen shows **SDK ready**, open the [sample walkthrough](sample-application.md).

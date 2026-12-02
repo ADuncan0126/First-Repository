@@ -4,17 +4,24 @@ icon: play
 
 # Sample Application
 
-Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open **Truverion ID Scan** on a physical iPhone and check for **SDK ready**.
+Run **Truverion ID Scan** on a physical iPhone. Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then check that the home screen reports the SDK is ready.
 
-## <i class="fa-camera">:camera:</i> Read a document
+<figure><img src="../../../../.gitbook/assets/id-recognition-ios-walkthrough.jpg" alt="iOS mockup showing a fictional document in the camera preview and extracted fields on the result screen."><figcaption>Illustrative mockup using a fictional document. Screen layouts and controls may differ from the app.</figcaption></figure>
 
-1. Tap **Open Camera** and grant camera access, or tap **Choose a photo** to select an image from Photos. If your image is only in iCloud Drive, open it in Files and save it into Photos before selecting it in the demo.
-2. Use a sharp, upright photo of the front with all edges visible and readable text. Avoid glare and heavy shadows. Confirm that the engine release covers the document type.
-3. Review the detected document type and extracted fields. The result screen shows a document portrait when the SDK returns one.
+## Capture or select a document
 
-## <i class="fa-wrench">:wrench:</i> Diagnose photo selection
+1. **Use the camera or photo picker.** Tap **Open Camera** and allow camera access, or **Choose a photo** to select an image from Photos.
+2. **Check image quality.** Use a supported test document. Keep all edges of the front visible and the text in focus. Hold the phone steady and avoid reflections or shadows over the printed fields.
+3. **Review the result.** Check the detected document type and compare the extracted fields with the expected values for your test document. Review the portrait if the result includes one.
 
-| Message | What to try |
+If the image is only in iCloud Drive, open it in Files and save it to Photos so you can select it in the demo.
+
+## Check common outcomes
+
+| What you see | What to check |
 | --- | --- |
-| Could not load the photo | Select the image again. If it is stored in iCloud Photos, open it in Photos first so it can download. |
-| ID type not recognized | Try a clearer front photo and confirm the engine supports that document. The app requires a nonempty recognized document name other than `Unknown`. |
+| Photo fails to load | Select it again. If it’s stored in iCloud Photos, open it in Photos first so it can download. |
+| Document type is unknown | Try a clearer front image and confirm that your SDK release covers the document type. |
+| Some fields are missing | Check whether those fields are supported for that document type and readable in the input. Try again with clearer lighting and framing. |
+
+See the [API Reference](api-reference.md) for the SDK calls used by the sample.

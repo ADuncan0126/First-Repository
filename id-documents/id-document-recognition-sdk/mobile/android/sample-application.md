@@ -4,16 +4,24 @@ icon: play
 
 # Sample Application
 
-Run **ID Scan** on a physical Android phone.
-
-Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then launch the app and check the SDK status.
-
-1. Open the camera and grant camera permission, or choose a document photo from the gallery.
-2. For camera capture, keep the whole document in view and avoid glare or blur. For gallery input, use a complete, readable image.
-3. Review the recognized document information in the result screen. Check the portrait view when the engine returns a portrait. Try a clearer capture if recognition returns an unknown document or incomplete fields.
+Run **ID Scan** on a physical Android phone. Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then check that the home screen reports the SDK is ready.
 
 The project ZIP contains the demo source. Obtain the licensed `idsdk.aar` and the license for `tech.truverion.id.rec` through your authorized package channel.
 
-## <i class="fa-arrow-right">:arrow-right:</i> Connect the demo to your integration
+<figure><img src="../../../../.gitbook/assets/id-recognition-android-walkthrough.jpg" alt="Android mockup showing a fictional document in the camera preview and extracted fields on the result screen."><figcaption>Illustrative mockup using a fictional document. Screen layouts and controls may differ from the app.</figcaption></figure>
 
-Use the API reference to trace which calls produce the result on the demo screen. [API Reference](api-reference.md).
+## Capture or select a document
+
+1. **Use the camera or photo picker.** Open the camera and allow camera access, or select a document photo from the gallery.
+2. **Check image quality.** Use a supported test document. Keep all edges of the front visible and the text in focus. Hold the phone steady and avoid reflections or shadows over the printed fields.
+3. **Review the result.** Check the detected document type and compare the extracted fields with the expected values for your test document. Review the portrait if the result includes one.
+
+## Check common outcomes
+
+| What you see | What to check |
+| --- | --- |
+| Photo fails to load | Select it again. Try a readable local copy of the image. |
+| Document type is unknown | Try a clearer front image and confirm that your SDK release covers the document type. |
+| Some fields are missing | Check whether those fields are supported for that document type and readable in the input. Try again with clearer lighting and framing. |
+
+See the [API Reference](api-reference.md) for the SDK calls used by the sample.

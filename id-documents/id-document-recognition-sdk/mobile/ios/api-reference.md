@@ -4,11 +4,7 @@ icon: code
 
 # API Reference
 
-Use these calls in the same order as the iOS sample. Activate the SDK, initialize it, then process the input only if both steps succeed.
-
-Pass a decoded document image to recognition. Check that the result contains a supported document type before displaying fields.
-
-## Calls used by the sample
+## <i class="fa-code">:code:</i> Calls used by the Swift sample
 
 | Call | Purpose |
 | --- | --- |
@@ -16,4 +12,6 @@ Pass a decoded document image to recognition. Check that the result contains a s
 | `IDSDK.initSDK()` | Initializes the engine after activation. |
 | `IDSDK.idcardRecognition(image)` | Processes a `UIImage` and returns a dictionary. The sample checks the document name and displays supported fields and optional images. |
 
-Run the [sample walkthrough](sample-application.md) to see the calls in context. Use the supplied SDK release reference for complete signatures and error codes.
+`ViewController.swift` handles activation and photo recognition. `CameraViewController.swift` calls the same recognition method for camera images. `ResultViewController.swift` renders the extracted fields and decodes optional image values. Field coverage depends on the SDK release.
+
+Use the supplied framework headers and release documentation for the full API, supported inputs, and error codes. See [Sample Application](sample-application.md) to exercise the call sequence.

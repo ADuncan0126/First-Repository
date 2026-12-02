@@ -4,16 +4,20 @@ icon: play
 
 # Sample Application
 
-Open **Face Core or Face Pro** on your device. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md) if the app isn’t ready.
+| Edition | Launcher name | Application ID | Workflows |
+| --- | --- | --- | --- |
+| Core | Face Verify | `tech.truverion.face.core` | Face recognition and liveness-gated recognition |
+| Pro | Face Verify & Analyze | `tech.truverion.face.pro` | Core workflows plus face analysis |
 
-## Run the demo
+Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then launch the app and check the SDK status.
 
-1. Register one clear face from the camera or photo library and save the profile.
-2. Open the mode that combines liveness and recognition. Center one face in the camera and check the live liveness score.
-3. Complete the capture and review the result. The liveness check must pass before face matching can succeed.
+1. Register one face with the registration camera or a selected photo, then save the profile under a name.
+2. Choose **Liveness + recognition**. Center one face in the preview and watch the liveness score as it becomes available. The app proceeds to matching when the liveness check passes.
+3. Review the matched profile and similarity score. If liveness does not pass, follow the camera prompt and recapture. The liveness score and identity similarity score represent different checks.
+4. On **Pro**, open **Face analysis** to inspect the additional attributes available from a camera capture or photo.
 
-## Check the result
+Obtain the Core or Pro project ZIP through your authorized package channel. Each archive includes its edition’s face engine and requires its own license.
 
-A liveness score describes the capture. A similarity score describes how closely it matches an enrolled profile. If the app can’t assess the capture, try even lighting and keep one face in frame.
+## <i class="fa-arrow-right">:arrow-right:</i> Connect the demo to your integration
 
-See the [API reference](api-reference.md) for the calls used by this workflow.
+Use the API reference to trace which calls produce the result on the demo screen. [API Reference](api-reference.md).

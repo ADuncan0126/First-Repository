@@ -4,16 +4,13 @@ icon: play
 
 # Sample Application
 
-Open **Truverion Face** on your device. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md) if the app isn’t ready.
+Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open **Truverion Face** on a physical iPhone and check for **SDK ready**.
 
-## Run the demo
+## <i class="fa-camera">:camera:</i> Register and match a face
 
-1. Register one clear face from the camera or photo library and save the profile.
-2. Open the mode that combines liveness and recognition, then capture the enrolled person.
-3. Review the returned profile and similarity score. Try an unenrolled person to check the no-match behavior.
+1. Tap **Open Camera** to take an enrollment photo or **Choose a photo** to select one from Photos. Use one clear face and save it under a name.
+2. Tap **Liveness + recognition**, grant camera access if prompted, and center one face in the preview.
+3. Watch the live **Liveness score**. The app compares the live face with enrolled profiles after the liveness score clears the configured threshold.
+4. On a successful match, review the registered face, live capture, similarity score, and liveness score. Use **Registered faces** to manage the local profiles.
 
-## Check the result
-
-A successful match shows an enrolled profile and its similarity score. If there is no match, confirm the profile is enrolled and try a clearer capture.
-
-See the [API reference](api-reference.md) for the calls used by this workflow.
+If there’s no match, confirm that the reference is enrolled and try a well-lit capture with the face centered. A passing liveness score and a passing similarity score are separate conditions.

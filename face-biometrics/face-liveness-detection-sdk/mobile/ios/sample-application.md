@@ -4,13 +4,26 @@ icon: play
 
 # Sample Application
 
-Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open **Truverion Face** on a physical iPhone and check for **SDK ready**.
+Use the iOS sample to see how the app checks liveness before comparing a live face with an enrolled profile.
 
-## <i class="fa-camera">:camera:</i> Run liveness and recognition
+Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Launch the app on a physical iPhone and confirm the SDK is ready.
 
-1. Tap **Open Camera** to take an enrollment photo or **Choose a photo** to select one from Photos. Use one clear face and save it under a name.
-2. Tap **Liveness + recognition**, grant camera access if prompted, and center one face in the preview.
-3. Watch the live **Liveness score**. The app compares the live face with enrolled profiles after the liveness score clears the configured threshold.
-4. On a successful match, review the registered face, live capture, similarity score, and liveness score. Use **Registered faces** to manage the local profiles.
+<figure><img src="../../../../.gitbook/assets/face-liveness-ios-walkthrough.jpg" alt="iOS liveness mockup showing a camera score indicator, a retry state, and a completed match."><figcaption>Illustrative mockup with synthetic faces. Screen layouts and controls may differ from the app.</figcaption></figure>
 
-If there’s no match, confirm that the reference is enrolled and try a well-lit capture with the face centered. A passing liveness score and a passing similarity score are separate conditions.
+## Run liveness and recognition
+
+1. **Register a reference face.** Tap **Open Camera** or **Choose a photo**, then review and save one clear face under a name.
+2. **Open the combined camera mode.** Choose **Liveness + recognition**, allow camera access if prompted, and center one unobstructed face.
+3. **Check the live liveness score.** Wait for the SDK to assess the capture. If the score is unavailable or the check fails, adjust the lighting and framing, then retry.
+4. **Check the match result.** Complete the capture and review the returned profile and similarity score. In this mode, the liveness check must pass before a match can succeed.
+
+## Interpret the result
+
+| What you see | What it means |
+| --- | --- |
+| Live liveness score | The SDK is assessing the current capture. The liveness threshold governs whether it can proceed to matching. |
+| No score or a retry prompt | The capture may be unsuitable. Keep one face in view and try even lighting before recapturing. |
+| Liveness passes but there is no match | Check whether the person is enrolled and whether the similarity score meets the matching threshold. |
+| Matching profile | Confirm the profile is the one you enrolled and review the scores the app displays. |
+
+Use **Registered faces** to manage the saved profiles. See the [API Reference](api-reference.md) for the SDK calls used by the sample.

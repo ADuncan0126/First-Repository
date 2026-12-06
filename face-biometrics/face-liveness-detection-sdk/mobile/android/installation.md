@@ -15,7 +15,7 @@ icon: box
 
 <a href="https://drive.google.com/file/d/1vXouPgWwedArDO7hTnVCLX_1erumvQxt/view?usp=sharing" class="button primary" data-icon="download">Truverion Face Android ZIP 1</a>
 
-<a href="https://drive.google.com/file/d/1EGduGYVr-1DIDr_4K-H_6KNs1iYKRwpw/view?usp=sharing" class="button primary" data-icon="download">Truverion Face Android ZIP 2</a>
+<a href="https://drive.google.com/file/d/1TKrSsDFUlExurXYstiTJnLUSDckHpoQ1/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Android-SDK(Pro).zip</a>
 
 Check the ZIP filename in Drive to choose Core or Pro.
 

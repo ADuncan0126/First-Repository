@@ -8,7 +8,7 @@ Use the iOS sample to see how the app checks liveness before comparing a live fa
 
 Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Launch the app on a physical iPhone and confirm the SDK is ready.
 
-<figure><img src="../../../../.gitbook/assets/truverion-face-ios-sample-walkthrough.jpg" alt="iOS liveness mockup showing a camera score indicator, a retry state, and a completed match."><figcaption><p>Illustrative mockup with synthetic faces. Screen layouts and controls may differ from the app.</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-face-ios-branded-walkthrough.jpg" alt="Six Truverion Face iOS screens in order: Home, Register a face, Liveness + recognition, Match result, Failed liveness check, and Registered faces."><figcaption><p>Truverion Face for iOS. Follow the numbered screens from registration through a successful match, a failed liveness check, and registered face management.</p></figcaption></figure>
 
 ## Run liveness and recognition
 

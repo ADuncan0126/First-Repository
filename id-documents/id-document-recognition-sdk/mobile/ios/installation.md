@@ -10,7 +10,7 @@ Use a Mac with Xcode, a connected physical iPhone, and an Apple development team
 
 ## <i class="fa-box">:box:</i> Prepare the project
 
-<a href="https://drive.google.com/file/d/1lMDivrVBnEToDvUe79f5wbYC_ob0KApq/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Scan-iOS.zip</a>
+<a href="https://drive.google.com/file/d/1_VCdMiw_Dq5LGIptGJpHA0XJkWOGZlhX/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Scan-iOS.zip</a>
 
 1. Extract `Truverion-ID-Scan-iOS.zip` on a Mac with Xcode.
 2. Place `idsdk.framework` and `TTVOCRCore.framework` beside `TruverionIDScan.xcodeproj` in the extracted project root. Obtain the licensed device frameworks separately. The project already references them for linking and embedding.

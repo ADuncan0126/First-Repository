@@ -6,7 +6,7 @@ icon: play
 
 Run **Truverion Face** on a physical iPhone. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then confirm the app reports that the SDK is ready.
 
-<figure><img src="../../../../.gitbook/assets/truverion-face-ios-branded-walkthrough.jpg" alt="Six Truverion Face iOS screens in order: Home, Register a face, Liveness + recognition, Match result, Failed liveness check, and Registered faces."><figcaption><p>Truverion Face for iOS. Follow the numbered screens from registration through a successful match, a failed liveness check, and registered face management.</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-face-ios-sample-walkthrough.jpg" alt="Six Truverion Face iOS screens in order: Home, Register a face, Liveness + recognition, Match result, Registered faces, and Settings."><figcaption><p>Truverion Face for iOS. Read left to right across the top row, then the bottom row.</p></figcaption></figure>
 
 ## Register a face
 
@@ -22,10 +22,10 @@ Run **Truverion Face** on a physical iPhone. Complete [Installation](installatio
 
 ## Check the result
 
-| What you see | What to check |
-| --- | --- |
-| A matching profile | Confirm it is the profile you enrolled and review the similarity score. |
-| No matching profile | Check that the reference is enrolled, then try a clearer capture. Use an unenrolled test subject to verify the no-match case. |
-| Capture needs to be retried | Return to the camera, improve lighting, and keep one unobstructed face in view. |
+| What you see                | What to check                                                                                                                 |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| A matching profile          | Confirm it is the profile you enrolled and review the similarity score.                                                       |
+| No matching profile         | Check that the reference is enrolled, then try a clearer capture. Use an unenrolled test subject to verify the no-match case. |
+| Capture needs to be retried | Return to the camera, improve lighting, and keep one unobstructed face in view.                                               |
 
 Use **Registered faces** to manage the local profiles. See the [API Reference](api-reference.md) for the calls that produce the result.

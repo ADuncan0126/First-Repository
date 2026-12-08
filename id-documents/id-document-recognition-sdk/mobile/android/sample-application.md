@@ -8,7 +8,7 @@ Run **ID Scan** on a physical Android phone. Follow [Installation](installation.
 
 The project ZIP contains the demo source. Obtain the licensed `idsdk.aar` and the license for `tech.truverion.id.rec` through your authorized package channel.
 
-<figure><img src="../../../../.gitbook/assets/truverion-id-recognition-android-sample-walkthrough.jpg" alt="Four Truverion ID Recognition Android screens in order: Home, Camera scan, Scan results, and Extracted fields."><figcaption><p>Truverion ID Recognition for Android. Read left to right across the top row, then the bottom row. The scan uses a sample document.</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-id-document-recognition-android-walkthrough.webp" alt="Four Android screens show scan setup, the camera guide, a sample driver licence being read, and the scan results with extracted fields."><figcaption><p>Start a scan, fit the sample document inside the guide, hold steady while the app reads it, then review the recognized document type and extracted fields.</p></figcaption></figure>
 
 ## Capture or select a document
 

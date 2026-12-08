@@ -8,7 +8,7 @@ Run **Face Core** or **Face Pro** on a physical Android phone. Complete [Install
 
 <table><thead><tr><th width="76">Edition</th><th width="196">Launcher name</th><th>Application ID</th><th>Workflows</th></tr></thead><tbody><tr><td>Core</td><td>Face Verify</td><td><code>tech.truverion.face.core</code></td><td>Face recognition and liveness-gated recognition</td></tr><tr><td>Pro</td><td>Face Verify &#x26; Analyze</td><td><code>tech.truverion.face.pro</code></td><td>Core workflows plus face analysis</td></tr></tbody></table>
 
-<figure><img src="../../../../.gitbook/assets/truverion-face-recognition-android-sample-walkthrough.jpg" alt="Six Truverion Face Recognition Android screens in order: Home, Register a face, Face recognition, Match result, Registered faces, and Settings."><figcaption><p>Truverion Face Recognition for Android. Read left to right across the top row, then the bottom row.</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-face-recognition-android-walkthrough.webp" alt="Six Truverion Face Recognition Android screens in order: Home, Register a face, Face recognition, Match details, Registered faces, and Settings."><figcaption><p>Truverion Face Recognition for Android. Read left to right across the top row, then the bottom row.</p></figcaption></figure>
 
 ## Register a face
 

@@ -47,7 +47,7 @@ Both services default to the local `truverion` database as the current Linux use
 
 * Run `./run_all.sh` for both services, `./run_all.sh -s` for Streamlit only, or `./run_all.sh -f` for FastAPI only.
 * Open Streamlit at `http://127.0.0.1:8501` or the API docs at `http://127.0.0.1:8000/docs`.
-* Check SDK activation at `http://127.0.0.1:8000/health`. Check database connectivity separately with `GET /api/gallery`. An empty gallery on a fresh install is expected.
+* Use `./run_all.sh --check-sdk` to confirm both license activation and engine initialization. Use `http://127.0.0.1:8000/health` to inspect the running API’s SDK status. Check database connectivity separately with `GET /api/gallery`. An empty gallery on a fresh install is expected.
 
 ## <i class="fa-images">:images:</i> Enroll and search
 

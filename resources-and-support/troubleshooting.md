@@ -15,7 +15,7 @@ Find the first step that fails. Check that the project builds or the service sta
 | Native library cannot be loaded | Check the host architecture and the SDK’s required native library versions. Use compatible OpenSSL libraries supplied or documented for the build. |
 | Python environment was copied from another host | Move the old `.venv` aside and rerun `./install.sh` on the target Ubuntu machine. |
 | ID recognition fails to start the OCR helper | Confirm the runtime user can access `/tmp` and the matching OCR native libraries are present. Run `./run_all.sh --check-sdk` from the demo root. |
-| Activation fails | Check the demo’s [license variable](license-options.md) in the terminal that launches it, or the project-root `license.txt` for offline activation. Use `./run_all.sh --hwid` on the target Linux machine to check the hardware ID. |
+| Activation fails | Confirm the issued `license.txt` is beside `run_all.sh` and readable by the account running the demo. Use `./run_all.sh --hwid` on the target Linux machine to check the hardware ID. |
 | Port already in use | Use the port configuration in the demo guide or stop the conflicting process if you manage it. |
 | HTTP `413` | Reduce the image or total upload size to the limits in the demo’s API reference. |
 | HTTP `422` | Read the response detail and check the endpoint, content type, required field names, and input format. |

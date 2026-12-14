@@ -11,21 +11,21 @@ Choose the license that matches your **SDK build and demo project**. On mobile, 
 
 Send [Contact & Support](contact-and-support.md) the project name, edition if applicable, and SDK version if you know it. Include the details for your platform:
 
-- **Linux.** Ubuntu version and CPU architecture. If the activation guide asks for a hardware ID, follow that guide to retrieve it.
+- **Linux.** Ubuntu version and CPU architecture. Include the hardware ID printed by `./run_all.sh --hwid` on the machine that will run the demo.
 - **Android.** The exact `applicationId` from the app module’s Gradle file.
 - **iOS.** The app target’s exact bundle identifier from Xcode.
 
 ## Linux
 
-| Demo | Online activation variable | Setup |
-| --- | --- | --- |
-| Truverion Face Recognition | `FR_LICENSE_KEY` | [Activation guide](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/licensing-and-activation.md) |
-| Truverion Face Liveness Detection | `FL_LICENSE_KEY` | [Activation guide](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) |
-| Truverion ID Document Recognition | `LICENSE_KEY` | [Activation guide](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/licensing-and-activation.md) |
-| Truverion ID Document Liveness Detection | `LICENSE_KEY` | [Activation guide](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) |
-| Truverion Face Identification (1:N) | `FR_LICENSE_KEY` | [Gallery demo setup and activation](../build-a-workflow/implement-1-n-face-identification.md) |
+Truverion provides offline licenses for all Linux demos. Save the issued `license.txt` beside `run_all.sh`.
 
-Set the variable in the terminal that launches the demo. For offline activation, place the issued `license.txt` in the project root when your SDK package supports it.
+| Demo | Setup |
+| --- | --- |
+| Truverion Face Recognition | [Activation guide](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/licensing-and-activation.md) |
+| Truverion Face Liveness Detection | [Activation guide](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) |
+| Truverion ID Document Recognition | [Activation guide](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/licensing-and-activation.md) |
+| Truverion ID Document Liveness Detection | [Activation guide](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/licensing-and-activation.md) |
+| Truverion Face Identification (1:N) | [Gallery demo setup and activation](../build-a-workflow/implement-1-n-face-identification.md) |
 
 ## Android
 

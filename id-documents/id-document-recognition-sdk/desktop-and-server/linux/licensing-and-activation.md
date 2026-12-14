@@ -18,32 +18,11 @@ On the host or VM that will run the SDK, print its hardware ID from the demo dir
 
 `./run_all.sh -h` prints the same ID. Include the output in your license request. The command reads the hardware ID before activation. A successful HWID lookup confirms that the SDK can report the host ID.
 
-## Configure activation
+## Install the offline license
 
-Use the activation method issued for your build. Run the demo from the folder containing `run_all.sh`.
+Truverion issues offline licenses for Linux. Save the issued `license.txt` in the demo root, beside `run_all.sh`, and confirm that the account running the demo can read it.
 
-{% tabs %}
-{% tab title="Offline file" %}
-
-Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it. Unset `LICENSE_KEY` in the launch shell before launching with the offline file.
-
-```bash
-unset LICENSE_KEY
-```
-
-{% endtab %}
-{% tab title="Online key" %}
-
-Set `LICENSE_KEY` in the same terminal that will launch the demo. Replace the placeholder locally.
-
-```bash
-export LICENSE_KEY="<issued-license-key>"
-```
-
-{% endtab %}
-{% endtabs %}
-
-Keep the key or license file private. Share a redacted error code or message if you need help.
+Keep `license.txt` private. Share a redacted error code or message if you need help.
 
 ## Verify activation and engine initialization
 
@@ -59,7 +38,7 @@ Run `./run_all.sh --check-sdk` to check native loading, activation, and initiali
 
 | Symptom | What to check |
 | --- | --- |
-| Key or file is missing | Check the environment variable in the shell used to launch the demo, or confirm `license.txt` is in the demo root and readable. |
+| License file is missing | Confirm `license.txt` is beside `run_all.sh` and readable by the account running the demo. |
 | License is rejected | Check the license type, SDK build, and target host. Verify the hardware ID if the license is bound to one. |
 | Activation returns `0`, then initialization fails or the process exits | Check the files under `engine/data/` and the matching native dependencies in the installation guide. |
 

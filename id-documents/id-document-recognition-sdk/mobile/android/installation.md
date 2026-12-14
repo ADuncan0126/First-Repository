@@ -13,7 +13,9 @@ icon: box
 
 ## Get the project
 
-<a href="https://drive.google.com/file/d/1RIXkikmUZF3PhH6xwX93Kq-iZ5ErCOQS/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Recognition-Android.zip</a>
+[Request demo access](../../../../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
+
+<a href="https://drive.google.com/file/d/1RIXkikmUZF3PhH6xwX93Kq-iZ5ErCOQS/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-ID-Recognition-Android.zip</a>
 
 ## Build and run
 

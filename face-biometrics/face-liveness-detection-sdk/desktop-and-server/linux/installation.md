@@ -8,7 +8,9 @@ Set up **Truverion Face Liveness Detection** on Ubuntu 22.04 LTS.
 
 ## Before you begin
 
-<a href="https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Liveness-Detection-Demo.zip</a>
+[Request demo access](../../../../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
+
+<a href="https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Liveness-Detection-Demo.zip</a>
 
 - Extract the ZIP into a fresh folder on the target Ubuntu host. If you copied an existing `.venv` from a different machine, move it aside before installing.
 - Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.

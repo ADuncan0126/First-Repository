@@ -10,7 +10,9 @@ Use a Mac with Xcode, a connected physical iPhone, and an Apple development team
 
 ## <i class="fa-box">:box:</i> Prepare the project
 
-<a href="https://drive.google.com/file/d/1lMDivrVBnEToDvUe79f5wbYC_ob0KApq/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Scan-iOS.zip</a>
+[Request demo access](../../../../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
+
+<a href="https://drive.google.com/file/d/1lMDivrVBnEToDvUe79f5wbYC_ob0KApq/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-ID-Scan-iOS.zip</a>
 
 1. Extract `Truverion-ID-Scan-iOS.zip` on a Mac with Xcode.
 2. Place `idsdk.framework` and `TTVOCRCore.framework` beside `TruverionIDScan.xcodeproj` in the extracted project root. Obtain the licensed device frameworks separately. The project already references them for linking and embedding.

@@ -13,9 +13,11 @@ icon: box
 
 ## Get the project
 
-<a href="https://drive.google.com/file/d/1wJN5RpoAIHCjyeAUD00BobmMXC_rEkdy/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Android.zip</a>
+[Request demo access](../../../../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
 
-<a href="https://drive.google.com/file/d/12KYhkFdAGxLn0VFb4DK0FcN-XL4YGWUu/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Pro-Android.zip</a>
+<a href="https://drive.google.com/file/d/1wJN5RpoAIHCjyeAUD00BobmMXC_rEkdy/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Android.zip</a>
+
+<a href="https://drive.google.com/file/d/12KYhkFdAGxLn0VFb4DK0FcN-XL4YGWUu/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Pro-Android.zip</a>
 
 Check the ZIP filename in Drive to choose Core or Pro.
 

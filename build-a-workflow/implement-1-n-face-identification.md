@@ -15,7 +15,9 @@ Enroll reference photos once, then search the saved gallery with a **probe photo
 
 Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip`, then open a terminal in the extracted directory.
 
-<a href="https://drive.google.com/file/d/1Lx8XPdmR2ZE8A4GQzOGQ11_yU3cQlr_H/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Identification-Demo.zip</a>
+[Request demo access](../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
+
+<a href="https://drive.google.com/file/d/1Lx8XPdmR2ZE8A4GQzOGQ11_yU3cQlr_H/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Identification-Demo.zip</a>
 
 1. Copy the updated Face Recognition SDK’s `engine/` and `dependency/` folders into the extracted project. To reuse an SDK folder elsewhere, export `TRUVERION_SDK_ROOT` as the absolute path to the directory containing both folders before installation and launch. The gallery adapter uses `engine/header.py` and reads each 2048-byte face template as 512 little-endian float32 values.
 2. Run `chmod +x install.sh run_all.sh`, then `./install.sh` as your normal user with `sudo` available. The installer creates `.venv` on this host.

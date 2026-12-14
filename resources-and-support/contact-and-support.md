@@ -15,11 +15,11 @@ Contact Truverion for help choosing an SDK, obtaining a demo package or license,
 
 ## Request a demo or license
 
-Use [Demos & Downloads](demos-and-downloads.md) to find the project ZIP and see which SDK files it needs. If you need access to a ZIP, a native SDK package, or a license, say which of those you need and include the project name and edition.
+For a project ZIP, follow [Request demo access](demos-and-downloads.md#request-demo-access) and include your Google account email. For a native SDK package or license, include the project name, edition if applicable, and the details below.
 
 | Platform | Include in your request |
 | --- | --- |
-| Linux | Ubuntu version and CPU architecture. Include a hardware ID if the project’s activation guide asks for one. |
+| Linux | Ubuntu version and CPU architecture. For an offline license, include the hardware ID printed by `./run_all.sh --hwid` on the target host or VM. Save the issued `license.txt` beside `run_all.sh`. |
 | Android | The exact `applicationId` in the app module’s Gradle file. |
 | iOS | The exact bundle identifier of the app target in Xcode. |
 

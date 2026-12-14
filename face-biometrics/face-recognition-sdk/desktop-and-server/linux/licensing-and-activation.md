@@ -8,7 +8,15 @@ Activate **Truverion Face Recognition** on the Linux host that will run the demo
 
 ## Request a license
 
-Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use. If your package requires a hardware ID, obtain it on the target host or VM with the SDK’s `get_device_id()` function.
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use.
+
+On the host or VM that will run the SDK, print its hardware ID from the demo directory before requesting an offline license:
+
+```bash
+./run_all.sh --hwid
+```
+
+`./run_all.sh -h` prints the same ID. Include the output in your license request.
 
 ## Configure activation
 
@@ -26,7 +34,7 @@ export FR_LICENSE_KEY="<issued-license-key>"
 {% endtab %}
 {% tab title="Offline file" %}
 
-Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it.
+Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it. Unset `FR_LICENSE_KEY` in the launch shell when testing the offline file.
 
 {% endtab %}
 {% endtabs %}
@@ -34,6 +42,8 @@ Place the issued `license.txt` beside `run_all.sh`. Confirm the account running 
 Keep the key or license file private. Share a redacted error code or message if you need help.
 
 ## Verify activation
+
+Run `./run_all.sh --check-sdk` to check native loading, activation, and initialization before starting the service.
 
 1. Start Streamlit with `./run_all.sh -s` or FastAPI with `./run_all.sh -f`.
 2. Check the status shown in Streamlit or request `GET /health` on the FastAPI service. Use the address and port shown by the launcher.

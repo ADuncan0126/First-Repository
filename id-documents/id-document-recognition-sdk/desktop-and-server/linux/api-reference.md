@@ -40,7 +40,7 @@ Send application/json with Base64-encoded `image` (required) and `image2` (optio
 
 ### <i class="fa-wave-pulse">:wave-pulse:</i> **SDK status**
 
-`Get  /health`            Reports SDK read and activation state.
+`Get  /health`            Reports the current SDK status without initializing it. Use `./run_all.sh --check-sdk` to test activation and initialization.
 
 ### <i class="fa-triangle-exclamation">:triangle-exclamation:</i> **Errors**
 

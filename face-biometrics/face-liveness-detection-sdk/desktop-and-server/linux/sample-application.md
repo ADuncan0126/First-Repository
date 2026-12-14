@@ -35,6 +35,8 @@ Complete [Installation](installation.md) and [Licensing & Activation](licensing-
 ./run_all.sh -f
 ```
 
+The Face Liveness demo defaults to a threshold of `0.70`. The live score must exceed the threshold to pass after the input quality checks.
+
 Use the server URL printed in the terminal. If the port differs from the default shown below, substitute the port from the launcher. Check `/health`, then send the test request from another terminal.
 
 ```bash

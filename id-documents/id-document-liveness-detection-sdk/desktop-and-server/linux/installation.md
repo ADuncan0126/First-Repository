@@ -10,7 +10,7 @@ Set up **Truverion ID Document Liveness Detection** on Ubuntu 22.04 LTS.
 
 <a href="https://drive.google.com/file/d/10QSh2h9P1b0Eio_-DMZXl0hrYWeax4_M/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Document-Liveness-Detection-Demo.zip</a>
 
-- Extract the ZIP.
+- Extract the ZIP into a fresh folder on the target Ubuntu host. If you copied an existing `.venv` from a different machine, move it aside before installing.
 - Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.
 - Use a host with network access for the package downloads and an account with `sudo` access. The installer installs Ubuntu packages and copies native libraries into `/usr/lib`.
 
@@ -25,17 +25,15 @@ Open the extracted demo folder containing `install.sh`. Copy the contents of the
 
 ## Install and verify dependencies
 
-Create and activate a Python virtual environment before running the installer. This demo installs Python packages into the active environment.
+Run the installer from the demo root. It copies the supplied native libraries to `/usr/lib`, refreshes the library cache, and installs Python requirements in a project-local `.venv`. The launcher uses that environment automatically.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 chmod +x install.sh run_all.sh
 ./install.sh
 .venv/bin/python -m pip check
 ```
 
-The Python check should report `No broken requirements found.` It checks Python dependencies. The first sample run verifies native loading and initialization. Keep the same virtual environment active when launching the demo.
+The Python check should report `No broken requirements found.` It checks Python dependencies. The first sample run verifies native loading and initialization.
 
 If the installer reports a missing path, compare the extracted files with the table above. See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for library-loading errors.
 

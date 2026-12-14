@@ -8,7 +8,15 @@ Activate **Truverion Face Liveness Detection** on the Linux host that will run t
 
 ## Request a license
 
-Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use. If the license issuer asks for a hardware ID, obtain it on the target host using the instructions for your SDK release.
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use.
+
+On the host or VM that will run the SDK, print its hardware ID from the demo directory before requesting an offline license:
+
+```bash
+./run_all.sh --hwid
+```
+
+`./run_all.sh -h` prints the same ID. Include the output in your license request.
 
 ## Configure activation
 
@@ -26,7 +34,7 @@ export FL_LICENSE_KEY="<issued-license-key>"
 {% endtab %}
 {% tab title="Offline file" %}
 
-Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it.
+Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it. Unset `FL_LICENSE_KEY` in the launch shell when testing the offline file.
 
 {% endtab %}
 {% endtabs %}

@@ -17,9 +17,10 @@ Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip`, t
 
 <a href="https://drive.google.com/file/d/1Lx8XPdmR2ZE8A4GQzOGQ11_yU3cQlr_H/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Identification-Demo.zip</a>
 
-1. Copy the compatible Face Identification SDK's complete `engine/` and `dependency/` directories into the project root. The adapter calls `engine.header.detect_face_api(image)` and reads its 2048-byte template as 512 little-endian float32 values.
-2. From the extracted project directory, run `./install.sh`.
-3. Place an authorized offline `license.txt` at the project root or set `FR_LICENSE_KEY` for online activation.
+1. Copy the updated Face Recognition SDK’s `engine/` and `dependency/` folders into the extracted project. To reuse an SDK folder elsewhere, export `TRUVERION_SDK_ROOT` as the absolute path to the directory containing both folders before installation and launch. The gallery adapter uses `engine/header.py` and reads each 2048-byte face template as 512 little-endian float32 values.
+2. Run `chmod +x install.sh run_all.sh`, then `./install.sh` as your normal user with `sudo` available. The installer creates `.venv` on this host.
+3. For an offline license, run `./run_all.sh --hwid` on the target host and send the hardware ID to Truverion. Save the issued `license.txt` in the demo root or set `FR_LICENSE_KEY` for online activation.
+4. Run `./run_all.sh --check-sdk` to verify SDK activation and initialization before starting the apps.
 
 ### Configure PostgreSQL and pgvector
 

@@ -8,7 +8,15 @@ Activate **Truverion ID Document Recognition** on the Linux host that will run t
 
 ## Request a license
 
-Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use. If the license issuer asks for a hardware ID, obtain it on the target host using the instructions for your SDK release.
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use.
+
+On the host or VM that will run the SDK, print its hardware ID from the demo directory before requesting an offline license:
+
+```bash
+./run_all.sh --hwid
+```
+
+`./run_all.sh -h` prints the same ID. Include the output in your license request.
 
 ## Configure activation
 
@@ -26,7 +34,7 @@ export LICENSE_KEY="<issued-license-key>"
 {% endtab %}
 {% tab title="Offline file" %}
 
-Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it.
+Place the issued `license.txt` beside `run_all.sh`. Confirm the account running the demo can read it. Unset `LICENSE_KEY` in the launch shell when testing the offline file.
 
 {% endtab %}
 {% endtabs %}
@@ -34,6 +42,8 @@ Place the issued `license.txt` beside `run_all.sh`. Confirm the account running 
 Keep the key or license file private. Share a redacted error code or message if you need help.
 
 ## Verify activation
+
+Run `./run_all.sh --check-sdk` to check native loading, activation, and initialization before starting the service.
 
 1. Start Streamlit with `./run_all.sh -s` or FastAPI with `./run_all.sh -f`.
 2. Check the status shown in Streamlit or request `GET /health` on the FastAPI service. Use the address and port shown by the launcher.
@@ -45,6 +55,6 @@ Keep the key or license file private. Share a redacted error code or message if 
 | --- | --- |
 | Key or file is missing | Check the environment variable in the shell used to launch the demo, or confirm `license.txt` is in the demo root and readable. |
 | License is rejected | Check the license type, SDK build, and target host. Verify the hardware ID if the license is bound to one. |
-| Native engine fails to initialize | Check the files under `engine/bin/` and the matching native dependencies in the installation guide. |
+| Native engine fails to initialize | Check the files under `engine/data/` and the matching native dependencies in the installation guide. |
 
 See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for additional recovery steps.

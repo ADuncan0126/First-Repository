@@ -10,7 +10,7 @@ Set up **Truverion Face Recognition** on Ubuntu 22.04 LTS. The bundled installer
 
 <a href="https://drive.google.com/file/d/1sd7iBvPSXI8rh76HvRJTJ7FPrYtl6djW/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Recognition-Demo.zip</a>
 
-- Extract the ZIP.
+- Extract the ZIP into a fresh folder on the target Ubuntu host. If you copied an existing `.venv` from a different machine, move it aside before installing.
 - Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.
 - Use a host with network access for the package downloads and an account with `sudo` access. The installer installs Ubuntu packages and copies native libraries into `/usr/lib`.
 
@@ -23,6 +23,8 @@ Open the extracted demo folder containing `install.sh`. Copy the contents of the
 | `engine/header.py` and `engine/bin/` | Python SDK entry point and engine data |
 | `dependency/libimutils.so_for_ubuntu22` on 22.04, or `dependency/libimutils.so` on 20.04 | Native helper for the Ubuntu version |
 | `dependency/openvino/` | Required runtime libraries |
+
+If the SDK folders are kept outside the demo, set `TRUVERION_SDK_ROOT` to the absolute path of their parent directory before running installation or launch commands.
 
 ## Install and verify dependencies
 

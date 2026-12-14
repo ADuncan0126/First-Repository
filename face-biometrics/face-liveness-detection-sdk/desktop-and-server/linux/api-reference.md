@@ -16,7 +16,7 @@ Submit one face image and review the liveness result and score.
 
 {% tabs %}
 {% tab title="File Upload" icon="upload" %}
-<table><thead><tr><th width="128">Field</th><th width="108">Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><strong>image</strong></td><td>File</td><td>Yes</td><td>Image to analyze</td></tr><tr><td><strong>threshold</strong></td><td>Number</td><td>No</td><td>Defaults to 0.5</td></tr></tbody></table>
+<table><thead><tr><th width="128">Field</th><th width="108">Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><strong>image</strong></td><td>File</td><td>Yes</td><td>Image to analyze</td></tr><tr><td><strong>threshold</strong></td><td>Number</td><td>No</td><td>Defaults to 0.70</td></tr></tbody></table>
 
 {% hint style="info" %}
 Maximum 15MB and 25 megapixels.
@@ -30,12 +30,12 @@ Maximum 15MB and 25 megapixels.
 ```
 {
     "image":"<base64-encoded image>",
-    "threshold": 0.5
+    "threshold": 0.70
 }   
 ```
 {% endcode %}
 
-Use raw Base64 or a data URL. The threshold is optional.
+Use raw Base64 or a data URL. The threshold is optional and defaults to `0.70`. A score must be strictly greater than the threshold to pass.
 
 {% hint style="info" %}
 Maximum 15MB and 25 megapixels.
@@ -84,7 +84,7 @@ This example illustrates the response shape. Any scores or timings shown are ill
   "data": {
     "result": "<SDK liveness outcome>",
     "liveness_score": 0.81,
-    "threshold": 0.5,
+    "threshold": 0.70,
     "processing_time_ms": 34.6,
     "face_rect": {
       "x": 110,

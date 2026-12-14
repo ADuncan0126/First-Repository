@@ -10,7 +10,7 @@ Set up **Truverion ID Document Recognition** on Ubuntu 22.04 LTS.
 
 <a href="https://drive.google.com/file/d/1zXim4300pG8r8TuJmMwOTWv8Az7Sm9o7/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Document-Recognition-Demo.zip</a>
 
-- Extract the ZIP.
+- Extract the ZIP into a fresh folder on the target Ubuntu host. If you copied an existing `.venv` from a different machine, move it aside before installing.
 - Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.
 - Use a host with network access for the package downloads and an account with `sudo` access. The installer installs Ubuntu packages and copies native libraries into `/usr/lib`.
 
@@ -20,8 +20,10 @@ Open the extracted demo folder containing `install.sh`. Copy the contents of the
 
 | Path from the demo root | Purpose |
 | --- | --- |
-| `engine/header.py` and `engine/bin/` | Python SDK entry point and engine data |
+| `engine/header.py`, `engine/libidsdk.so`, and `engine/data/` | Updated OCR entry point, native library, and model files |
 | `dependency/libimutils.so_for_ubuntu22` | Native helper for the Ubuntu version |
+
+Keep vendor dependency subdirectories and symbolic links intact. The updated engine reads models from `engine/data/`. Older engine layouts may use `engine/bin/`. The runtime account needs access to `/tmp` for the OCR helper.
 
 ## Install and verify dependencies
 

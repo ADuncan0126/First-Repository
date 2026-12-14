@@ -21,6 +21,8 @@ Complete [Installation](installation.md) and [Licensing & Activation](licensing-
 ./run_all.sh -s
 ```
 
+Open the Streamlit URL printed by the launcher. It selects the first free port from 8501 through 8600 unless you set `STREAMLIT_PORT`.
+
 1. Open the local URL printed in the terminal.
 2. Upload the document image, run the check, and review the liveness result.
 

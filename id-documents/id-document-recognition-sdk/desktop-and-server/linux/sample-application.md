@@ -6,10 +6,6 @@ icon: play
 
 Run **Truverion ID Document Recognition** on Linux with Streamlit or FastAPI.
 
-[Request demo access](../../../../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
-
-<a href="https://drive.google.com/file/d/1zXim4300pG8r8TuJmMwOTWv8Az7Sm9o7/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-ID-Document-Recognition-Demo.zip</a>
-
 ## Before you begin
 
 Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open a terminal in the demo directory. Prepare a sharp image of a supported test document. Keep its edges visible and the text readable.

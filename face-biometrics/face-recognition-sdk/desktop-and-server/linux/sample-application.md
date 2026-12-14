@@ -6,10 +6,6 @@ icon: play
 
 Run **Truverion Face Recognition** on Linux with Streamlit or FastAPI.
 
-[Request demo access](../../../../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
-
-<a href="https://drive.google.com/file/d/1sd7iBvPSXI8rh76HvRJTJ7FPrYtl6djW/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Recognition-Demo.zip</a>
-
 ## Before you begin
 
 Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open a terminal in the demo directory. Prepare two approved images with one clear face in each.

@@ -8,7 +8,7 @@ Set up **Truverion ID Document Liveness Detection** on Ubuntu 22.04 LTS.
 
 ## Before you begin
 
-<a href="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Document-Liveness-Detection-Demo.zip</a>
+<a href="https://drive.google.com/file/d/10QSh2h9P1b0Eio_-DMZXl0hrYWeax4_M/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Document-Liveness-Detection-Demo.zip</a>
 
 - Extract the ZIP.
 - Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.

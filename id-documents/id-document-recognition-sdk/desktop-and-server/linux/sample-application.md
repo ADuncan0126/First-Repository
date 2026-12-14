@@ -6,7 +6,7 @@ icon: play
 
 Run **Truverion ID Document Recognition** on Linux with Streamlit or FastAPI.
 
-<a href="https://drive.google.com/file/d/1a649A0x754oN7SQ3qESYLJCkRbT4EmlA/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Document-Recognition-Demo.zip</a>
+<a href="https://drive.google.com/file/d/1zXim4300pG8r8TuJmMwOTWv8Az7Sm9o7/view?usp=sharing" class="button primary" data-icon="download">Truverion-ID-Document-Recognition-Demo.zip</a>
 
 ## Before you begin
 

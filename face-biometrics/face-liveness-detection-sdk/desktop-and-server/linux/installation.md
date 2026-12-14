@@ -8,7 +8,7 @@ Set up **Truverion Face Liveness Detection** on Ubuntu 22.04 LTS.
 
 ## Before you begin
 
-<a href="https://drive.google.com/file/d/1jQHhBssZCnzbcEeBczk03OjLRJOzrhcB/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Liveness-Detection-Demo.zip</a>
+<a href="https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Liveness-Detection-Demo.zip</a>
 
 - Extract the ZIP.
 - Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.

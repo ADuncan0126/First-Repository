@@ -8,7 +8,7 @@ Set up **Truverion Face Recognition** on Ubuntu 22.04 LTS. The bundled installer
 
 ## Before you begin
 
-<a href="https://drive.google.com/file/d/1wYg0n7q7mqkXGTgZkhw9XR-dXGjTPRJ1/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Recognition-Demo.zip</a>
+<a href="https://drive.google.com/file/d/1sd7iBvPSXI8rh76HvRJTJ7FPrYtl6djW/view?usp=sharing" class="button primary" data-icon="download">Truverion-Face-Recognition-Demo.zip</a>
 
 - Extract the ZIP.
 - Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.

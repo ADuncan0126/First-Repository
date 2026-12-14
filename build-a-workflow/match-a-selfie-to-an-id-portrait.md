@@ -13,7 +13,7 @@ Compare a captured selfie with the portrait on the same person’s identity docu
 
 ## <i class="fa-list-check">:list-check:</i> Before you begin
 
-* Use a licensed Face Recognition package and an approved way to obtain the document portrait. Check [Supported Documents](/broken/pages/hR0IfwBakqQYsAntApuD) for coverage by engine release.
+* Use a licensed Face Recognition package and an approved way to obtain the document portrait.
 * Decide which face liveness, document liveness, and document validation checks your workflow requires. Set rules for alternative verification and review before handling real submissions.
 * Explain why the images are collected, obtain any required consent, and define who can access the images, how long they are retained, and how they are deleted. Build and test with synthetic or authorized fixtures.
 

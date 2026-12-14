@@ -7,7 +7,7 @@ icon: chart-line
 
 # Performance Overview
 
-Evaluate document classification and field extraction separately. Establish the expected document types, sides, and fields for the engine release before collecting test results. See [Supported Documents](/broken/pages/hR0IfwBakqQYsAntApuD).
+Evaluate document classification and field extraction separately. Establish the expected document types, sides, and fields for the engine release before collecting test results.
 
 ## Prepare the evaluation
 

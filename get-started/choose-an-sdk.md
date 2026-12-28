@@ -9,8 +9,6 @@ icon: compass
 
 Start with the result you need. Recognition tells you how closely faces match or what an ID contains. Liveness checks assess the capture for signs of a presentation attack. Use each result separately when combining checks.
 
-Choose the right SDK based on your application requirements, deployment environment, and identity verification workflow.
-
 ## Compare SDKs by platform
 
 <figure><img src="../.gitbook/assets/truverion-sdk-capabilities-map.svg" alt="Face captures and ID document images each have separate recognition and liveness checks."><figcaption></figcaption></figure>

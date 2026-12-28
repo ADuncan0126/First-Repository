@@ -29,10 +29,6 @@ layout:
 
 <figure><img src=".gitbook/assets/truverion-centered-cover.png" alt="Truverion"><figcaption></figcaption></figure>
 
-Use Truverion SDKs to match faces, read ID documents with OCR, and check face or document liveness. Choose a sample below to test the workflow on your own hardware.
-
-For offline or on-premises deployments, check the platform requirements and licensing steps before you begin.
-
 Truverion provides SDKs for face recognition, face liveness detection, ID document recognition, and ID document liveness detection.
 
 Integrate biometric verification and document OCR into your applications with offline processing and on-premises deployment.

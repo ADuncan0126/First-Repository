@@ -2,8 +2,8 @@
 
 ## Get Started
 
-* [Identity Verification SDKs](README.md)
-* [Choose an Identity Verification SDK](get-started/choose-an-sdk.md)
+* [Identity Verification SDKs](README.md "About Truverion")
+* [Choose an Identity Verification SDK](get-started/choose-an-sdk.md "Choose an SDK")
 * [SDK Platform Compatibility](get-started/platform-compatibility.md "Platform Compatibility")
 
 ## Face Biometrics

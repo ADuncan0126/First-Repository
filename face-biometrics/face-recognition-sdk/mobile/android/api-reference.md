@@ -1,8 +1,9 @@
 ---
+description: "Follow the Android SDK calls to compare two portraits, from activation and image preparation to handling the result."
 icon: code
 ---
 
-# API Reference
+# Face Recognition API Reference for Android
 
 ## Integration sequence
 

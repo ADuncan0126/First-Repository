@@ -1,7 +1,5 @@
 ---
-description: >-
-  Enroll photos in a PostgreSQL gallery and run 1:N face searches with the
-  Truverion Linux demo.
+description: "Enroll reference portraits, search a gallery with a probe image, and interpret candidate scores in the Linux demo."
 icon: users
 ---
 

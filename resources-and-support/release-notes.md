@@ -1,9 +1,9 @@
 ---
+description: "Identify your SDK build and review setup changes before upgrading a Linux, Android, or iOS sample."
 icon: clipboard-list
-description: Check Truverion demo API versions, mobile build identifiers, and upgrade notes.
 ---
 
-# Release Notes
+# Truverion SDK Release Notes
 
 Use this page to identify the version you’re running and check whether an upgrade changes your setup. The Linux API, native SDK engine, and mobile app each have their own version.
 

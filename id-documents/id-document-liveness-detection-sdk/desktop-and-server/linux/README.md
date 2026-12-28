@@ -1,15 +1,15 @@
 ---
+description: "Set up the Linux sample to check document liveness and review document liveness results before integrating the SDK."
 icon: terminal
-description: Run Truverion ID Document Liveness Detection on Linux with Streamlit or FastAPI.
 ---
 
-# Linux
+# ID Document Liveness Detection SDK for Linux
 
 Assess one document image for signs of a presentation attack. Run **Truverion ID Document Liveness Detection** in Streamlit to inspect results, or use FastAPI to test the integration from a client.
 
 ## Inputs and results
 
-| | What the demo uses |
+| Stage | What the demo uses |
 | --- | --- |
 | Input | One document image submitted as an upload or Base64 JSON. |
 | Result | A liveness result with integrity scores for screen replay, portrait replacement, and printed copies. |

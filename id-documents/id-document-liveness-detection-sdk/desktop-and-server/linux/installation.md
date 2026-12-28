@@ -1,8 +1,9 @@
 ---
+description: "Prepare Ubuntu, install dependencies, and check the native files for the Truverion Document Liveness demo."
 icon: box
 ---
 
-# Installation
+# Install the Document Liveness SDK on Linux
 
 Set up **Truverion ID Document Liveness Detection** on Ubuntu 22.04 LTS.
 

@@ -1,15 +1,15 @@
 ---
+description: "Set up the Linux sample to check face liveness and review face liveness scores before integrating the SDK."
 icon: terminal
-description: Run Truverion Face Liveness Detection on Linux with Streamlit or FastAPI.
 ---
 
-# Linux
+# Face Liveness Detection SDK for Linux
 
 Assess liveness from a single face image. Run **Truverion Face Liveness Detection** in Streamlit to inspect results, or use FastAPI to test the integration from a client.
 
 ## Inputs and results
 
-| | What the demo uses |
+| Stage | What the demo uses |
 | --- | --- |
 | Input | One face image submitted as an upload or Base64 JSON. |
 | Result | Liveness outcome and score. Face location and head pose may also be returned. |

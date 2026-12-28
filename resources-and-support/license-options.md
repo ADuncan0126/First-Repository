@@ -1,9 +1,9 @@
 ---
+description: "Find the host or app identifier for your project, request a matching license, and verify activation."
 icon: key
-description: Request and activate the correct Truverion SDK license for Linux, Android, or iOS.
 ---
 
-# License Options
+# SDK Licensing & Activation
 
 Choose the license that matches your **SDK build and demo project**. On mobile, use the exact identifier of the app you will build.
 

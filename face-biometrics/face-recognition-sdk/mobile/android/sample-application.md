@@ -1,8 +1,9 @@
 ---
+description: "Follow the Android walkthrough to compare two portraits and interpret similarity scores on a physical device."
 icon: play
 ---
 
-# Sample Application
+# Face Recognition Demo for Android
 
 Run **Face Core** or **Face Pro** on a physical Android phone. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then confirm the app reports that the SDK is ready.
 

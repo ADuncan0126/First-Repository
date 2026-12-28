@@ -1,11 +1,9 @@
 ---
-description: Set up and verify the Truverion Face Recognition sample on Android.
+description: "Set up the Android sample to compare two portraits and review similarity scores before integrating the SDK."
 icon: mobile-screen
 ---
 
-# Android
-
-## Face Recognition on Android
+# Face Recognition SDK for Android
 
 Register a face from the camera or a photo, then compare a live capture with profiles stored on the device. Android supports face recognition and liveness-gated recognition in both editions.
 

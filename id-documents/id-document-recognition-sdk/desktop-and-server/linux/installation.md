@@ -1,8 +1,9 @@
 ---
+description: "Prepare Ubuntu, install dependencies, and check the native files for the Truverion ID Recognition demo."
 icon: box
 ---
 
-# Installation
+# Install the ID Recognition SDK on Linux
 
 Set up **Truverion ID Document Recognition** on Ubuntu 22.04 LTS.
 

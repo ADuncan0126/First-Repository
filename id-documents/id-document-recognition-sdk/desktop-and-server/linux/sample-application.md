@@ -1,8 +1,9 @@
 ---
+description: "Use Streamlit or FastAPI to extract ID fields with OCR on Linux. Follow the demo and review extracted fields."
 icon: play
 ---
 
-# Sample Application
+# ID Recognition Demo for Linux
 
 Run **Truverion ID Document Recognition** on Linux with Streamlit or FastAPI.
 
@@ -24,7 +25,7 @@ Complete [Installation](installation.md) and [Licensing & Activation](licensing-
 
 <figure><img src="../../../../.gitbook/assets/3_1.jpg" alt="ID Document Recognition Streamlit demo"><figcaption>ID Document Recognition Streamlit demo.</figcaption></figure>
 
-<figure><img src="../../../../.gitbook/assets/3_2.jpg" alt="ID Document Recognition demo walkthrough screenshot 2"><figcaption>ID Document Recognition demo walkthrough screenshot 2.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/3_2.jpg" alt="ID Document Recognition Streamlit results"><figcaption>Check the extracted fields against the test document.</figcaption></figure>
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
@@ -42,7 +43,7 @@ curl -sS http://127.0.0.1:8000/api/read_idcard -F 'image=@document-front.jpg'
 
 Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
 
-<figure><img src="../../../../.gitbook/assets/3_3.jpg" alt="ID Document Recognition demo walkthrough screenshot 3"><figcaption>ID Document Recognition demo walkthrough screenshot 3.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/3_3.jpg" alt="ID Document Recognition FastAPI demo"><figcaption>Check the service status, then send a test request to the demo API.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 

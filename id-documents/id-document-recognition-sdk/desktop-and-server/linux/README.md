@@ -1,15 +1,15 @@
 ---
+description: "Set up the Linux sample to read ID documents and review OCR fields before integrating the SDK."
 icon: terminal
-description: Run Truverion ID Document Recognition on Linux with Streamlit or FastAPI.
 ---
 
-# Linux
+# ID Document Recognition SDK for Linux
 
 Read supported fields from an identity document image. Run **Truverion ID Document Recognition** in Streamlit to inspect results, or use FastAPI to test the integration from a client.
 
 ## Inputs and results
 
-| | What the demo uses |
+| Stage | What the demo uses |
 | --- | --- |
 | Input | A front or back image, or both, using the multipart endpoint. The Base64 JSON endpoint requires the primary `image` field. |
 | Result | The engine’s recognition payload. Fields depend on the document type, capture quality, and SDK release. |

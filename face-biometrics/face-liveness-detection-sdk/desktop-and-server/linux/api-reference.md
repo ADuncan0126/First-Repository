@@ -1,16 +1,17 @@
 ---
+description: "Send a request to the Linux Face Liveness demo API. Check the input format, response fields, and error handling."
 icon: code
 ---
 
-# API Reference
+# Face Liveness API Reference for Linux
 
 Check face liveness from a single image.
 
-### <i class="fa-link">:link:</i> **Endpoints**
+## <i class="fa-link">:link:</i> **Endpoints**
 
 <table><thead><tr><th width="88">Method</th><th width="260">Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><code>GET</code></td><td>/health</td><td>SDK metadata</td></tr><tr><td><code>POST</code></td><td>/api/check_liveness</td><td>File upload</td></tr><tr><td><code>POST</code></td><td>/api/check_liveness_base64</td><td>Base64 JSON</td></tr></tbody></table>
 
-### <i class="fa-image">:image:</i> **Check face liveness**
+## <i class="fa-image">:image:</i> **Check face liveness**
 
 Submit one face image and review the liveness result and score.
 
@@ -43,11 +44,11 @@ Maximum 15MB and 25 megapixels.
 {% endtab %}
 {% endtabs %}
 
-### <i class="fa-brackets-curly">:brackets-curly:</i> **Response fields**
+## <i class="fa-brackets-curly">:brackets-curly:</i> **Response fields**
 
 <table><thead><tr><th width="226">Field</th><th width="195">Type</th><th>Description</th></tr></thead><tbody><tr><td><strong>data.result</strong></td><td>String</td><td>Liveness outcome</td></tr><tr><td><strong>data.liveness_score</strong></td><td>Number or null</td><td>Liveness score</td></tr><tr><td><strong>data.threshold</strong></td><td>Number</td><td>Threshold used</td></tr><tr><td><strong>data.processing_time_ms</strong></td><td>Number</td><td>SDK call duration in ms</td></tr><tr><td><strong>data.face_rect</strong></td><td>Object or null</td><td>Face bounding box</td></tr><tr><td><strong>data.angles</strong></td><td>Object or null</td><td>Head pose</td></tr></tbody></table>
 
-### <i class="fa-triangle-exclamation">:triangle-exclamation:</i> **Errors**
+## <i class="fa-triangle-exclamation">:triangle-exclamation:</i> **Errors**
 
 The API may return the following error responses.
 
@@ -57,7 +58,7 @@ The API may return the following error responses.
 
 Start FastAPI from the [sample guide](sample-application.md) and use the URL printed by the launcher. Check service readiness first, then submit an authorized sample. Ask for a new capture if the face is obscured or missing.
 
-## Copy-paste request
+## Example request
 
 Start the FastAPI demo, then replace the input filenames with approved local test images. Use the port reported by the launcher if it differs from the default shown here.
 
@@ -98,3 +99,5 @@ This example illustrates the response shape. Any scores or timings shown are ill
 ```
 
 Read `data.result` as the SDK’s outcome. The score, face rectangle, and pose can be `null`, so check for missing values before displaying them.
+
+[Run the sample](sample-application.md) · [Troubleshoot setup](../../../../resources-and-support/troubleshooting.md#linux)

@@ -1,8 +1,9 @@
 ---
+description: "Configure Xcode signing, link the required frameworks, and build the Face Liveness sample on an iPhone."
 icon: box
 ---
 
-# Installation
+# Install the Face Liveness SDK on iOS
 
 ## Before you begin
 

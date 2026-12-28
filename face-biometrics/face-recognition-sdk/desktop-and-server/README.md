@@ -1,9 +1,9 @@
 ---
-description: Set up and run Face Recognition on Linux desktops and servers.
+description: "Plan an Ubuntu deployment to compare two portraits. Find the Linux setup guide and verify the first result."
 icon: server
 ---
 
-# Desktop & Server
+# Face Recognition on Desktop & Server
 
 Run the **Face Recognition** sample on Ubuntu 22.04. Compare two face images and review the similarity score and match result. Use Streamlit to inspect the result visually or FastAPI to test the request and response from a client.
 

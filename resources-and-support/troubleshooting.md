@@ -1,9 +1,9 @@
 ---
+description: "Diagnose build failures, license errors, camera issues, and unexpected results in Truverion sample applications."
 icon: wrench
-description: Diagnose installation, activation, camera, and API issues in Truverion demos.
 ---
 
-# Troubleshooting
+# SDK Troubleshooting
 
 Find the first step that fails. Check that the project builds or the service starts, then confirm SDK activation and try one known-good input. Use [Platform Compatibility](../get-started/platform-compatibility.md) to check the expected toolchain and device requirements.
 

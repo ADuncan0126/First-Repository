@@ -1,10 +1,11 @@
 ---
+description: "Compare portraits for 1:1 face verification or explore 1:N identification. Find Linux, Android, and iOS integration guides."
 icon: user
 ---
 
 # Face Recognition SDK
 
-Compare two face images and get a similarity score when the SDK can process both.
+Use **1:1 verification** when you have a reference portrait. The SDK returns a similarity score if it can process both images.
 
 ![Capture two faces, then compare images, then review similarity.](../../.gitbook/assets/face-recognition-sdk-workflow.svg)
 
@@ -22,3 +23,5 @@ Use a 1:1 comparison when you have a reference photo. To search enrolled profile
 
 - [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
 - [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.
+
+[Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [Face Recognition SDK details](https://truverion.tech/face-recognition-sdk/)

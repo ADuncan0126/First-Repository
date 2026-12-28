@@ -1,10 +1,11 @@
 ---
+description: "Test document presentation attack detection on Linux. Review liveness decisions and integrity scores from the demo."
 icon: file-shield
 ---
 
 # ID Document Liveness Detection SDK
 
-Assess an identity document image for signs of a presentation attack. The Linux demo reports a liveness decision and integrity scores.
+Use this check alongside OCR when you need to assess how an ID was presented. A liveness result alone cannot establish document authenticity.
 
 ![Capture a document, then assess the image, then review the result.](../../.gitbook/assets/id-document-liveness-detection-sdk-workflow.svg)
 
@@ -20,3 +21,5 @@ Use the liveness result alongside any document validation your workflow requires
 
 - [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
 - [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.
+
+[Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [Document Liveness SDK details](https://truverion.tech/id-document-liveness-detection-sdk/)

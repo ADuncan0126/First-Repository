@@ -1,8 +1,9 @@
 ---
+description: "Use Streamlit or FastAPI to check document liveness on Linux. Follow the demo and review document liveness results."
 icon: play
 ---
 
-# Sample Application
+# Document Liveness Demo for Linux
 
 Run **Truverion ID Document Liveness Detection** on Linux with Streamlit or FastAPI.
 
@@ -26,7 +27,7 @@ Open the Streamlit URL printed by the launcher. It selects the first free port f
 
 <figure><img src="../../../../.gitbook/assets/4_1.jpg" alt="ID Document Liveness Detection Streamlit demo"><figcaption>ID Document Liveness Detection Streamlit demo.</figcaption></figure>
 
-<figure><img src="../../../../.gitbook/assets/4_2.jpg" alt="ID Document Liveness Detection demo walkthrough screenshot 2"><figcaption>ID Document Liveness Detection demo walkthrough screenshot 2.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/4_2.jpg" alt="ID Document Liveness Detection Streamlit results"><figcaption>Review the document liveness decision and integrity scores.</figcaption></figure>
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
@@ -44,7 +45,7 @@ curl -sS http://127.0.0.1:9000/api/v1/check -F 'image=@document-front.jpg'
 
 Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
 
-<figure><img src="../../../../.gitbook/assets/4_3.jpg" alt="ID Document Liveness Detection demo walkthrough screenshot 3"><figcaption>ID Document Liveness Detection demo walkthrough screenshot 3.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/4_3.jpg" alt="ID Document Liveness Detection FastAPI demo"><figcaption>Check the service status, then send a test request to the demo API.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 

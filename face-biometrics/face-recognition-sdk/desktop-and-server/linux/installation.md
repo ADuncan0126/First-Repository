@@ -1,8 +1,9 @@
 ---
+description: "Prepare Ubuntu, install dependencies, and check the native files for the Truverion Face Recognition demo."
 icon: box
 ---
 
-# Installation
+# Install the Face Recognition SDK on Linux
 
 Set up **Truverion Face Recognition** on Ubuntu 22.04 LTS. The bundled installer also supports Ubuntu 20.04 with its matching native helper.
 

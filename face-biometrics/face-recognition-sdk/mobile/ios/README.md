@@ -1,11 +1,9 @@
 ---
-description: Set up and verify the Truverion Face Recognition sample on iOS.
+description: "Set up the iOS sample to compare two portraits and review similarity scores before integrating the SDK."
 icon: mobile-screen
 ---
 
-# iOS
-
-## Face Recognition on iOS
+# Face Recognition SDK for iOS
 
 Register a face from the camera or a photo, then compare a live capture with profiles stored on the device. The iOS sample uses the Liveness + recognition flow.
 

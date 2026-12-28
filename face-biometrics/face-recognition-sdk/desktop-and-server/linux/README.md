@@ -1,15 +1,15 @@
 ---
+description: "Set up the Linux sample to compare two portraits and review similarity scores before integrating the SDK."
 icon: terminal
-description: Run Truverion Face Recognition on Linux with Streamlit or FastAPI.
 ---
 
-# Linux
+# Face Recognition SDK for Linux
 
 Compare two face images for 1:1 verification. Run **Truverion Face Recognition** in Streamlit to inspect results, or use FastAPI to test the integration from a client.
 
 ## Inputs and results
 
-| | What the demo uses |
+| Stage | What the demo uses |
 | --- | --- |
 | Input | Two images with one clear face in each. |
 | Result | Comparison outcome, similarity score when available, and optional face detections or features. |

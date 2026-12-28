@@ -1,8 +1,9 @@
 ---
+description: "Prepare Ubuntu, install dependencies, and check the native files for the Truverion Face Liveness demo."
 icon: box
 ---
 
-# Installation
+# Install the Face Liveness SDK on Linux
 
 Set up **Truverion Face Liveness Detection** on Ubuntu 22.04 LTS.
 

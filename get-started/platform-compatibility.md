@@ -1,10 +1,11 @@
 ---
+description: "Check Ubuntu requirements, Android build tools, and iOS deployment settings before you download a Truverion sample."
 icon: layer-group
 ---
 
-# Platform Compatibility
+# SDK Platform Compatibility
 
-Use this page to check what you need to build and run a Truverion sample. Minimum OS values for mobile are the projects’ deployment settings. Confirm support for your device or host against the native SDK release you received.
+The mobile OS minimums below come from the sample projects. Check the native SDK release you received for support on your specific device or host.
 
 <figure><img src="../.gitbook/assets/truverion-platform-setup-map.svg" alt="Linux samples run on an Ubuntu desktop or server, Android uses Android Studio, and iOS uses Xcode and an iPhone."><figcaption></figcaption></figure>
 

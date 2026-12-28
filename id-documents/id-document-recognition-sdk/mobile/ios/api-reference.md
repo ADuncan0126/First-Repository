@@ -1,8 +1,9 @@
 ---
+description: "Follow the iOS SDK calls to extract ID fields with OCR, from activation and image preparation to handling the result."
 icon: code
 ---
 
-# API Reference
+# ID Recognition API Reference for iOS
 
 ## Integration sequence
 

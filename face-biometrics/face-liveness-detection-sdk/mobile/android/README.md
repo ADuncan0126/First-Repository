@@ -1,11 +1,9 @@
 ---
+description: "Set up the Android sample to check face liveness and review face liveness scores before integrating the SDK."
 icon: mobile-screen
-description: Set up and verify the Truverion Face Liveness Detection sample on Android.
 ---
 
-# Android
-
-## Face Liveness Detection on Android
+# Face Liveness Detection SDK for Android
 
 Use **Liveness + recognition** to test a live capture before comparing it with enrolled profiles. The camera shows the liveness score when available, and matching proceeds after the liveness check passes.
 

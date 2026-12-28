@@ -1,8 +1,9 @@
 ---
+description: "Match the Face Liveness license to your Android application ID, activate the SDK, and troubleshoot initialization errors."
 icon: key
 ---
 
-# Licensing & Activation
+# Face Liveness License Activation on Android
 
 Use the license issued for your **Android app identifier and SDK build**. Complete [Installation](installation.md) so the project has the matching native SDK files.
 

@@ -1,9 +1,9 @@
 ---
-description: Find and set up Truverion demos for Linux, Android, and iOS.
+description: "Request access to Truverion demos and find the setup guide for your Linux, Android, or iOS project."
 icon: download
 ---
 
-# Demos & Downloads
+# SDK Demos & Downloads
 
 Choose a project, then follow its setup guide to install the matching SDK assets and activate your license. Check [Platform Compatibility](../get-started/platform-compatibility.md) for toolchain and device requirements.
 

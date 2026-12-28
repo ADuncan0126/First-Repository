@@ -1,8 +1,9 @@
 ---
+description: "Use Streamlit or FastAPI to check face liveness on Linux. Follow the demo and review face liveness scores."
 icon: play
 ---
 
-# Sample Application
+# Face Liveness Demo for Linux
 
 Run **Truverion Face Liveness Detection** on Linux with Streamlit or FastAPI.
 
@@ -24,7 +25,7 @@ Complete [Installation](installation.md) and [Licensing & Activation](licensing-
 
 <figure><img src="../../../../.gitbook/assets/2_1.jpg" alt="Face Liveness Detection Streamlit demo"><figcaption>Face Liveness Detection Streamlit demo.</figcaption></figure>
 
-<figure><img src="../../../../.gitbook/assets/2_2.jpg" alt="Face Liveness Detection demo walkthrough screenshot 2"><figcaption>Face Liveness Detection demo walkthrough screenshot 2.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/2_2.jpg" alt="Face Liveness Detection Streamlit results"><figcaption>Review the face liveness decision and score.</figcaption></figure>
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
@@ -44,7 +45,7 @@ curl -sS http://127.0.0.1:8000/api/check_liveness -F 'image=@selfie.jpg'
 
 Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
 
-<figure><img src="../../../../.gitbook/assets/2_3.jpg" alt="Face Liveness Detection demo walkthrough screenshot 3"><figcaption>Face Liveness Detection demo walkthrough screenshot 3.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/2_3.jpg" alt="Face Liveness Detection FastAPI demo"><figcaption>Check the service status, then send a test request to the demo API.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 

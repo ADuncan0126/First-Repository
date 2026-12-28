@@ -1,9 +1,9 @@
 ---
+description: "Compare the Android and iPhone samples, choose a project, and learn how to compare two portraits on a physical device."
 icon: mobile-screen
-description: Set up and run Face Recognition on Android or iOS.
 ---
 
-# Mobile
+# Face Recognition on Android and iOS
 
 Run **Face Recognition** on a physical Android phone or iPhone. Start with the sample for your target platform to verify activation, camera access, and the result before integrating the SDK.
 

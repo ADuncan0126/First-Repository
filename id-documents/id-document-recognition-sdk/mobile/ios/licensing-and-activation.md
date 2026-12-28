@@ -1,8 +1,9 @@
 ---
+description: "Match the ID Recognition license to your iOS bundle ID, activate the SDK, and troubleshoot initialization errors."
 icon: key
 ---
 
-# Licensing & Activation
+# ID Recognition License Activation on iOS
 
 Use the license issued for your **iOS app identifier and SDK build**. Complete [Installation](installation.md) so the project has the matching native SDK files.
 

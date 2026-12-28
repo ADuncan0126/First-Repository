@@ -1,8 +1,9 @@
 ---
+description: "Follow the Android SDK calls to check face liveness, from activation and image preparation to handling the result."
 icon: code
 ---
 
-# API Reference
+# Face Liveness API Reference for Android
 
 ## Integration sequence
 

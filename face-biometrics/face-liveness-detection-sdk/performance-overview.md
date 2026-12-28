@@ -1,9 +1,9 @@
 ---
+description: "Measure face liveness errors and latency across genuine captures and authorized presentation attack tests."
 icon: chart-line
-description: How to benchmark Truverion Face Liveness Detection for accuracy, reliability, and latency.
 ---
 
-# Performance Overview
+# Face Liveness Performance Testing
 
 Evaluate how reliably the SDK distinguishes bona fide face captures from authorized presentation-attack samples. Measure the liveness decision separately from face matching.
 

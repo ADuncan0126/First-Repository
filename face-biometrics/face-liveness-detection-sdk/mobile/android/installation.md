@@ -1,8 +1,9 @@
 ---
+description: "Configure Android Studio and Gradle, add the required SDK files, and build the Face Liveness sample on an Android phone."
 icon: box
 ---
 
-# Installation
+# Install the Face Liveness SDK on Android
 
 ## Requirements
 

@@ -1,8 +1,9 @@
 ---
+description: "Configure Xcode signing, link the required frameworks, and build the ID Recognition sample on an iPhone."
 icon: box
 ---
 
-# Installation
+# Install the ID Recognition SDK on iOS
 
 ## Before you begin
 

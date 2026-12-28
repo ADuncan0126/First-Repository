@@ -1,9 +1,9 @@
 ---
+description: "Request a demo or license, get help choosing an SDK, or send the technical details needed to investigate an issue."
 icon: comments
-description: Contact Truverion for SDK integration, demo access, licensing, and technical support.
 ---
 
-# Contact & Support
+# Truverion SDK Support
 
 Contact Truverion for help choosing an SDK, obtaining a demo package or license, or resolving an integration issue.
 

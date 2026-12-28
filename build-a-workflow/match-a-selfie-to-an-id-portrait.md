@@ -1,7 +1,5 @@
 ---
-description: >-
-  Build a 1:1 selfie-to-ID comparison workflow with separate capture, liveness,
-  and match decisions.
+description: "Build a 1:1 face verification workflow with document portrait extraction, selfie capture, and a similarity check."
 icon: user-check
 ---
 

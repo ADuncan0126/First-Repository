@@ -1,8 +1,9 @@
 ---
+description: "Follow the Android walkthrough to scan an ID and check the OCR results on a physical device."
 icon: play
 ---
 
-# Sample Application
+# ID Recognition Demo for Android
 
 Run **ID Scan** on a physical Android phone. Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then check that the home screen reports the SDK is ready.
 

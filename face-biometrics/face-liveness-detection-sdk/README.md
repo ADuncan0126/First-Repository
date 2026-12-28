@@ -1,10 +1,11 @@
 ---
+description: "Add face anti-spoofing checks to a capture workflow. Test the face liveness SDK on Linux, Android, or iOS."
 icon: shield-halved
 ---
 
 # Face Liveness Detection SDK
 
-Assess liveness from a face capture. The SDK returns the outcome and, when available, a liveness score.
+Use this check to assess a face capture before matching it to a reference portrait. A liveness result alone cannot establish identity.
 
 ![Capture one face, then assess liveness, then review the result.](../../.gitbook/assets/face-liveness-detection-sdk-workflow.svg)
 
@@ -22,3 +23,5 @@ Use liveness to assess the capture and recognition to compare identities. See [M
 
 - [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
 - [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.
+
+[Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [Face Liveness SDK details](https://truverion.tech/face-liveness-detection-sdk/)

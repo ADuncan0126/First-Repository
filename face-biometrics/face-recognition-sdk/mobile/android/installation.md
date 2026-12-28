@@ -1,8 +1,9 @@
 ---
+description: "Configure Android Studio and Gradle, add the required SDK files, and build the Face Recognition sample on an Android phone."
 icon: box
 ---
 
-# Installation
+# Install the Face Recognition SDK on Android
 
 ## Requirements
 

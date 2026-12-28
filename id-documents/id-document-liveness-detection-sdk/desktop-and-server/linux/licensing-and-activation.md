@@ -1,8 +1,9 @@
 ---
+description: "Get the Linux host ID, install the offline license for Document Liveness, and check that the engine starts."
 icon: key
 ---
 
-# Licensing & Activation
+# Document Liveness License Activation on Linux
 
 Activate **Truverion ID Document Liveness Detection** on the Linux host that will run the demo. Complete [Installation](installation.md) first.
 

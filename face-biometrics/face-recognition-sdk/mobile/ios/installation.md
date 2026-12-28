@@ -1,8 +1,9 @@
 ---
+description: "Configure Xcode signing, link the required frameworks, and build the Face Recognition sample on an iPhone."
 icon: box
 ---
 
-# Installation
+# Install the Face Recognition SDK on iOS
 
 ## Before you begin
 

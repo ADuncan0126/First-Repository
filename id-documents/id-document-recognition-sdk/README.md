@@ -1,10 +1,11 @@
 ---
+description: "Read supported identity documents with OCR. Explore field extraction and portrait handling on Linux, Android, and iOS."
 icon: id-card
 ---
 
 # ID Document Recognition SDK
 
-Read an identity document image to identify its type and extract supported fields. Some SDK builds also return the document portrait.
+The SDK identifies the document type and extracts supported fields using OCR. If your SDK build returns a portrait, you can also compare it with a selfie.
 
 ![Capture the document, then read the image, then review extracted fields.](../../.gitbook/assets/id-document-recognition-sdk-workflow.svg)
 
@@ -22,3 +23,5 @@ If your workflow compares the portrait with a selfie, follow [Match a Selfie to 
 
 * [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
 * [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.
+
+[Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [ID Recognition SDK details](https://truverion.tech/id-document-recognition-sdk/)

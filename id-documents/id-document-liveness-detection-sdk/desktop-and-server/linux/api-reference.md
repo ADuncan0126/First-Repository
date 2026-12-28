@@ -1,12 +1,13 @@
 ---
+description: "Send a request to the Linux Document Liveness demo API. Check the input format, response fields, and error handling."
 icon: code
 ---
 
-# API Reference
+# Document Liveness API Reference for Linux
 
 Check a single identity document image for signs of spoofing.
 
-### <i class="fa-link">:link:</i> Endpoints
+## <i class="fa-link">:link:</i> Endpoints
 
 | Method | Endpoint                | Description       |
 | ------ | ----------------------- | ----------------- |
@@ -15,7 +16,7 @@ Check a single identity document image for signs of spoofing.
 | `POST` | /process\_image         | File upload alias |
 | `POST` | /process\_image\_base64 | Base64 JSON       |
 
-### <i class="fa-image">:image:</i> Check a document image
+## <i class="fa-image">:image:</i> Check a document image
 
 Send one image using multipart form data or Base64 JSON
 
@@ -39,7 +40,7 @@ Send application/json. Maximum decoded size is 15MB.
 {% endtab %}
 {% endtabs %}
 
-### <i class="fa-brackets-curly">:brackets-curly:</i> **Response fields**
+## <i class="fa-brackets-curly">:brackets-curly:</i> **Response fields**
 
 The API returns a JSON object for both genuine and spoof outcomes.
 
@@ -47,11 +48,11 @@ The API returns a JSON object for both genuine and spoof outcomes.
 
 Any score below the threshold produces a spoof result.
 
-### <i class="fa-wave-pulse">:wave-pulse:</i> **SDK status**
+## <i class="fa-wave-pulse">:wave-pulse:</i> **SDK status**
 
 **`GET  /health` &#x20;**&#x20;   Reports whether the engine, model, and license are configured.
 
-### <i class="fa-triangle-exclamation">:triangle-exclamation:</i> **Errors**
+## <i class="fa-triangle-exclamation">:triangle-exclamation:</i> **Errors**
 
 <table><thead><tr><th width="145">HTTP Status</th><th>Description</th></tr></thead><tbody><tr><td> <mark style="color:$danger;background-color:$danger;">413</mark> </td><td>Image exceeds the byte limit.</td></tr><tr><td> <mark style="color:$danger;background-color:$danger;">415</mark> </td><td>Unsupported upload content type.</td></tr><tr><td> <mark style="color:$danger;background-color:$danger;">422</mark> </td><td>Request validation failed, image is empty, or Base64 is invalid</td></tr><tr><td> <mark style="color:$danger;background-color:$danger;">503</mark> </td><td>SDK or worker error, including image decoding or unreadable documents.</td></tr></tbody></table>
 
@@ -59,7 +60,7 @@ Any score below the threshold produces a spoof result.
 
 Start FastAPI from the [sample guide](sample-application.md) and use the URL printed by the launcher. Check service readiness first, then submit an authorized sample. Use a sharp image with the entire document visible.
 
-## Copy-paste request
+## Example request
 
 Start the FastAPI demo, then replace the input filenames with approved local test images. Use the port reported by the launcher if it differs from the default shown here.
 
@@ -99,3 +100,5 @@ This example illustrates the response shape. Any scores or timings shown are ill
 ```
 
 The API returns lowercase `genuine` when all three scores meet or exceed the threshold and `spoof` when any score falls below it. Use `result` for the outcome and `scores` for the supporting values. The raw SDK object can include additional fields.
+
+[Run the sample](sample-application.md) · [Troubleshoot setup](../../../../resources-and-support/troubleshooting.md#linux)

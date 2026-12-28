@@ -1,8 +1,9 @@
 ---
+description: "Get the Linux host ID, install the offline license for ID Recognition, and check that the engine starts."
 icon: key
 ---
 
-# Licensing & Activation
+# ID Recognition License Activation on Linux
 
 Activate **Truverion ID Document Recognition** on the Linux host that will run the demo. Complete [Installation](installation.md) first.
 

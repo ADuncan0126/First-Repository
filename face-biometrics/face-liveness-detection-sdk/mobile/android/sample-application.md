@@ -1,8 +1,9 @@
 ---
+description: "Follow the Android walkthrough to check face liveness and interpret face liveness scores on a physical device."
 icon: play
 ---
 
-# Sample Application
+# Face Liveness Demo for Android
 
 Use the Android sample to see how the app checks liveness before comparing a live face with an enrolled profile.
 

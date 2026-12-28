@@ -1,9 +1,9 @@
 ---
+description: "Measure document liveness errors and latency for genuine captures and authorized presentation attack tests."
 icon: chart-line
-description: How to benchmark Truverion ID Document Liveness Detection for accuracy, reliability, and latency.
 ---
 
-# Performance Overview
+# Document Liveness Performance Testing
 
 Evaluate the document-image liveness signal on bona fide captures and authorized presentation-attack samples. Pair it with separate document validation when your workflow requires an authenticity decision.
 

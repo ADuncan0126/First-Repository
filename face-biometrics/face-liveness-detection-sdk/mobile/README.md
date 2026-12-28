@@ -1,9 +1,9 @@
 ---
+description: "Compare the Android and iPhone samples, choose a project, and learn how to check face liveness on a physical device."
 icon: mobile-screen
-description: Set up and run Face Liveness Detection on Android or iOS.
 ---
 
-# Mobile
+# Face Liveness on Android and iOS
 
 Run **Face Liveness Detection** on a physical Android phone or iPhone. Start with the sample for your target platform to verify activation, camera access, and the result before integrating the SDK.
 

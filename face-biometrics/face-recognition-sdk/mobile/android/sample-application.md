@@ -1,14 +1,15 @@
 ---
+description: "Follow the Android walkthrough to compare two portraits and interpret similarity scores on a physical device."
 icon: play
 ---
 
-# Sample Application
+# Face Recognition Demo for Android
 
 Run **Face Core** or **Face Pro** on a physical Android phone. Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then confirm the app reports that the SDK is ready.
 
 <table><thead><tr><th width="76">Edition</th><th width="196">Launcher name</th><th>Application ID</th><th>Workflows</th></tr></thead><tbody><tr><td>Core</td><td>Face Verify</td><td><code>tech.truverion.face.core</code></td><td>Face recognition and liveness-gated recognition</td></tr><tr><td>Pro</td><td>Face Verify &#x26; Analyze</td><td><code>tech.truverion.face.pro</code></td><td>Core workflows plus face analysis</td></tr></tbody></table>
 
-<figure><img src="../../../../.gitbook/assets/face-recognition-android-walkthrough.jpg" alt="Android face recognition concept showing camera capture, photo review, and a match result."><figcaption>Illustrative mockup with a synthetic face. Screen layouts and controls may differ from the app.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-face-recognition-android-walkthrough.webp" alt="Six Truverion Face Recognition Android screens in order: Home, Register a face, Face recognition, Match details, Registered faces, and Settings."><figcaption><p>Truverion Face Recognition for Android. Read left to right across the top row, then the bottom row.</p></figcaption></figure>
 
 ## Register a face
 

@@ -1,61 +1,44 @@
 ---
+description: "Get the Linux host ID, install the offline license for Face Liveness, and check that the engine starts."
 icon: key
 ---
 
-# Licensing & Activation
+# Face Liveness License Activation on Linux
 
-Activate the Linux SDK after completeting Installation.
+Activate **Truverion Face Liveness Detection** on the Linux host that will run the demo. Complete [Installation](installation.md) first.
 
-### **1. Request a license**
+## Request a license
 
-If required, retrieve the hardware ID on the target Linux machine.
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use.
 
-Include the SDK version and intended use in your request.
+On the host or VM that will run the SDK, print its hardware ID from the demo directory before requesting an offline license:
 
-<a href="../../../../resources-and-support/contact-and-support.md" class="button primary">Contact Truverion for Licensing →</a>
-
-### **2. Configure activation**
-
-{% columns %}
-{% column width="50%" %}
-#### **Online key**
-
-Set the key in the terminal used to run the SDK
-
-{% code overflow="wrap" %}
+```bash
+./run_all.sh --hwid
 ```
-export FL_LICENSE_KEY="<license-key>"
-```
-{% endcode %}
-{% endcolumn %}
 
-{% column width="50%" %}
-#### Offline license file
+`./run_all.sh -h` prints the same ID. Include the output in your license request. The command reads the hardware ID before activation. A successful HWID lookup confirms that the SDK can report the host ID.
 
-Place the license file in the demo directory
+## Install the offline license
 
-{% code overflow="wrap" %}
-```
-license.txt
-```
-{% endcode %}
-{% endcolumn %}
-{% endcolumns %}
+Truverion issues offline licenses for Linux. Save the issued `license.txt` in the demo root, beside `run_all.sh`, and confirm that the account running the demo can read it.
 
-If the online key is unsuccessful, the SDK tries the offline file when present.
+Keep `license.txt` private. Share a redacted error code or message if you need help.
 
-### **3. Verify activation**
+## Verify activation and engine initialization
 
-Run the SDK initializer directly from the demo directory.
+The SDK starts in two stages. Activation return code `0` means the license was accepted. Engine initialization must then succeed before the demo can process an image.
 
-#### <mark style="color:$primary;">**`SDK activation successful`**</mark>
+1. Start Streamlit with `./run_all.sh -s` or FastAPI with `./run_all.sh -f`.
+2. Face Liveness `/health` reports SDK presence. It can say `ready` before the license has been validated.
+3. Run an approved input from the [Sample Application](sample-application.md). Confirm the SDK returns the expected result for that input. The health response alone does not prove that inference succeeds.
 
-This check run without launching Streamlit or FastAPI.
+## Troubleshoot licensing and startup
 
-### **Troubleshooting**
+| Symptom | What to check |
+| --- | --- |
+| License file is missing | Confirm `license.txt` is beside `run_all.sh` and readable by the account running the demo. |
+| License is rejected | Check the license type, SDK build, and target host. Verify the hardware ID if the license is bound to one. |
+| Activation returns `0`, then initialization fails or the process exits | Check the files under `engine/bin/` and the matching native dependencies in the installation guide. |
 
-<table><thead><tr><th width="247">Symptom</th><th>What to check</th></tr></thead><tbody><tr><td>Import fails</td><td>SDK files and runtime libraries</td></tr><tr><td>Online activation fails</td><td><code>FL_LICENSE_KEY</code> in the current terminal</td></tr><tr><td>Offline activation fails</td><td><code>license.txt</code> location and read permissions</td></tr></tbody></table>
-
-## <i class="fa-circle-check">:circle-check:</i> Verify activation
-
-Start the [sample](sample-application.md), then submit an authorized fixture. Confirm that the engine returns a usable result before integrating it. If initialization fails, check the package version and activation method and share the error code through [Contact & Support](../../../../resources-and-support/contact-and-support.md).
+See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for additional recovery steps.

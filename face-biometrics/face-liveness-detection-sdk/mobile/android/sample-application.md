@@ -1,8 +1,9 @@
 ---
+description: "Follow the Android walkthrough to check face liveness and interpret face liveness scores on a physical device."
 icon: play
 ---
 
-# Sample Application
+# Face Liveness Demo for Android
 
 Use the Android sample to see how the app checks liveness before comparing a live face with an enrolled profile.
 
@@ -13,7 +14,7 @@ Use the Android sample to see how the app checks liveness before comparing a liv
 
 Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Launch the app on a physical Android phone and confirm the SDK is ready.
 
-<figure><img src="../../../../.gitbook/assets/face-liveness-android-walkthrough.jpg" alt="Android liveness mockup showing a camera score indicator, a retry state, and a completed match."><figcaption>Illustrative mockup with synthetic faces. Screen layouts and controls may differ from the app.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-face-liveness-android-walkthrough.webp" alt="Two Android screens show the Liveness + Recognition button and a live result labeled Real Face with a liveness score of 0.7965."><figcaption><p>Open Liveness + Recognition from Home, then review the liveness score and matched profile in the camera preview.</p></figcaption></figure>
 
 ## Run liveness and recognition
 

@@ -1,57 +1,56 @@
 ---
+description: "Use Streamlit or FastAPI to check document liveness on Linux. Follow the demo and review document liveness results."
 icon: play
 ---
 
-# Sample Application
+# Document Liveness Demo for Linux
 
-Run the Linux demo to check an ID document image and review the liveness result.
-
-<a href="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" class="button primary">Download the Linux Demo →</a>
+Run **Truverion ID Document Liveness Detection** on Linux with Streamlit or FastAPI.
 
 ## Before you begin
 
-Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md). Open a terminal in the demo directory and prepare one approved test image with the whole document visible.
+Complete [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then open a terminal in the demo directory. Prepare one approved test image with the entire document visible.
 
 ## Run the demo
 
 {% tabs %}
 {% tab title="Streamlit" icon="browser" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -s
 ```
-{% endcode %}
 
-1. Open the Local URL shown in the terminal.
-2. Upload a sample ID document image.
-3. Run the check and review the liveness result.
+Open the Streamlit URL printed by the launcher. It selects the first free port from 8501 through 8600 unless you set `STREAMLIT_PORT`.
+
+1. Open the local URL printed in the terminal.
+2. Upload the document image, run the check, and review the liveness result.
 
 <figure><img src="../../../../.gitbook/assets/4_1.jpg" alt="ID Document Liveness Detection Streamlit demo"><figcaption>ID Document Liveness Detection Streamlit demo.</figcaption></figure>
 
-<figure><img src="../../../../.gitbook/assets/4_2.jpg" alt="ID Document Liveness Detection demo walkthrough screenshot 2"><figcaption>ID Document Liveness Detection demo walkthrough screenshot 2.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/4_2.jpg" alt="ID Document Liveness Detection Streamlit results"><figcaption>Review the document liveness decision and integrity scores.</figcaption></figure>
 {% endtab %}
 
 {% tab title="FastAPI" icon="bolt" %}
-{% code overflow="wrap" %}
-```
+
+```bash
 ./run_all.sh -f
 ```
-{% endcode %}
 
-1. Copy the Server URL shown in the terminal.
-2. In Postman, send `POST /process_image` as multipart form data, using the `image` field for the document image.
-3. Review the result.
+Use the server URL printed in the terminal. If the port differs from the default shown below, substitute the port from the launcher. Check `/health`, then send the test request from another terminal.
 
-<figure><img src="../../../../.gitbook/assets/4_3.jpg" alt="ID Document Liveness Detection demo walkthrough screenshot 3"><figcaption>ID Document Liveness Detection demo walkthrough screenshot 3.</figcaption></figure>
+```bash
+curl -sS http://127.0.0.1:9000/health
+curl -sS http://127.0.0.1:9000/api/v1/check -F 'image=@document-front.jpg'
+```
+
+Replace the image filenames with your local files. To use Postman, send the same request as multipart form data and set each upload field’s type to **File**.
+
+<figure><img src="../../../../.gitbook/assets/4_3.jpg" alt="ID Document Liveness Detection FastAPI demo"><figcaption>Check the service status, then send a test request to the demo API.</figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
-## <i class="fa-circle-check">:circle-check:</i> Check the result
+## Check the result
 
-| What you see | What to check |
-| --- | --- |
-| A liveness result | Review the reported decision and individual integrity scores when available. |
-| A spoof result | Review the scores against the threshold and apply your workflow’s retry or review policy. |
-| A request or processing error | Check file size and format, then confirm that the service and SDK are ready. |
+Read `result` and the individual `scores`. If the service returns a processing error, check the image format and size and confirm SDK readiness.
 
-See the [API reference](api-reference.md) for request fields, score definitions, and error responses.
+A health response helps diagnose startup. The sample request confirms that the service can process an image. See the [API reference](api-reference.md) for response examples and error codes.

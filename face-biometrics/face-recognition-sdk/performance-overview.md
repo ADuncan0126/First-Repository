@@ -1,11 +1,9 @@
 ---
-description: >-
-  How to benchmark Truverion Face Recognition for accuracy, reliability, and
-  latency.
+description: "Measure 1:1 face matching accuracy and latency across representative image pairs at a chosen similarity threshold."
 icon: chart-line
 ---
 
-# Performance Overview
+# Face Recognition Performance Testing
 
 Evaluate **1:1 face comparison** across representative image pairs. For 1:N gallery search, use the separate [Face Identification workflow](../../build-a-workflow/implement-1-n-face-identification.md) and its identification metrics.
 

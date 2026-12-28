@@ -1,62 +1,46 @@
 ---
+description: "Get the Linux host ID, install the offline license for Face Recognition, and check that the engine starts."
 icon: key
 ---
 
-# Licensing & Activation
+# Face Recognition License Activation on Linux
 
-Request a license and activate the Face Recognition SDK on your target Linux machine.
+Activate **Truverion Face Recognition** on the Linux host that will run the demo. Complete [Installation](installation.md) first.
 
-### **1. Request a license**
+## Request a license
 
-Run get\_device\_id() on the targe Linux host or inside its VM. Include the returned hardware ID, SDK version, and intended use in your request.
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use.
 
-<a href="../../../../resources-and-support/contact-and-support.md" class="button primary">Contact Truverion for Licensing →</a>
+On the host or VM that will run the SDK, print its hardware ID from the demo directory before requesting an offline license:
 
-### **2. Configure activation**
-
-Use the activation method specified with your license.
-
-{% columns %}
-{% column width="50%" %}
-#### **Online key**
-
-Set the key in the terminal used to run the SDK
-
-{% code overflow="wrap" %}
+```bash
+./run_all.sh --hwid
 ```
-export FR_LICENSE_KEY="<license-key>"
-```
-{% endcode %}
-{% endcolumn %}
 
-{% column width="50%" %}
-#### Offline license file
+`./run_all.sh -h` prints the same ID. Include the output in your license request. The command reads the hardware ID before activation. A successful HWID lookup confirms that the SDK can report the host ID.
 
-Place the license file in the demo directory
+## Install the offline license
 
-{% code overflow="wrap" %}
-```
-license.txt
-```
-{% endcode %}
-{% endcolumn %}
-{% endcolumns %}
+Truverion issues offline licenses for Linux. Save the issued `license.txt` in the demo root, beside `run_all.sh`, and confirm that the account running the demo can read it.
 
-{% code overflow="wrap" %}
-```
-Online: init_sdk("engine/bin", key)
-Offline: init_sdk_offline("engine/bin", "license.txt")
-```
-{% endcode %}
+Keep `license.txt` private. Share a redacted error code or message if you need help.
 
-### **3. Verify activation**
+## Verify activation and engine initialization
 
-Run a standalone SDK smoke test. Check initialization  successeds, then extract one template from an approved sample image.<br>
+The SDK starts in two stages. Activation return code `0` means the license was accepted. Engine initialization must then succeed before the demo can process an image.
 
-### **Troubleshooting**
+Run `./run_all.sh --check-sdk` to check native loading, activation, and initialization before starting the service.
 
-<table><thead><tr><th width="247">Symptom</th><th>What to check</th></tr></thead><tbody><tr><td>Key missing</td><td>Set it in the current shell</td></tr><tr><td>File missing</td><td>Check the path and read permissions</td></tr><tr><td>Hardware ID mismatch</td><td>Check the ID on the target host</td></tr></tbody></table>
+1. Start Streamlit with `./run_all.sh -s` or FastAPI with `./run_all.sh -f`.
+2. The FastAPI health check reports the SDK readiness state.
+3. Run an approved input from the [Sample Application](sample-application.md). Confirm the SDK returns the expected result for that input. The health response alone does not prove that inference succeeds.
 
-## <i class="fa-circle-check">:circle-check:</i> Verify activation
+## Troubleshoot licensing and startup
 
-Start the [sample](sample-application.md), then submit an authorized fixture. Confirm that the engine returns a usable result before integrating it. If initialization fails, check the package version and activation method and share the error code through [Contact & Support](../../../../resources-and-support/contact-and-support.md).
+| Symptom | What to check |
+| --- | --- |
+| License file is missing | Confirm `license.txt` is beside `run_all.sh` and readable by the account running the demo. |
+| License is rejected | Check the license type, SDK build, and target host. Verify the hardware ID if the license is bound to one. |
+| Activation returns `0`, then initialization fails or the process exits | Check the files under `engine/bin/` and the matching native dependencies in the installation guide. |
+
+See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for additional recovery steps.

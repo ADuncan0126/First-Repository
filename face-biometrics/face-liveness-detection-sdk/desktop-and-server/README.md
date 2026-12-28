@@ -1,9 +1,9 @@
 ---
+description: "Plan an Ubuntu deployment to check face liveness. Find the Linux setup guide and verify the first result."
 icon: server
-description: Set up and run Face Liveness Detection on Linux desktops and servers.
 ---
 
-# Desktop & Server
+# Face Liveness on Desktop & Server
 
 Run the **Face Liveness Detection** sample on Ubuntu 22.04. Submit one face image and review the liveness result and score when available. Use Streamlit to inspect the result visually or FastAPI to test the request and response from a client.
 

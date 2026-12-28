@@ -1,11 +1,9 @@
 ---
+description: "Set up the Android sample to read ID documents and review OCR fields before integrating the SDK."
 icon: mobile-screen
-description: Set up and verify the Truverion ID Document Recognition sample on Android.
 ---
 
-# Android
-
-## ID Document Recognition on Android
+# ID Document Recognition SDK for Android
 
 Use **ID Scan** to recognize an identity document from the camera or a selected photo. The result shows the document type and supported fields, including a portrait when available.
 

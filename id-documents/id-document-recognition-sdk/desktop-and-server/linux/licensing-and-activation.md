@@ -1,61 +1,46 @@
 ---
+description: "Get the Linux host ID, install the offline license for ID Recognition, and check that the engine starts."
 icon: key
 ---
 
-# Licensing & Activation
+# ID Recognition License Activation on Linux
 
-Activate the ID Document Recognition SDK after completing Installation.
+Activate **Truverion ID Document Recognition** on the Linux host that will run the demo. Complete [Installation](installation.md) first.
 
-### **Request a license**
+## Request a license
 
-Include your SDK version and intended use in your request.
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use.
 
-<a href="../../../../resources-and-support/contact-and-support.md" class="button primary">Contact Truverion for licensing →</a>
+On the host or VM that will run the SDK, print its hardware ID from the demo directory before requesting an offline license:
 
-### **Configure activation**
-
-{% columns %}
-{% column %}
-**Online key**
-
-Set the key in the terminal used to run the SDK
-
-{% code overflow="wrap" %}
+```bash
+./run_all.sh --hwid
 ```
-export LICENSE_KEY="<license-key>"
-```
-{% endcode %}
-{% endcolumn %}
 
-{% column %}
-**Offline license file**
+`./run_all.sh -h` prints the same ID. Include the output in your license request. The command reads the hardware ID before activation. A successful HWID lookup confirms that the SDK can report the host ID.
 
-Place the license file in the demo directory
+## Install the offline license
 
-{% code overflow="wrap" %}
-```
-license.txt
-```
-{% endcode %}
-{% endcolumn %}
-{% endcolumns %}
+Truverion issues offline licenses for Linux. Save the issued `license.txt` in the demo root, beside `run_all.sh`, and confirm that the account running the demo can read it.
 
-{% hint style="info" %}
-The demo tries the online key first when both credential are configured.
-{% endhint %}
+Keep `license.txt` private. Share a redacted error code or message if you need help.
 
-### Verify activation
+## Verify activation and engine initialization
 
-In Streamlit, look for `Recognition Engine Active`
+The SDK starts in two stages. Activation return code `0` means the license was accepted. Engine initialization must then succeed before the demo can process an image.
 
-In FastAPI, send a sample recognition request, then check `GET /health` for `ready: true` and `state: "active".`
+Run `./run_all.sh --check-sdk` to check native loading, activation, and initialization before starting the service.
 
+1. Start Streamlit with `./run_all.sh -s` or FastAPI with `./run_all.sh -f`.
+2. ID Document Recognition `/health` reports the current state without initializing the engine.
+3. Run an approved input from the [Sample Application](sample-application.md). Confirm the SDK returns the expected result for that input. The health response alone does not prove that inference succeeds.
 
+## Troubleshoot licensing and startup
 
-### **Troubleshooting**
+| Symptom | What to check |
+| --- | --- |
+| License file is missing | Confirm `license.txt` is beside `run_all.sh` and readable by the account running the demo. |
+| License is rejected | Check the license type, SDK build, and target host. Verify the hardware ID if the license is bound to one. |
+| Activation returns `0`, then initialization fails or the process exits | Check the files under `engine/data/` and the matching native dependencies in the installation guide. |
 
-<table><thead><tr><th width="271">Symptom</th><th>What to check</th></tr></thead><tbody><tr><td><strong>No license configured</strong></td><td>Check <code>LICENSE_KEY</code> or <code>license.txt</code>.</td></tr><tr><td><strong>License activation failed</strong></td><td>Verify the license and record the SDK error code.</td></tr><tr><td><strong>SDK initialization failed</strong></td><td>Check <code>engine/bin/</code> and the native libraries.</td></tr></tbody></table>
-
-## <i class="fa-circle-check">:circle-check:</i> Verify activation
-
-Start the [sample](sample-application.md), then submit an authorized fixture. Confirm that the engine returns a usable result before integrating it. If initialization fails, check the package version and activation method and share the error code through [Contact & Support](../../../../resources-and-support/contact-and-support.md).
+See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for additional recovery steps.

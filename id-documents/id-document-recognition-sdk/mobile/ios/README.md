@@ -1,11 +1,9 @@
 ---
+description: "Set up the iOS sample to read ID documents and review OCR fields before integrating the SDK."
 icon: mobile-screen
-description: Set up and verify the Truverion ID Document Recognition sample on iOS.
 ---
 
-# iOS
-
-## ID Document Recognition on iOS
+# ID Document Recognition SDK for iOS
 
 Use **Truverion ID Scan** to recognize an identity document from the camera or a selected photo. The result shows the document type and supported fields, including a portrait when available.
 

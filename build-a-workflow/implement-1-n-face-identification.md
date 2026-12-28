@@ -1,7 +1,5 @@
 ---
-description: >-
-  Enroll photos in a PostgreSQL gallery and run 1:N face searches with the
-  Truverion Linux demo.
+description: "Enroll reference portraits, search a gallery with a probe image, and interpret candidate scores in the Linux demo."
 icon: users
 ---
 
@@ -13,13 +11,16 @@ Enroll reference photos once, then search the saved gallery with a **probe photo
 
 ## <i class="fa-box">:box:</i> Set up the Linux demo
 
-Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip` .
+Use **Ubuntu 22.04 x86-64**. Extract `Truverion-Face-Identification-Demo.zip`, then open a terminal in the extracted directory.
 
-{% embed url="https://drive.google.com/file/d/1h9zORROOPeoqNprWhikAUZFg0qQaTbYP/view?usp=sharing" %}
+[Request demo access](../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
 
-1. Copy the compatible Face Identification SDK's complete `engine/` and `dependency/` directories into the project root. The adapter uses Recognito's `engine.header.detect_face_api(image)` and reads its 2048-byte template as 512 little-endian float32 values.
-2. From the extracted project directory, run `./install.sh`.
-3. Place an authorized offline `license.txt` at the project root or set `FR_LICENSE_KEY` for online activation.
+<a href="https://drive.google.com/file/d/1Lx8XPdmR2ZE8A4GQzOGQ11_yU3cQlr_H/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Identification-Demo.zip</a>
+
+1. Copy the updated Face Recognition SDK’s `engine/` and `dependency/` folders into the extracted project. To reuse an SDK folder elsewhere, export `TRUVERION_SDK_ROOT` as the absolute path to the directory containing both folders before installation and launch. The gallery adapter uses `engine/header.py` and reads each 2048-byte face template as 512 little-endian float32 values.
+2. Run `chmod +x install.sh run_all.sh`, then `./install.sh` as your normal user with `sudo` available. The installer creates `.venv` on this host.
+3. Run `./run_all.sh --hwid` on the target host and send the hardware ID to Truverion. Save the issued `license.txt` in the demo root beside `run_all.sh`.
+4. Run `./run_all.sh --check-sdk` to verify SDK activation and initialization before starting the apps.
 
 ### Configure PostgreSQL and pgvector
 
@@ -46,7 +47,7 @@ Both services default to the local `truverion` database as the current Linux use
 
 * Run `./run_all.sh` for both services, `./run_all.sh -s` for Streamlit only, or `./run_all.sh -f` for FastAPI only.
 * Open Streamlit at `http://127.0.0.1:8501` or the API docs at `http://127.0.0.1:8000/docs`.
-* Check SDK activation at `http://127.0.0.1:8000/health`. Check database connectivity separately with `GET /api/gallery`. An empty gallery on a fresh install is expected.
+* Use `./run_all.sh --check-sdk` to confirm both license activation and engine initialization. Use `http://127.0.0.1:8000/health` to inspect the running API’s SDK status. Check database connectivity separately with `GET /api/gallery`. An empty gallery on a fresh install is expected.
 
 ## <i class="fa-images">:images:</i> Enroll and search
 
@@ -55,7 +56,7 @@ Both services default to the local `truverion` database as the current Linux use
 3. Upload a probe photo and run the search. Review the enrolled filename, similarity score, and threshold decision in the ranked results. Try a photo of someone whose reference is enrolled, then try a photo of someone absent from the gallery.
 4. If you used an earlier SQLite or Qdrant gallery, re-enroll the original photos to populate PostgreSQL.
 
-Enroll up to **50 photos or 49 MiB per batch**. Each photo can be up to **15 MiB and 20 megapixels**. These upload limits apply to a batch, while the saved gallery can contain photos from multiple batches.
+Enroll up to **50 photos per batch**, with a combined limit of **49 MiB**. Each photo can be up to **15 MiB and 20 megapixels**. These upload limits apply to a batch, while the saved gallery can contain photos from multiple batches.
 
 ## <i class="fa-code">:code:</i> Use the FastAPI endpoints
 
@@ -75,6 +76,37 @@ curl http://127.0.0.1:8000/api/search \
   -F 'probe=@probe.jpg' \
   -F 'threshold=0.67' \
   -F 'top_k=5'
+```
+
+### Verify the gallery and search
+
+1. Check that enrollment returns an `ids` list. Call `GET /api/gallery` and confirm that the returned photos include the enrolled filename.
+2. Search with a different approved photo of the same enrolled person. Confirm that the expected candidate appears and check `meets_threshold`.
+3. Search with a photo of someone absent from the gallery. Check the outcome even if the response includes ranked candidates.
+
+```bash
+curl -sS http://127.0.0.1:8000/health
+curl -sS http://127.0.0.1:8000/api/gallery
+```
+
+For example, a saved-gallery search can return the following shape. The score and timing are illustrative.
+
+```json
+{
+  "status": "match",
+  "threshold": 0.67,
+  "gallery_size": 2,
+  "match_count": 1,
+  "candidates": [
+    {
+      "gallery_id": "11111111-1111-4111-8111-111111111111",
+      "label": "portrait-a.jpg",
+      "similarity": 0.81,
+      "meets_threshold": true
+    }
+  ],
+  "processing_time_ms": 42.8
+}
 ```
 
 The saved search defaults to a threshold of `0.67` and returns up to five candidates. Set `top_k` from 1 to 50. Each candidate includes `gallery_id`, `label`, `similarity`, and `meets_threshold`. `gallery_size` counts all enrolled photos, and `match_count` counts qualifying candidates in the returned list.

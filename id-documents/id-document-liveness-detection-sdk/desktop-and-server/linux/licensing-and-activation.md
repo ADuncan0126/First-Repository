@@ -1,37 +1,44 @@
 ---
+description: "Get the Linux host ID, install the offline license for Document Liveness, and check that the engine starts."
 icon: key
 ---
 
-# Licensing & Activation
+# Document Liveness License Activation on Linux
 
-Include the SDK version and intended use in your request.
+Activate **Truverion ID Document Liveness Detection** on the Linux host that will run the demo. Complete [Installation](installation.md) first.
 
-<a href="../../../../resources-and-support/contact-and-support.md" class="button primary">Contact Truverion for licensing →</a>
+## Request a license
 
-### **Configure activation**
+Contact [Truverion Support](../../../../resources-and-support/contact-and-support.md) with the project name, native SDK version, Ubuntu version, CPU architecture, and intended use.
 
-#### **Offline license file**
+On the host or VM that will run the SDK, print its hardware ID from the demo directory before requesting an offline license:
 
-Copy the issued license.txt into the demo directory.
-
-#### Online key (optional)
-
-Set the key in the same terminal you use to run the demo.
-
-{% code overflow="wrap" %}
+```bash
+./run_all.sh --hwid
 ```
-export LICENSE_KEY="<license-key>"
-```
-{% endcode %}
 
-{% hint style="info" %}
-When both are configured, the demo tries LICENSE\_KEY first.
-{% endhint %}
+`./run_all.sh -h` prints the same ID. Include the output in your license request. The command reads the hardware ID before activation. A successful HWID lookup confirms that the SDK can report the host ID.
 
-### **Troubleshooting**
+## Install the offline license
 
-<table><thead><tr><th width="237">Symptom</th><th>What to check</th></tr></thead><tbody><tr><td><strong>Licensing missing</strong></td><td>Check that <code>license.txt</code> is next to <code>run_all.sh</code>.</td></tr><tr><td><strong>Activation failed</strong></td><td>Verify the issued license and native dependencies.</td></tr><tr><td><strong>Initilization failed</strong></td><td>Check the model files in <code>engine/model/</code>.</td></tr></tbody></table>
+Truverion issues offline licenses for Linux. Save the issued `license.txt` in the demo root, beside `run_all.sh`, and confirm that the account running the demo can read it.
 
-## <i class="fa-circle-check">:circle-check:</i> Verify activation
+Keep `license.txt` private. Share a redacted error code or message if you need help.
 
-Start the [sample](sample-application.md), then submit an authorized fixture. Confirm that the engine returns a usable result before integrating it. If initialization fails, check the package version and activation method and share the error code through [Contact & Support](../../../../resources-and-support/contact-and-support.md).
+## Verify activation and engine initialization
+
+The SDK starts in two stages. Activation return code `0` means the license was accepted. Engine initialization must then succeed before the demo can process an image.
+
+1. Start Streamlit with `./run_all.sh -s` or FastAPI with `./run_all.sh -f`.
+2. ID Document Liveness `/health` reports SDK configuration. It does not activate the SDK or load the model.
+3. Run an approved input from the [Sample Application](sample-application.md). Confirm the SDK returns the expected result for that input. The health response alone does not prove that inference succeeds.
+
+## Troubleshoot licensing and startup
+
+| Symptom | What to check |
+| --- | --- |
+| License file is missing | Confirm `license.txt` is beside `run_all.sh` and readable by the account running the demo. |
+| License is rejected | Check the license type, SDK build, and target host. Verify the hardware ID if the license is bound to one. |
+| Activation returns `0`, then initialization fails or the process exits | Check the files under `engine/model/` and the matching native dependencies in the installation guide. |
+
+See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for additional recovery steps.

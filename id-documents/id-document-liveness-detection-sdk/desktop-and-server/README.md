@@ -1,9 +1,9 @@
 ---
+description: "Plan an Ubuntu deployment to check document liveness. Find the Linux setup guide and verify the first result."
 icon: server
-description: Set up and run ID Document Liveness Detection on Linux desktops and servers.
 ---
 
-# Desktop & Server
+# Document Liveness on Desktop & Server
 
 Run the **ID Document Liveness Detection** sample on Ubuntu 22.04. Submit one document image and review the liveness assessment. Use Streamlit to inspect the result visually or FastAPI to test the request and response from a client.
 

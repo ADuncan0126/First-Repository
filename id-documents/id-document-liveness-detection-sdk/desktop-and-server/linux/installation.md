@@ -1,51 +1,45 @@
 ---
+description: "Prepare Ubuntu, install dependencies, and check the native files for the Truverion Document Liveness demo."
 icon: box
 ---
 
-# Installation
+# Install the Document Liveness SDK on Linux
 
-Set up the Linux demo and install its dependencies.
+Set up **Truverion ID Document Liveness Detection** on Ubuntu 22.04 LTS.
 
-### 1. Prepare the demo
+## Before you begin
 
-{% embed url="https://drive.google.com/file/d/1h3wTWf0ujf6sJPvcQDIQ97qbwW0CIAlJ/view?usp=sharing" %}
+[Request demo access](../../../../resources-and-support/demos-and-downloads.md#request-demo-access) if you haven’t been approved. After approval, sign in to Google Drive with the account you used for the request.
 
-Extract the demo ZIP and open the extracted folder in a terminal. Add the native SDK files to the paths below.
+<a href="https://drive.google.com/file/d/10QSh2h9P1b0Eio_-DMZXl0hrYWeax4_M/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-ID-Document-Liveness-Detection-Demo.zip</a>
 
-<table><thead><tr><th width="307">Path</th><th>Contents</th></tr></thead><tbody><tr><td>engine/header.py</td><td>SDK Python entry point</td></tr><tr><td>engine/model/</td><td>SDK model files</td></tr><tr><td>dependency/</td><td>Native SDK libraries</td></tr></tbody></table>
+- Extract the ZIP into a fresh folder on the target Ubuntu host. If you copied an existing `.venv` from a different machine, move it aside before installing.
+- Obtain the native SDK package for this demo from [Contact & Support](../../../../resources-and-support/contact-and-support.md) if you do not already have it.
+- Use a host with network access for the package downloads and an account with `sudo` access. The installer installs Ubuntu packages and copies native libraries into `/usr/lib`.
 
-{% hint style="info" %}
-The demo archive requires the native SDK files supplied separately.
-{% endhint %}
+## Add the SDK files
 
-### **2. Install dependencies**
+Open the extracted demo folder containing `install.sh`. Copy the contents of the supplied SDK package so its `engine/` and `dependency/` directories sit beside that script. Preserve the original subfolders and any symbolic links.
 
-{% code overflow="wrap" %}
-```
-chmod +x *.sh
+| Path from the demo root | Purpose |
+| --- | --- |
+| `engine/header.py` and `engine/model/` | SDK entry point and model data |
+| `dependency/` | Native SDK libraries |
+
+## Install and verify dependencies
+
+Run the installer from the demo root. It copies the supplied native libraries to `/usr/lib`, refreshes the library cache, and installs Python requirements in a project-local `.venv`. The launcher uses that environment automatically.
+
+```bash
+chmod +x install.sh run_all.sh
 ./install.sh
+.venv/bin/python -m pip check
 ```
-{% endcode %}
 
-The installer uses sudo to install Ubuntu packages and copy native libraries into /usr/lib.\
-It also installs the Python dependencies from requirments.txt.
+The Python check should report `No broken requirements found.` It checks Python dependencies. The first sample run verifies native loading and initialization.
 
+If the installer reports a missing path, compare the extracted files with the table above. See [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for library-loading errors.
 
+## Continue to activation
 
-### **3. Verify Python dependencies**
-
-Run from the demo directory with the virtualenvironment active.
-
-{% code overflow="wrap" %}
-```
-python3 -c "import cv2, streamlit, fastapi; import engine.header; print('Imports OK')"
-```
-{% endcode %}
-
-{% hint style="info" %}
-**Expected output:** Imports OK
-{% endhint %}
-
-## <i class="fa-key">:key:</i> Continue to activation
-
-After the dependencies install, complete [Licensing & Activation](licensing-and-activation.md), then start the [sample application](sample-application.md). If the engine fails to load, check [Troubleshooting](../../../../resources-and-support/troubleshooting.md) for architecture and native-library checks.
+Complete [Licensing & Activation](licensing-and-activation.md), then run the [Sample Application](sample-application.md) with an approved test image.

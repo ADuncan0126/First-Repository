@@ -1,14 +1,15 @@
 ---
+description: "Follow the Android walkthrough to scan an ID and check the OCR results on a physical device."
 icon: play
 ---
 
-# Sample Application
+# ID Recognition Demo for Android
 
 Run **ID Scan** on a physical Android phone. Follow [Installation](installation.md) and [Licensing & Activation](licensing-and-activation.md), then check that the home screen reports the SDK is ready.
 
 The project ZIP contains the demo source. Obtain the licensed `idsdk.aar` and the license for `tech.truverion.id.rec` through your authorized package channel.
 
-<figure><img src="../../../../.gitbook/assets/id-recognition-android-walkthrough.jpg" alt="Android mockup showing a fictional document in the camera preview and extracted fields on the result screen."><figcaption>Illustrative mockup using a fictional document. Screen layouts and controls may differ from the app.</figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/truverion-id-document-recognition-android-walkthrough.webp" alt="Four Android screens show scan setup, the camera guide, a sample driver licence being read, and the scan results with extracted fields."><figcaption><p>Start a scan, fit the sample document inside the guide, hold steady while the app reads it, then review the recognized document type and extracted fields.</p></figcaption></figure>
 
 ## Capture or select a document
 

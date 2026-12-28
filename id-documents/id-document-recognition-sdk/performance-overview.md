@@ -1,13 +1,11 @@
 ---
-description: >-
-  How to benchmark Truverion ID Document Recognition for accuracy, reliability,
-  and latency.
+description: "Evaluate document classification, field accuracy, and OCR latency against a labeled set of ID images."
 icon: chart-line
 ---
 
-# Performance Overview
+# ID Recognition Performance Testing
 
-Evaluate document classification and field extraction separately. Establish the expected document types, sides, and fields for the engine release before collecting test results. See [Supported Documents](/broken/pages/h6RomteMrNBl64g1wl06).
+Evaluate document classification and field extraction separately. Establish the expected document types, sides, and fields for the engine release before collecting test results.
 
 ## Prepare the evaluation
 

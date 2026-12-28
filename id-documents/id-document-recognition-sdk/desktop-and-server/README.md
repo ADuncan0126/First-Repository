@@ -1,9 +1,9 @@
 ---
+description: "Plan an Ubuntu deployment to extract ID fields with OCR. Find the Linux setup guide and verify the first result."
 icon: server
-description: Set up and run ID Document Recognition on Linux desktops and servers.
 ---
 
-# Desktop & Server
+# ID Recognition on Desktop & Server
 
 Run the **ID Document Recognition** sample on Ubuntu 22.04. Read a supported identity document and inspect the recognized type and extracted fields. Use Streamlit to inspect the result visually or FastAPI to test the request and response from a client.
 

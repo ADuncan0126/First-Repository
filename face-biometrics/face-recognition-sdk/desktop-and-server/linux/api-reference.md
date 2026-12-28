@@ -1,16 +1,17 @@
 ---
+description: "Send a request to the Linux Face Recognition demo API. Check the input format, response fields, and error handling."
 icon: code
 ---
 
-# API Reference
+# Face Recognition API Reference for Linux
 
 Compare two images with the Linux demo API.
 
-### <i class="fa-link">:link:</i> **Endpoints**
+## <i class="fa-link">:link:</i> **Endpoints**
 
-<table><thead><tr><th width="75">Route</th><th width="260">EndPoint</th><th>Description</th></tr></thead><tbody><tr><td><code>GET</code></td><td>/health</td><td>Check the service status.</td></tr><tr><td><code>POST</code></td><td>/api/compare_face</td><td>Compare two images using file upload<br>(multipart/form-data).</td></tr><tr><td><code>POST</code></td><td>/api/compare_face_base64</td><td>Compare two images using Base64-encoded images(JSON).</td></tr></tbody></table>
+<table><thead><tr><th width="75">Method</th><th width="260">Endpoint</th><th>Description</th></tr></thead><tbody><tr><td><code>GET</code></td><td>/health</td><td>Check the service status.</td></tr><tr><td><code>POST</code></td><td>/api/compare_face</td><td>Compare two images using file upload<br>(multipart/form-data).</td></tr><tr><td><code>POST</code></td><td>/api/compare_face_base64</td><td>Compare two images using Base64-encoded images(JSON).</td></tr></tbody></table>
 
-### <i class="fa-image">:image:</i> **Compare images**
+## <i class="fa-image">:image:</i> **Compare images**
 
 Use the Linux demo API to compare two face images and get a similarity score.
 
@@ -42,13 +43,13 @@ Use the Linux demo API to compare two face images and get a similarity score.
 {% endtab %}
 {% endtabs %}
 
-### <i class="fa-brackets-curly">:brackets-curly:</i> Response fields
+## <i class="fa-brackets-curly">:brackets-curly:</i> Response fields
 
 The compare endpoints return a JSON object with the following fields.
 
 <table><thead><tr><th width="219">Field</th><th width="87">Type</th><th>Description</th></tr></thead><tbody><tr><td>data.result</td><td><code>string</code></td><td>Recognition outcome.</td></tr><tr><td>data.similarity</td><td><code>number</code></td><td>Score when available.</td></tr><tr><td>data.threshold</td><td><code>number</code></td><td>The threshold used for the comparison (e.g., 0.67).</td></tr><tr><td>data.processing_time_ms</td><td><code>number</code></td><td>Processing time in milliseconds.</td></tr></tbody></table>
 
-### <i class="fa-triangle-exclamation">:triangle-exclamation:</i> **Errors**
+## <i class="fa-triangle-exclamation">:triangle-exclamation:</i> **Errors**
 
 The API may return the following error responses.
 
@@ -58,7 +59,7 @@ The API may return the following error responses.
 
 Start FastAPI from the [sample guide](sample-application.md) and use the URL printed by the launcher. Check service readiness first, then submit an authorized sample. Check each input for one usable face.
 
-## Copy-paste request
+## Example request
 
 Start the FastAPI demo, then replace the input filenames with approved local test images. Use the port reported by the launcher if it differs from the default shown here.
 
@@ -67,3 +68,25 @@ curl -sS http://127.0.0.1:8000/api/compare_face -F 'image1=@reference.jpg' -F 'i
 ```
 
 Read `data.result` and `data.similarity` when a score is available.
+
+## Example response
+
+This example illustrates the response shape. Any scores or timings shown are illustrative.
+
+```json
+{
+  "status": "ok",
+  "data": {
+    "result": "<SDK comparison outcome>",
+    "similarity": 0.82,
+    "threshold": 0.67,
+    "processing_time_ms": 42.8,
+    "image1": {},
+    "image2": {}
+  }
+}
+```
+
+Read `data.result` before using the score. `data.similarity` may be absent when the SDK cannot compare the images. The image objects can contain detections and serialized face features. Treat returned face features as biometric data and omit them from routine logs.
+
+[Run the sample](sample-application.md) · [Troubleshoot setup](../../../../resources-and-support/troubleshooting.md#linux)

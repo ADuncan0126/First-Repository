@@ -1,5 +1,7 @@
 ---
-description: "Developer documentation for Truverion identity verification SDKs on Linux, Android, and iOS."
+description: >-
+  Developer documentation for Truverion identity verification SDKs on Linux,
+  Android, and iOS.
 icon: house
 layout:
   width: default
@@ -31,16 +33,20 @@ Use Truverion SDKs to match faces, read ID documents with OCR, and check face or
 
 For offline or on-premises deployments, check the platform requirements and licensing steps before you begin.
 
+Truverion provides SDKs for face recognition, face liveness detection, ID document recognition, and ID document liveness detection.
+
+Integrate biometric verification and document OCR into your applications with offline processing and on-premises deployment.
+
 [Choose an SDK](get-started/choose-an-sdk.md) · [Platform compatibility](get-started/platform-compatibility.md) · [Demos & downloads](resources-and-support/demos-and-downloads.md)
 
 ## What you can build
 
-| SDK | Use it to |
-| --- | --- |
-| [Face Recognition](face-biometrics/face-recognition-sdk/) | Compare two portraits in a 1:1 check or search an enrolled gallery in a 1:N workflow. |
-| [Face Liveness Detection](face-biometrics/face-liveness-detection-sdk/) | Assess liveness during face capture and use the result alongside matching. |
-| [ID Document Recognition](id-documents/id-document-recognition-sdk/) | Recognize supported identity documents and extract available fields and portraits. |
-| [ID Document Liveness Detection](id-documents/id-document-liveness-detection-sdk/) | Assess a document capture for signs of a presentation attack. |
+| SDK                                                                                | Use it to                                                                             |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Face Recognition](face-biometrics/face-recognition-sdk/)                          | Compare two portraits in a 1:1 check or search an enrolled gallery in a 1:N workflow. |
+| [Face Liveness Detection](face-biometrics/face-liveness-detection-sdk/)            | Assess liveness during face capture and use the result alongside matching.            |
+| [ID Document Recognition](id-documents/id-document-recognition-sdk/)               | Recognize supported identity documents and extract available fields and portraits.    |
+| [ID Document Liveness Detection](id-documents/id-document-liveness-detection-sdk/) | Assess a document capture for signs of a presentation attack.                         |
 
 ## Explore by platform
 
@@ -54,8 +60,8 @@ For offline or on-premises deployments, check the platform requirements and lice
 
 ## Integration workflows
 
-- [Match a selfie to an ID portrait](build-a-workflow/match-a-selfie-to-an-id-portrait.md)
-- [Implement 1:N face identification](build-a-workflow/implement-1-n-face-identification.md)
+* [Match a selfie to an ID portrait](build-a-workflow/match-a-selfie-to-an-id-portrait.md)
+* [Implement 1:N face identification](build-a-workflow/implement-1-n-face-identification.md)
 
 ## Contact & support
 

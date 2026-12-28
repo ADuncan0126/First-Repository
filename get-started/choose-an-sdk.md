@@ -1,5 +1,7 @@
 ---
-description: "Compare face recognition, liveness detection, and document OCR. Find a sample for Linux, Android, or iOS."
+description: >-
+  Compare Truverion SDKs for face recognition, liveness detection, and ID
+  document verification to find the right solution for your application.
 icon: compass
 ---
 
@@ -7,16 +9,18 @@ icon: compass
 
 Start with the result you need. Recognition tells you how closely faces match or what an ID contains. Liveness checks assess the capture for signs of a presentation attack. Use each result separately when combining checks.
 
+Choose the right SDK based on your application requirements, deployment environment, and identity verification workflow.
+
 ## Compare SDKs by platform
 
 <figure><img src="../.gitbook/assets/truverion-sdk-capabilities-map.svg" alt="Face captures and ID document images each have separate recognition and liveness checks."><figcaption></figcaption></figure>
 
-| SDK | What it checks | Sample guides |
-| --- | --- | --- |
-| [Face Recognition](../face-biometrics/face-recognition-sdk/) | How closely do two faces match? | [Linux](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application.md) · [Android](../face-biometrics/face-recognition-sdk/mobile/android/sample-application.md) · [iOS](../face-biometrics/face-recognition-sdk/mobile/ios/sample-application.md) |
-| [Face Liveness Detection](../face-biometrics/face-liveness-detection-sdk/) | Does the face capture appear live? | [Linux](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) · [Android](../face-biometrics/face-liveness-detection-sdk/mobile/android/sample-application.md) · [iOS](../face-biometrics/face-liveness-detection-sdk/mobile/ios/sample-application.md) |
-| [ID Document Recognition](../id-documents/id-document-recognition-sdk/) | Which document type and fields can OCR read? | [Linux](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application.md) · [Android](../id-documents/id-document-recognition-sdk/mobile/android/sample-application.md) · [iOS](../id-documents/id-document-recognition-sdk/mobile/ios/sample-application.md) |
-| [ID Document Liveness Detection](../id-documents/id-document-liveness-detection-sdk/) | Does the document capture show signs of spoofing? | [Linux](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) |
+| SDK                                                                                   | What it checks                                    | Sample guides                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Face Recognition](../face-biometrics/face-recognition-sdk/)                          | How closely do two faces match?                   | [Linux](../face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application.md) · [Android](../face-biometrics/face-recognition-sdk/mobile/android/sample-application.md) · [iOS](../face-biometrics/face-recognition-sdk/mobile/ios/sample-application.md)                      |
+| [Face Liveness Detection](../face-biometrics/face-liveness-detection-sdk/)            | Does the face capture appear live?                | [Linux](../face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application.md) · [Android](../face-biometrics/face-liveness-detection-sdk/mobile/android/sample-application.md) · [iOS](../face-biometrics/face-liveness-detection-sdk/mobile/ios/sample-application.md) |
+| [ID Document Recognition](../id-documents/id-document-recognition-sdk/)               | Which document type and fields can OCR read?      | [Linux](../id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application.md) · [Android](../id-documents/id-document-recognition-sdk/mobile/android/sample-application.md) · [iOS](../id-documents/id-document-recognition-sdk/mobile/ios/sample-application.md)          |
+| [ID Document Liveness Detection](../id-documents/id-document-liveness-detection-sdk/) | Does the document capture show signs of spoofing? | [Linux](../id-documents/id-document-liveness-detection-sdk/desktop-and-server/linux/sample-application.md)                                                                                                                                                                                       |
 
 The document liveness sample is currently documented for Linux only.
 

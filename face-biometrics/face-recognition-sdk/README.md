@@ -1,13 +1,18 @@
 ---
-description: "Compare portraits for 1:1 face verification or explore 1:N identification. Find Linux, Android, and iOS integration guides."
+description: "Compare a selfie with an ID portrait using Truverion’s Face Recognition SDK. Choose between 1:1 verification and 1:N identification."
 icon: user
 ---
 
 # Face Recognition SDK
 
-Use **1:1 verification** when you have a reference portrait. The SDK returns a similarity score if it can process both images.
+The Truverion Face Recognition SDK compares two portraits and returns a similarity score. During onboarding, you can [compare a selfie with an ID portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md) extracted from a document.
 
 ![Capture two faces, then compare images, then review similarity.](../../.gitbook/assets/face-recognition-sdk-workflow.svg)
+
+## Face verification or face identification?
+
+- **1:1 verification** compares a selfie with one reference portrait. The Linux demo uses a default match threshold of `0.67`. The score measures similarity and does not represent a probability.
+- **1:N identification** searches enrolled profiles for potential matches. Follow the [Linux face identification guide](../../build-a-workflow/implement-1-n-face-identification.md) to set up a gallery.
 
 ## Choose a platform
 
@@ -19,9 +24,9 @@ Use **1:1 verification** when you have a reference portrait. The SDK returns a s
 
 ## Integrate and evaluate
 
-Use a 1:1 comparison when you have a reference photo. To search enrolled profiles instead, follow [Implement 1:N Face Identification](../../build-a-workflow/implement-1-n-face-identification.md).
+A replayed photo can resemble the reference portrait. To check how the selfie was presented, add [face liveness detection](../face-liveness-detection-sdk/README.md).
 
 - [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
 - [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.
 
-[Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [Face Recognition SDK details](https://truverion.tech/face-recognition-sdk/)
+[Face Recognition Linux demo on GitHub](https://github.com/Truverion/Truverion-Face-Recognition-Demo#download-the-demo) · [Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [Face Recognition SDK details](https://truverion.tech/face-recognition-sdk/)

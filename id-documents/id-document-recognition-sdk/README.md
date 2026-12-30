@@ -1,13 +1,19 @@
 ---
-description: "Read supported identity documents with OCR. Explore field extraction and portrait handling on Linux, Android, and iOS."
+description: "Extract text and portraits from supported IDs with Truverion’s ID Document Recognition SDK. Explore OCR integration on Linux, Android, and iOS."
 icon: id-card
 ---
 
 # ID Document Recognition SDK
 
-The SDK identifies the document type and extracts supported fields using OCR. If your SDK build returns a portrait, you can also compare it with a selfie.
+The Truverion ID Document Recognition SDK identifies the document type and uses optical character recognition (OCR) to extract text from supported IDs. Available fields depend on the document and SDK build.
 
 ![Capture the document, then read the image, then review extracted fields.](../../.gitbook/assets/id-document-recognition-sdk-workflow.svg)
+
+## What can you do with the OCR result?
+
+Use extracted fields to prefill an onboarding form. For example, if the SDK returns a document number and expiration date, let the user review both before continuing. Leave missing fields blank for review.
+
+OCR can read text from a copy. To check for printed copies or screen replays, use the [ID Document Liveness Detection SDK for Linux](../id-document-liveness-detection-sdk/README.md).
 
 ## Choose a platform
 
@@ -19,9 +25,9 @@ The SDK identifies the document type and extracts supported fields using OCR. If
 
 ## Integrate and evaluate
 
-If your workflow compares the portrait with a selfie, follow [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md).
+If your SDK build returns a portrait, follow [Match a Selfie to an ID Portrait](../../build-a-workflow/match-a-selfie-to-an-id-portrait.md) to compare it with a face capture.
 
 * [Linux API Reference](desktop-and-server/linux/api-reference.md) gives request fields, example responses, and common errors.
 * [Performance Overview](performance-overview.md) explains how to measure results with your SDK build and representative test inputs.
 
-[Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [ID Recognition SDK details](https://truverion.tech/id-document-recognition-sdk/)
+[ID Document Recognition Linux demo on GitHub](https://github.com/Truverion/Truverion-ID-Document-Recognition-Demo#download-the-demo) · [Request demo access](../../resources-and-support/demos-and-downloads.md#request-demo-access) · [ID Recognition SDK details](https://truverion.tech/id-document-recognition-sdk/)

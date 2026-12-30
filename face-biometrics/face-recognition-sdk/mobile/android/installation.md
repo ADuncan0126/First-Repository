@@ -1,9 +1,11 @@
 ---
-description: "Configure Android Studio and Gradle, add the required SDK files, and build the Face Recognition sample on an Android phone."
+description: "Build the Android face recognition sample, enroll a reference face and verify a match against one or more saved profiles."
 icon: box
 ---
 
 # Install the Face Recognition SDK on Android
+
+Use this guide to confirm that the Android app can recognize an enrolled person. Start with **Face Recognition** so you can test matching independently. To check the camera input for signs of spoofing, follow the [Android liveness guide](../../../face-liveness-detection-sdk/mobile/android/installation.md).
 
 ## Requirements
 
@@ -20,7 +22,7 @@ icon: box
 
 <a href="https://drive.google.com/file/d/12KYhkFdAGxLn0VFb4DK0FcN-XL4YGWUu/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Pro-Android.zip</a>
 
-Check the ZIP filename in Drive to choose Core or Pro.
+Choose **Core** (`tech.truverion.face.core`) for matching or **Pro** (`tech.truverion.face.pro`) if you also need face analysis. Each edition requires its own license.
 
 ## Build and run
 
@@ -51,8 +53,20 @@ If Gradle 7.5 times out on first sync, check access to the Gradle distribution U
 
 Add the matching local `libfacesdk` module and declare it in your app dependencies as `implementation project(':libfacesdk')`. Mirror the demo’s camera permission and runtime permission handling if you use live capture, and [activate the SDK](licensing-and-activation.md) before processing inputs.
 
-## Verify the build
+## Verify recognition on the phone
 
-1. Confirm the app installs and opens on the phone. If Android Studio does not list the device, unlock the phone and check USB debugging and the device authorization prompt.
-2. Check the home screen for **SDK ready**. If the build cannot find the engine, verify the AAR at `libfacesdk/facesdk.aar`. If the app launches but activation fails, verify the license asset path and the exact application ID.
-3. Run one approved input from the [Sample Application](sample-application.md). Allow camera access if prompted.
+1. Open the app and confirm **SDK ready**. If activation fails, check that the license at `app/src/main/assets/license` matches the application ID of the installed edition.
+2. Register one consenting test participant using **Open Camera** or **Choose a Photo**. Save the profile with a distinctive test name and confirm it appears in **Registered faces**.
+3. Open **Face Recognition**, allow camera access and capture a new image of the same person. In **Match details**, compare the returned name and similarity score with the expected profile and the matching threshold in **Settings**.
+4. Try a second consenting participant before enrolling them. Check that the app does not assign the first person's name. Then register the second participant and repeat the test with both profiles saved.
+
+### Choose the right comparison for your app
+
+| Task | Reference data | What to verify |
+| --- | --- | --- |
+| 1:1 verification | One specific reference template | Compare the new capture with that reference and apply the matching threshold. |
+| 1:N identification | A collection of registered profiles | Check which profile the app returns and handle the case where no match qualifies. |
+
+A search with one registered profile is a useful first test. For a true 1:1 check, select the intended reference explicitly in your code. See [template extraction and comparison](api-reference.md) for the SDK calls.
+
+If a registered participant gets no match, check the saved reference and recapture in even light before changing the threshold. The [sample walkthrough](sample-application.md) shows the registration and results screens.

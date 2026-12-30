@@ -1,16 +1,15 @@
 ---
-description: "Configure Android Studio and Gradle, add the required SDK files, and build the Face Liveness sample on an Android phone."
+description: "Set up the Android camera for passive face liveness detection, check the liveness score and diagnose capture or matching problems."
 icon: box
 ---
 
 # Install the Face Liveness SDK on Android
 
-## Requirements
+The Core and Pro Android samples include passive face liveness detection. If you already installed and activated the [face recognition sample](../../../face-recognition-sdk/mobile/android/installation.md), use the same app and skip to [Test a live capture](#test-a-live-capture).
 
-* Android Studio with JDK 17 selected as the Gradle JVM.
-* Android SDK Platform 33. The sample compiles and targets API 33, with minimum API 24 (Android 7.0).
-* A physical ARM Android phone (`arm64-v8a` or `armeabi-v7a`) for camera testing. Enable USB debugging for deployment from Android Studio.
-* Network access on first sync for Gradle and dependencies. The project pins Gradle 7.5, Android Gradle Plugin 7.4.1, and Kotlin 1.8.0.
+## Prepare the camera and SDK
+
+Use a physical Android phone with a working camera, Android 7.0 or later (API 24+) and an ARM processor (`arm64-v8a` or `armeabi-v7a`). Enable USB debugging and authorize the development computer on the phone.
 
 ## Get the project
 
@@ -20,39 +19,33 @@ icon: box
 
 <a href="https://drive.google.com/file/d/12KYhkFdAGxLn0VFb4DK0FcN-XL4YGWUu/view?usp=sharing" class="button primary" data-icon="download">Download after approval · Truverion-Face-Pro-Android.zip</a>
 
-Check the ZIP filename in Drive to choose Core or Pro.
+Choose the download that matches your license. Core uses `tech.truverion.face.core` and Pro uses `tech.truverion.face.pro`. Both support **Liveness + Recognition**.
 
-## Build and run
+## Install the camera sample
 
-1. Extract the project ZIP and open the directory containing `settings.gradle` in Android Studio.
-2. Keep the edition’s bundled `libfacesdk/facesdk.aar` in place. The Core and Pro libraries should stay with their respective projects. The camera module uses the bundled `libfotoapparat/fotoapparat-2.7.0.aar`.
-3. Add your [license asset](licensing-and-activation.md) and sync Gradle.
-4. Select the `app` run configuration and deploy to the connected phone.
+1. Extract the ZIP and open the folder containing `settings.gradle` in Android Studio. Select JDK 17 as the Gradle JVM and install Android SDK Platform 33.
+2. Check for the matching edition's `libfacesdk/facesdk.aar` and the camera library at `libfotoapparat/fotoapparat-2.7.0.aar`. Keep the two modules alongside `app/`.
+3. Place the [license](licensing-and-activation.md) at `app/src/main/assets/license` without an extension. Sync with network access for Gradle 7.5, Android Gradle Plugin 7.4.1 and Kotlin 1.8.0.
+4. Run the **app** configuration on the phone. Confirm **SDK ready** before testing the camera.
 
-### Build a debug APK from the terminal
+For command-line builds, use the [debug APK instructions](../../../face-recognition-sdk/mobile/android/installation.md#build-a-debug-apk-from-the-terminal) for the same project.
 
-From the project root, run the command for your development machine:
+## Test a live capture
 
-```bash
-# macOS or Linux
-./gradlew :app:assembleDebug
-```
+1. Register a consenting participant for the combined sample. The saved face provides the reference for the matching step.
+2. In **Settings**, note the liveness and matching thresholds separately. Keep them unchanged during this first test.
+3. Open **Liveness + Recognition** and grant camera permission. Center one unobstructed face in even light and wait for a liveness score.
+4. Check whether the liveness score passes the configured threshold. Only then check whether the app recognizes the enrolled participant.
 
-```bat
-rem Windows
-gradlew.bat :app:assembleDebug
-```
+| Observation | What to check next |
+| --- | --- |
+| No preview | Check camera permission for the installed edition and reopen the camera. |
+| Preview but no score | Keep one face in view, reduce glare and hold the phone steady. A missing score is not a spoof verdict. |
+| Liveness check fails | Review the capture conditions and the liveness threshold. Changing the matching threshold will not affect this check. |
+| Liveness passes but recognition fails | Check the enrolled reference and similarity score. Passing liveness alone does not establish identity. |
 
-Find the APK under `app/build/outputs/apk/debug/`.
+## Enable liveness in your own app
 
-If Gradle 7.5 times out on first sync, check access to the Gradle distribution URL and its redirects, Google Maven, and Maven Central, then retry. Keep the HTTPS wrapper URL so the project works on other machines.
+Include the matching `libfacesdk` module, request camera permission at runtime and [activate the SDK](licensing-and-activation.md). Convert the camera frame with the correct orientation. Enable `FaceDetectionParam.check_liveness` before calling `FaceSDK.faceDetection`, then read the detected face's `liveness` score when available.
 
-## Integrate the SDK into another project
-
-Add the matching local `libfacesdk` module and declare it in your app dependencies as `implementation project(':libfacesdk')`. Mirror the demo’s camera permission and runtime permission handling if you use live capture, and [activate the SDK](licensing-and-activation.md) before processing inputs.
-
-## Verify the build
-
-1. Confirm the app installs and opens on the phone. If Android Studio does not list the device, unlock the phone and check USB debugging and the device authorization prompt.
-2. Check the home screen for **SDK ready**. If the build cannot find the engine, verify the AAR at `libfacesdk/facesdk.aar`. If the app launches but activation fails, verify the license asset path and the exact application ID.
-3. Run one approved input from the [Sample Application](sample-application.md). Allow camera access if prompted.
+Handle an unavailable score as a retry. If your workflow also verifies identity, proceed to template comparison only after liveness passes. See the [Android API reference](api-reference.md) and the [camera walkthrough](sample-application.md).
